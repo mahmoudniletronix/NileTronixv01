@@ -1,5 +1,4 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Meta } from '@angular/platform-browser';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -495,7 +494,6 @@ import { LocalizedText } from '../../models/solution.model';
 export class SolutionDetailPlaceholderComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly document = inject(DOCUMENT);
-  private readonly meta = inject(Meta);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly langService = inject(LanguageService);
   protected readonly lang = this.langService.lang;
@@ -550,11 +548,10 @@ export class SolutionDetailPlaceholderComponent {
       const current = this.solution();
       const currentLang = this.lang();
       const brand = currentLang === 'ar' ? 'نايلترونيكس' : 'Niletronix';
-      this.document.title = `${this.t(current.title)} — ${brand}`;
-      this.meta.updateTag({
-        name: 'description',
-        content: this.t(current.valueStatement),
-      });
+      this.langService.setPageMeta(
+        `${this.t(current.title)} — ${brand}`,
+        this.t(current.valueStatement),
+      );
     });
   }
 

@@ -6,6 +6,56 @@ import { filter } from 'rxjs';
 
 const SITE_ORIGIN = 'https://www.niletronix.com';
 
+/**
+ * Routes that render the home page and only scroll to a section.
+ * They share the home content, so their canonical URL points to the home page
+ * to avoid duplicate pages in Google.
+ */
+const HOME_SECTION_ALIASES = new Set([
+  '/solutions',
+  '/industries',
+  '/projects',
+  '/about',
+  '/contact',
+  '/consultation',
+]);
+
+const HOME_META = {
+  en: {
+    title: 'Niletronix | Queue, Parking & Security Systems in Egypt',
+    description:
+      'Queue management systems, ticket kiosks, NPark parking management, AI security and low current solutions for hospitals, banks and facilities in Egypt.',
+  },
+  ar: {
+    title: 'نايلترونيكس | أنظمة إدارة الطوابير والمواقف والأمن في مصر',
+    description:
+      'أنظمة إدارة الطوابير واستدعاء العملاء، وكيوسك إصدار التذاكر، وإدارة المواقف NPark، والأمن بالذكاء الاصطناعي والتيار الخفيف للمستشفيات والبنوك في مصر.',
+  },
+} as const;
+
+const LEGAL_META = {
+  '/privacy': {
+    en: {
+      title: 'Privacy Policy — Niletronix',
+      description: 'How Niletronix For Advanced Solutions handles information submitted through this website.',
+    },
+    ar: {
+      title: 'سياسة الخصوصية — نايلترونيكس',
+      description: 'كيف تتعامل نايلترونيكس للحلول المتطورة مع البيانات المرسلة من خلال هذا الموقع.',
+    },
+  },
+  '/terms': {
+    en: {
+      title: 'Terms of Service — Niletronix',
+      description: 'Terms of use for the Niletronix For Advanced Solutions website.',
+    },
+    ar: {
+      title: 'الشروط والأحكام — نايلترونيكس',
+      description: 'شروط استخدام موقع نايلترونيكس للحلول المتطورة.',
+    },
+  },
+} as const;
+
 export type SupportedLang = 'en' | 'ar';
 
 export interface SolutionMenuItem {
@@ -270,18 +320,12 @@ export class LanguageService {
       const basePath = LanguageService.stripLangPrefix(activeUrl);
       this.syncHeadLinks(basePath, currentLang);
 
-      if (!basePath.startsWith('/solutions/') && basePath !== '/privacy' && basePath !== '/terms') {
-        this.document.title =
-          currentLang === 'ar'
-            ? 'نايلترونيكس | أنظمة إدارة الطوابير والمواقف والأمن في مصر'
-            : 'Niletronix | Queue, Parking & Security Systems in Egypt';
-        this.meta.updateTag({
-          name: 'description',
-          content:
-            currentLang === 'ar'
-              ? 'أنظمة إدارة الطوابير واستدعاء العملاء، وكيوسك إصدار التذاكر، وإدارة المواقف NPark، والأمن بالذكاء الاصطناعي والتيار الخفيف للمستشفيات والبنوك في مصر.'
-              : 'Queue management systems, ticket kiosks, NPark parking management, AI security and low current solutions for hospitals, banks and facilities in Egypt.',
-        });
+      if (basePath === '/privacy' || basePath === '/terms') {
+        const legal = LEGAL_META[basePath][currentLang];
+        this.setPageMeta(legal.title, legal.description);
+      } else if (!basePath.startsWith('/solutions/')) {
+        const home = HOME_META[currentLang];
+        this.setPageMeta(home.title, home.description);
       }
     });
   }
@@ -330,15 +374,33 @@ export class LanguageService {
     }
   }
 
-  private syncHeadLinks(basePath: string, currentLang: SupportedLang): void {
+  /** Sets the page title, meta description and the matching Open Graph / Twitter tags. */
+  setPageMeta(title: string, description: string): void {
+    this.document.title = title;
+    this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ property: 'og:title', content: title });
+    this.meta.updateTag({ property: 'og:description', content: description });
+    this.meta.updateTag({ name: 'twitter:title', content: title });
+    this.meta.updateTag({ name: 'twitter:description', content: description });
+  }
+
+  private syncHeadLinks(rawBasePath: string, currentLang: SupportedLang): void {
     const head = this.document.head;
     if (!head) return;
+
+    const basePath = HOME_SECTION_ALIASES.has(rawBasePath) ? '/' : rawBasePath;
 
     const enUrl = `${SITE_ORIGIN}${basePath === '/' ? '/' : basePath}`;
     const arUrl = `${SITE_ORIGIN}${basePath === '/' ? '/ar' : `/ar${basePath}`}`;
     const canonicalUrl = currentLang === 'ar' ? arUrl : enUrl;
 
     this.upsertHeadLink(head, 'link[rel="canonical"]', { rel: 'canonical', href: canonicalUrl });
+    this.meta.updateTag({ property: 'og:url', content: canonicalUrl });
+    this.meta.updateTag({ property: 'og:locale', content: currentLang === 'ar' ? 'ar_EG' : 'en_US' });
+    this.meta.updateTag({
+      property: 'og:locale:alternate',
+      content: currentLang === 'ar' ? 'en_US' : 'ar_EG',
+    });
     this.upsertHeadLink(head, 'link[rel="alternate"][hreflang="en"]', {
       rel: 'alternate',
       hreflang: 'en',
