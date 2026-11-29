@@ -39,7 +39,7 @@ export const SOLUTIONS_SECTION_COPY: SolutionsSectionCopy = {
   },
   tablistLabel: {
     en: 'Niletronix enterprise solutions',
-    ar: 'حلول نايل ترونكس المؤسسية',
+    ar: 'حلول نايلترونيكس المؤسسية',
   },
   galleryLabel: {
     en: 'Product interface gallery',
@@ -585,7 +585,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
         addressBar: 'feedback / public / anonymous-survey',
         alt: {
           en: 'Niletronix standalone anonymous patient feedback and complaints survey interface.',
-          ar: 'واجهة استبيان الشكاوى والمقترحات المستقل لقياس رضا العملاء من نايل ترونكس.',
+          ar: 'واجهة استبيان الشكاوى والمقترحات المستقل لقياس رضا العملاء من نايلترونيكس.',
         },
         caption: {
           en: 'Public Survey — streamlined multi-step bilingual feedback collection powered by Niletronix.',
@@ -751,7 +751,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
         addressBar: 'traffic-signals / map-view / green-way',
         alt: {
           en: 'Niletronix Traffic Signals Dashboard showing interactive intersection map view and greenway corridor control.',
-          ar: 'لوحة تحكم إشارات المرور من نايل ترونكس تعرض خريطة التقاطعات التفاعلية والمسار الأخضر.',
+          ar: 'لوحة تحكم إشارات المرور من نايلترونيكس تعرض خريطة التقاطعات التفاعلية والمسار الأخضر.',
         },
         caption: {
           en: 'Corridor Map — interactive intersection monitoring, marker placement, and corridor synchronization.',
@@ -766,7 +766,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
         addressBar: 'traffic-controller / panel',
         alt: {
           en: 'Niletronix Traffic Controller bilingual control panel access interface.',
-          ar: 'واجهة الدخول إلى لوحة التحكم في إشارات المرور ثنائية اللغة من نايل ترونكس.',
+          ar: 'واجهة الدخول إلى لوحة التحكم في إشارات المرور ثنائية اللغة من نايلترونيكس.',
         },
         caption: {
           en: 'Controller Panel — bilingual configuration gateway for field signal controllers.',
@@ -911,7 +911,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
         addressBar: 'ai-vision / zones / zone-01',
         alt: {
           en: 'Niletronix AI Vision zone analytics screen displaying flow comparison charts, movement distribution donut chart, and alert thresholds.',
-          ar: 'شاشة تحليلات المنطقة في نظام نايل ترونكس للرؤية الحاسوبية تعرض مقارنة تدفق الحركة وتوزيع الحركات وحدود التنبيه.',
+          ar: 'شاشة تحليلات المنطقة في نظام نايلترونيكس للرؤية الحاسوبية تعرض مقارنة تدفق الحركة وتوزيع الحركات وحدود التنبيه.',
         },
         caption: {
           en: 'Zone Flow — real-time entry, exit, wrong-way breakdown, and configurable alert thresholds per zone.',
@@ -926,7 +926,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
         addressBar: 'ai-vision / live-monitoring',
         alt: {
           en: 'Niletronix AI Vision live monitoring console showing camera performance, status distribution, and real-time zone observation table.',
-          ar: 'لوحة المراقبة الحية في نظام نايل ترونكس لتحليلات الكاميرات تعرض أداء الكاميرات والموظفين وجدول مشاهدات المناطق.',
+          ar: 'لوحة المراقبة الحية في نظام نايلترونيكس لتحليلات الكاميرات تعرض أداء الكاميرات والموظفين وجدول مشاهدات المناطق.',
         },
         caption: {
           en: 'Live Monitor — real-time camera health, frame-rate telemetry, staff presence, and per-zone occupancy observations.',
@@ -941,7 +941,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
         addressBar: 'ai-vision / analytics / traffic',
         alt: {
           en: 'Niletronix AI Vision traffic analytics dashboard comparing zone entries, gate crossings, and departures.',
-          ar: 'لوحة تحليلات حركة المرور في نظام نايل ترونكس تعرض إحصائيات القادمين والمغادرين والدخول والخروج عبر البوابات.',
+          ar: 'لوحة تحليلات حركة المرور في نظام نايلترونيكس تعرض إحصائيات القادمين والمغادرين والدخول والخروج عبر البوابات.',
         },
         caption: {
           en: 'Gate Traffic — comparative inbound and outbound visitor flow across monitored zones and gates.',
@@ -956,7 +956,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
         addressBar: 'ai-vision / analytics / dwell-time',
         alt: {
           en: 'Niletronix AI Vision dwell time distribution view tracking average stay duration and long-stay thresholds.',
-          ar: 'شاشة توزيع مدة البقاء في نظام نايل ترونكس لتحليلات الكاميرات تعرض متوسط مدة البقاء وتحليل البقاء الطويل.',
+          ar: 'شاشة توزيع مدة البقاء في نظام نايلترونيكس لتحليلات الكاميرات تعرض متوسط مدة البقاء وتحليل البقاء الطويل.',
         },
         caption: {
           en: 'Dwell Time — visitor stay-duration analytics with configurable long-stay monitoring per zone.',
@@ -971,7 +971,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
         addressBar: 'ai-vision / floors',
         alt: {
           en: 'Niletronix AI Vision console showing floor polygon zone management and full camera analytics navigation.',
-          ar: 'واجهة نظام نايل ترونكس لتحليلات الكاميرات وإدارة مضلعات المناطق والخرائط الحرارية للطوابق.',
+          ar: 'واجهة نظام نايلترونيكس لتحليلات الكاميرات وإدارة مضلعات المناطق والخرائط الحرارية للطوابق.',
         },
         caption: {
           en: 'Floor Plans — polygon zone mapping and heatmap administration per facility floor.',
@@ -986,7 +986,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
         addressBar: 'ai-vision / alerts',
         alt: {
           en: 'Niletronix AI Vision security alerts and alert rules management workspace.',
-          ar: 'مساحة إدارة التنبيهات الأمنية وقواعد التنبيه في نظام نايل ترونكس لتحليلات الكاميرات.',
+          ar: 'مساحة إدارة التنبيهات الأمنية وقواعد التنبيه في نظام نايلترونيكس لتحليلات الكاميرات.',
         },
         caption: {
           en: 'Alerts — centralized triage for automated camera-analytics events and alert policies.',

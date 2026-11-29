@@ -15,7 +15,7 @@ import { NtIconComponent } from '../../shared/ui/nt-icon.component';
         </h1>
         <p class="not-found-desc">
           @if (lang() === 'ar') {
-            الرابط الذي طلبته غير متاح أو تم نقله. يمكنك العودة إلى الصفحة الرئيسية لاستعراض أنظمة وأجهزة نايل ترونكس.
+            الرابط الذي طلبته غير متاح أو تم نقله. يمكنك العودة إلى الصفحة الرئيسية لاستعراض أنظمة وأجهزة نايلترونيكس.
           } @else {
             The page you requested is unavailable or has moved. Return to the homepage to explore Niletronix solutions and hardware.
           }

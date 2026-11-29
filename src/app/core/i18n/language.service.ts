@@ -145,9 +145,9 @@ const CONTENT_EN: SiteContent = {
 const CONTENT_AR: SiteContent = {
   skipToContent: 'الانتقال إلى المحتوى الرئيسي',
   brand: {
-    name: 'نايل ترونكس',
+    name: 'نايلترونيكس',
     tagline: 'التكنولوجيا والحلول وتكامل الأنظمة',
-    homeAriaLabel: 'نايل ترونكس — الصفحة الرئيسية',
+    homeAriaLabel: 'نايلترونيكس — الصفحة الرئيسية',
   },
   nav: {
     primaryAriaLabel: 'التنقل الرئيسي',
@@ -200,7 +200,7 @@ const CONTENT_AR: SiteContent = {
     ],
   },
   hero: {
-    regionLabel: 'نبذة عن حلول نايل ترونكس المؤسسية',
+    regionLabel: 'نبذة عن حلول نايلترونيكس المؤسسية',
     eyebrow: 'أنظمة إدارة الطوابير · المواقف الذكية · الأمن والتيار الخفيف',
     headlineLine1: 'أنظمة إدارة الطوابير',
     headlineAccent: 'والمواقف الذكية',
@@ -210,7 +210,7 @@ const CONTENT_AR: SiteContent = {
     primaryCta: 'استكشف الحلول',
     secondaryCta: 'استعرض الأجهزة',
     imageAlt:
-      'صالة خدمة في مستشفى أو بنك مجهزة بنظام إدارة الطوابير من نايل ترونكس: كيوسك خدمة ذاتية لإصدار التذاكر وشاشة رقمية لاستدعاء العملاء ومكاتب استقبال منظمة.',
+      'صالة خدمة في مستشفى أو بنك مجهزة بنظام إدارة الطوابير من نايلترونيكس: كيوسك خدمة ذاتية لإصدار التذاكر وشاشة رقمية لاستدعاء العملاء ومكاتب استقبال منظمة.',
     indicatorsLabel: 'القدرات المتكاملة الأساسية',
     indicators: [
       { id: 'software', line1: 'الحلول', line2: 'البرمجية' },
@@ -273,7 +273,7 @@ export class LanguageService {
       if (!basePath.startsWith('/solutions/') && basePath !== '/privacy' && basePath !== '/terms') {
         this.document.title =
           currentLang === 'ar'
-            ? 'نايل ترونكس | أنظمة إدارة الطوابير والمواقف والأمن في مصر'
+            ? 'نايلترونيكس | أنظمة إدارة الطوابير والمواقف والأمن في مصر'
             : 'Niletronix | Queue, Parking & Security Systems in Egypt';
         this.meta.updateTag({
           name: 'description',

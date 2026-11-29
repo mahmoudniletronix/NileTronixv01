@@ -29,7 +29,7 @@ const ALL_LOGOS: readonly ReferenceLogo[] = Array.from({ length: 19 }, (_, idx) 
     id: `ref-${num}`,
     src: `reference/${num}.webp`,
     altEn: `Niletronix client and partner reference ${num}`,
-    altAr: `شعار أحد عملاء وشركاء نايل ترونكس ${num}`,
+    altAr: `شعار أحد عملاء وشركاء نايلترونيكس ${num}`,
   };
 });
 

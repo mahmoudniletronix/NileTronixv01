@@ -16,7 +16,7 @@ export const SITE_PRODUCTS_COPY: SiteProductsCopy = {
   },
   supportingText: {
     en: 'Self-service ticket kiosks, LED and LCD calling displays and counter terminals for queue management systems, built for seamless integration with Niletronix software.',
-    ar: 'كيوسك خدمة ذاتية لإصدار التذاكر، وشاشات نداء رقمية بتقنيتي LED وLCD، ووحدات استدعاء لأنظمة إدارة الطوابير واستدعاء العملاء، مصممة للتكامل الكامل مع برمجيات نايل ترونكس.',
+    ar: 'كيوسك خدمة ذاتية لإصدار التذاكر، وشاشات نداء رقمية بتقنيتي LED وLCD، ووحدات استدعاء لأنظمة إدارة الطوابير واستدعاء العملاء، مصممة للتكامل الكامل مع برمجيات نايلترونيكس.',
   },
   filterAriaLabel: {
     en: 'Hardware categories',
@@ -108,7 +108,7 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
       height: 720,
       alt: {
         en: 'Niletronix all-in-one curved floor-standing self-service ticketing kiosk.',
-        ar: 'كيوسك خدمة ذاتية أرضي متكامل من نايل ترونكس لإصدار التذاكر.',
+        ar: 'كيوسك خدمة ذاتية أرضي متكامل من نايلترونيكس لإصدار التذاكر.',
       },
     },
   },
@@ -148,7 +148,7 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
       height: 720,
       alt: {
         en: 'Niletronix slim pedestal dark-frame self-service ticketing kiosk.',
-        ar: 'كيوسك خدمة ذاتية نحيف بإطار داكن من نايل ترونكس.',
+        ar: 'كيوسك خدمة ذاتية نحيف بإطار داكن من نايلترونيكس.',
       },
     },
   },
@@ -188,7 +188,7 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
       height: 720,
       alt: {
         en: 'Niletronix angled touch floor-standing ticketing kiosk.',
-        ar: 'كيوسك إصدار تذاكر بشاشة لمس مائلة من نايل ترونكس.',
+        ar: 'كيوسك إصدار تذاكر بشاشة لمس مائلة من نايلترونيكس.',
       },
     },
   },
@@ -228,7 +228,7 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
       height: 720,
       alt: {
         en: 'Niletronix landscape widescreen bilingual ticketing kiosk.',
-        ar: 'كيوسك خدمة ذاتية بشاشة أفقية عريضة من نايل ترونكس.',
+        ar: 'كيوسك خدمة ذاتية بشاشة أفقية عريضة من نايلترونيكس.',
       },
     },
   },
@@ -268,7 +268,7 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
       height: 640,
       alt: {
         en: 'Niletronix ceiling-mounted dual-zone counter LCD display.',
-        ar: 'شاشة LCD معلقة بالسقف لعرض رقم الشباك والتذكرة من نايل ترونكس.',
+        ar: 'شاشة LCD معلقة بالسقف لعرض رقم الشباك والتذكرة من نايلترونيكس.',
       },
     },
   },
@@ -308,7 +308,7 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
       height: 720,
       alt: {
         en: 'Niletronix clinic entrance queue LCD display.',
-        ar: 'شاشة عيادة رقمية لعرض رقم العيادة وحالة النداء من نايل ترونكس.',
+        ar: 'شاشة عيادة رقمية لعرض رقم العيادة وحالة النداء من نايلترونيكس.',
       },
     },
   },
@@ -348,7 +348,7 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
       height: 720,
       alt: {
         en: 'Niletronix countertop pedestal LCD queue display.',
-        ar: 'شاشة شباك مكتبية بقاعدة تثبيت من نايل ترونكس.',
+        ar: 'شاشة شباك مكتبية بقاعدة تثبيت من نايلترونيكس.',
       },
     },
   },
@@ -388,7 +388,7 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
       height: 640,
       alt: {
         en: 'Niletronix wall-mounted waiting hall digital signage LCD display.',
-        ar: 'شاشة جدارية رقمية لصالات الانتظار من نايل ترونكس.',
+        ar: 'شاشة جدارية رقمية لصالات الانتظار من نايلترونيكس.',
       },
     },
   },
