@@ -33,9 +33,21 @@ import { SolutionsShowcaseComponent } from './components/solutions-showcase/solu
     <app-hero />
     <app-solutions-showcase id="solutions" />
     <app-editorial-statement />
-    <app-industries-serve id="industries" />
-    <app-site-products id="hardware" />
-    <app-references id="references" />
+    @defer (on viewport; prefetch on idle) {
+      <app-industries-serve id="industries" />
+    } @placeholder {
+      <section id="industries" style="min-height: 720px" aria-hidden="true"></section>
+    }
+    @defer (on viewport; prefetch on idle) {
+      <app-site-products id="hardware" />
+    } @placeholder {
+      <section id="hardware" style="min-height: 780px" aria-hidden="true"></section>
+    }
+    @defer (on viewport; prefetch on idle) {
+      <app-references id="references" />
+    } @placeholder {
+      <section id="references" style="min-height: 460px" aria-hidden="true"></section>
+    }
     @defer (on viewport; prefetch on idle) {
       <app-contact-section id="contact" />
     } @placeholder {

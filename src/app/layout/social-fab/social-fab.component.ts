@@ -303,10 +303,26 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
       }
     }
 
-    /* Mobile: hide entirely — social links are in footer/contact */
+    /* Mobile: Anchor in opposite bottom corner (bottom-left in LTR, bottom-right in RTL) so it never overlaps Back-to-Top */
     @media (max-width: 767px) {
       .social-fab-wrap {
-        display: none;
+        inset-block-end: 0.85rem;
+        inset-inline-start: 0.85rem;
+        inset-inline-end: auto;
+        width: 40px;
+        height: 40px;
+        --arc-radius: 62px;
+        --arc-dir: -1;
+      }
+
+      :host-context([dir='rtl']) .social-fab-wrap {
+        --arc-dir: 1;
+      }
+
+      .fab-trigger,
+      .arc-btn {
+        width: 40px;
+        height: 40px;
       }
     }
 
