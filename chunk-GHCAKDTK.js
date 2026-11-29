@@ -1,0 +1,1 @@
+var t="info@niletronix.com",a=`https://formsubmit.co/ajax/${t}`,p=[{display:"0127 688 6116",tel:"+201276886116",whatsapp:"https://wa.me/201276886116"},{display:"0102 969 6777",tel:"+201029696777",whatsapp:"https://wa.me/201029696777"},{display:"0106 090 4382",tel:"+201060904382",whatsapp:"https://wa.me/201060904382"}];export{t as a,a as b,p as c};
