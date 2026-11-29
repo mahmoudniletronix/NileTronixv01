@@ -10,16 +10,16 @@
   overflow-x: clip;
 }
 
-/* Compact Desktop Sticky Scroll Track: locks full showcase cleanly below floating header */
+/* Desktop Sticky Scroll Track: ~50vh per chapter across 5 solutions */
 .solutions-scroll-track {
   position: relative;
-  min-height: 265vh;
+  min-height: 350vh;
 }
 
 .solutions-sticky-viewport {
   position: sticky;
-  top: calc(var(--nt-header-height) + 1.25rem);
-  padding-block: clamp(1rem, 2vh, 1.75rem) clamp(1.5rem, 3vh, 2.5rem);
+  top: calc(var(--nt-header-height) + 0.5rem);
+  padding-block: clamp(0.75rem, 1.5vh, 1.35rem) clamp(1rem, 2vh, 1.75rem);
 }
 
 /* Unified Left-Aligned Editorial Header */
@@ -28,7 +28,7 @@
   flex-direction: column;
   align-items: flex-start;
   max-width: 660px;
-  margin-block-end: clamp(1.25rem, 2.2vh, 2rem);
+  margin-block-end: clamp(0.9rem, 1.8vh, 1.5rem);
 }
 
 .section-headline {
@@ -69,7 +69,7 @@
 
 .story-chapter {
   position: relative;
-  padding-block: 1.25rem;
+  padding-block: clamp(0.72rem, 1.25vh, 1.05rem);
   padding-inline-start: clamp(1.25rem, 2vw, 1.75rem);
   border-block-start: 1px solid var(--nt-border);
   cursor: pointer;
@@ -78,7 +78,7 @@
 
 .story-chapter:first-of-type {
   border-block-start: 0;
-  padding-block-start: 0.5rem;
+  padding-block-start: 0.35rem;
 }
 
 .story-chapter:last-child {
@@ -86,12 +86,12 @@
 }
 
 .story-chapter.is-active {
-  padding-block: 1.55rem;
+  padding-block: clamp(0.95rem, 1.55vh, 1.3rem);
   cursor: default;
 }
 
 .story-chapter:first-of-type.is-active {
-  padding-block-start: 0.5rem;
+  padding-block-start: 0.35rem;
 }
 
 .chapter-head {
@@ -177,9 +177,9 @@
 }
 
 .chapter-desc {
-  margin: 0.8rem 0 1.15rem;
+  margin: 0.55rem 0 0.85rem;
   font-size: 0.9375rem;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--nt-text-secondary);
   max-width: 42ch;
 }

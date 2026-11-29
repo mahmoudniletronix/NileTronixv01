@@ -18,6 +18,7 @@ import { RouterLink } from '@angular/router';
 import type GsapType from 'gsap';
 import type { ScrollTrigger as ScrollTriggerType } from 'gsap/ScrollTrigger';
 import { loadGsap, loadGsapWithScrollTrigger } from '../../../../core/animation/gsap-loader';
+import { SmoothScrollService } from '../../../../core/animation/smooth-scroll.service';
 import { LanguageService } from '../../../../core/i18n/language.service';
 import { NtIconComponent } from '../../../../shared/ui/nt-icon.component';
 import { SOLUTIONS_CATALOG, SOLUTIONS_SECTION_COPY } from '../../../solutions/data/solutions.data';
@@ -38,6 +39,7 @@ type WipeDirection = 'up' | 'down' | 'next' | 'prev';
 })
 export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
   private readonly langService = inject(LanguageService);
+  private readonly smoothScroll = inject(SmoothScrollService);
   private readonly ngZone = inject(NgZone);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
@@ -81,6 +83,8 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
   private railTween: ReturnType<typeof GsapType.to> | null = null;
   private gsapRef: typeof GsapType | null = null;
   private lastScrollStep = 0;
+  private scrollSyncLockTimer: ReturnType<typeof setTimeout> | null = null;
+  private isProgrammaticScroll = false;
   private touchStartX: number | null = null;
   private touchStartY: number | null = null;
   private destroyed = false;
@@ -96,6 +100,10 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.destroyed = true;
+    if (this.scrollSyncLockTimer !== null) {
+      clearTimeout(this.scrollSyncLockTimer);
+      this.scrollSyncLockTimer = null;
+    }
     this.resizeObserver?.disconnect();
     this.resizeObserver = null;
     this.entranceTrigger?.kill();
@@ -127,7 +135,32 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
   protected selectIndex(index: number): void {
     if (index < 0 || index >= this.solutions.length || index === this.activeIndex()) return;
     const direction: WipeDirection = index > this.activeIndex() ? 'up' : 'down';
+    this.lastScrollStep = index;
     this.transitionTo(index, 0, direction);
+
+    if (
+      this.isBrowser &&
+      this.stepTrigger &&
+      typeof window !== 'undefined' &&
+      window.innerWidth >= 1024 &&
+      window.innerHeight > 640
+    ) {
+      const { start, end } = this.stepTrigger;
+      const span = end - start;
+      if (span > 0) {
+        const targetProgress = (index + 0.5) / this.solutions.length;
+        const targetY = Math.round(start + targetProgress * span);
+        this.isProgrammaticScroll = true;
+        if (this.scrollSyncLockTimer !== null) {
+          clearTimeout(this.scrollSyncLockTimer);
+        }
+        this.smoothScroll.scrollTo(targetY, { duration: 0.55 });
+        this.scrollSyncLockTimer = setTimeout(() => {
+          this.isProgrammaticScroll = false;
+          this.scrollSyncLockTimer = null;
+        }, 620);
+      }
+    }
   }
 
   protected nextShot(): void {
@@ -244,29 +277,43 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
 
         if (this.scrollTrackRef) {
           const total = this.solutions.length;
+          const isDesktopSticky = () =>
+            typeof window !== 'undefined' &&
+            window.innerWidth >= 1024 &&
+            window.innerHeight > 640;
+
+          const applyStep = (step: number) => {
+            if (this.isProgrammaticScroll || !isDesktopSticky()) return;
+            if (step !== this.lastScrollStep) {
+              const direction: WipeDirection = step > this.lastScrollStep ? 'up' : 'down';
+              this.lastScrollStep = step;
+              if (step !== this.activeIndex()) {
+                this.ngZone.run(() => this.transitionTo(step, 0, direction));
+              }
+            }
+          };
+
           this.stepTrigger = ScrollTrigger.create({
             trigger: this.scrollTrackRef.nativeElement,
-            start: 'top top+=96',
+            start: 'top top+=84',
             end: 'bottom bottom',
+            invalidateOnRefresh: true,
             onUpdate: (self) => {
-              if (
-                !self.isActive ||
-                typeof window === 'undefined' ||
-                window.innerWidth < 1024 ||
-                window.innerHeight <= 640
-              ) {
-                return;
-              }
+              if (!self.isActive) return;
               const step = Math.min(total - 1, Math.max(0, Math.floor(self.progress * total)));
-              if (step !== this.lastScrollStep) {
-                const direction: WipeDirection = step > this.lastScrollStep ? 'up' : 'down';
-                this.lastScrollStep = step;
-                if (step !== this.activeIndex()) {
-                  this.ngZone.run(() => this.transitionTo(step, 0, direction));
-                }
-              }
+              applyStep(step);
             },
+            onLeave: () => applyStep(total - 1),
+            onLeaveBack: () => applyStep(0),
           });
+
+          if (typeof document !== 'undefined' && 'fonts' in document) {
+            void document.fonts.ready.then(() => {
+              if (!this.destroyed) {
+                ScrollTrigger.refresh();
+              }
+            });
+          }
         }
       })
       .catch(() => {
