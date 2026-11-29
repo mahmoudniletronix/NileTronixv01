@@ -54,7 +54,7 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
   protected readonly mapsLink = 'https://maps.app.goo.gl/wRaZuHYx6UQc4bCj9';
   protected readonly mapEmbedUrl: SafeResourceUrl =
     this.sanitizer.bypassSecurityTrustResourceUrl(
-      'https://www.google.com/maps?q=Niletronix+For+Advanced+Solutions@30.10099,31.3179473&z=16&output=embed'
+      'https://www.google.com/maps?q=NileTronix+For+Advanced+Solutions@30.10099,31.3179473&z=16&output=embed'
     );
 
   protected readonly selectedTopic = signal<string>('queue');

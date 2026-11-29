@@ -83,18 +83,21 @@ const CONTENT_EN: SiteContent = {
       'Integrated hardware, software, and infrastructure tailored for high-traffic facilities.',
     viewAllSolutions: 'Explore All Solutions',
     solutionsList: [
+      /* Temporarily hidden — uncomment to restore Q-Control
       {
         id: 'queue',
         route: '/solutions/queue-management',
         title: 'Queue Management (Q-Control)',
         summary: 'Self-service ticketing kiosks, digital signage, and real-time service flow.',
       },
+      */
       {
         id: 'parking',
         route: '/solutions/parking-management',
         title: 'Parking Management (NPark)',
         summary: 'Automated access control, ticketing, tariffs, and smart parking operations.',
       },
+      /* Temporarily hidden — uncomment to restore Feedback & Surveys and Traffic Control
       {
         id: 'feedback',
         route: '/solutions/customer-feedback',
@@ -107,6 +110,7 @@ const CONTENT_EN: SiteContent = {
         title: 'Traffic Signal & Corridor Control',
         summary: 'Bilingual traffic controller panels, intersection monitoring, and signal templates.',
       },
+      */
       {
         id: 'security',
         route: '/solutions/security-low-current',
@@ -162,18 +166,21 @@ const CONTENT_AR: SiteContent = {
       'أجهزة وبرمجيات وبنية تحتية متكاملة مصممة للمنشآت عالية الكثافة التشغيلية.',
     viewAllSolutions: 'استكشف جميع الحلول',
     solutionsList: [
+      /* مخفي مؤقتاً — أزل التعليق لإظهار Q-Control
       {
         id: 'queue',
         route: '/solutions/queue-management',
         title: 'أنظمة إدارة الانتظار (Q-Control)',
         summary: 'أكشاك حجز التذاكر الذاتية، وشاشات العرض الرقمية، وتنظيم تدفق العملاء.',
       },
+      */
       {
         id: 'parking',
         route: '/solutions/parking-management',
         title: 'أنظمة إدارة المواقف (NPark)',
         summary: 'التحكم الآلي في الدخول والخروج والتعريفات وإدارة مواقف السيارات الذكية.',
       },
+      /* مخفي مؤقتاً — أزل التعليق لإظهار استبيانات العملاء وإدارة المرور
       {
         id: 'feedback',
         route: '/solutions/customer-feedback',
@@ -186,6 +193,7 @@ const CONTENT_AR: SiteContent = {
         title: 'أنظمة التحكم في الإشارات والمرور',
         summary: 'لوحات تحكم ثنائية اللغة لإشارات المرور ومراقبة التقاطعات والمسارات.',
       },
+      */
       {
         id: 'security',
         route: '/solutions/security-low-current',
@@ -234,6 +242,13 @@ export class LanguageService {
       if (htmlEl) {
         htmlEl.lang = currentLang;
         htmlEl.dir = currentDir;
+      }
+      const pathname = this.document.location?.pathname ?? '/';
+      if (!pathname.startsWith('/solutions/') && pathname !== '/privacy' && pathname !== '/terms') {
+        this.document.title =
+          currentLang === 'ar'
+            ? 'نايل ترونكس — التكنولوجيا المؤسسية وتكامل الأنظمة'
+            : 'NileTronix — Enterprise Technology & Systems Integration';
       }
     });
   }

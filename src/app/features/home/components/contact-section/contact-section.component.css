@@ -492,6 +492,10 @@
     gap: 2rem;
   }
 
+  .contact-form-col {
+    order: -1;
+  }
+
   .map-viewport,
   .map-iframe {
     min-height: 260px;

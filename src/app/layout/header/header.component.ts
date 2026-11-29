@@ -148,7 +148,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   private syncScrollState(): void {
     const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
-    const nextScrolled = scrollY >= this.cachedViewportHeight * 0.65;
+    const nextScrolled = scrollY >= this.cachedViewportHeight * 0.1;
 
     const currentUrl = this.router.url.split('#')[0];
     let nextSection: NavSectionId = 'home';

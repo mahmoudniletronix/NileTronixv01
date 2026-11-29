@@ -14,6 +14,34 @@ export interface BuiltHardwareAsset {
 /**
  * Helper that tracks every created geometry, material, and texture for deterministic GPU disposal.
  */
+let cachedLogoImg: HTMLImageElement | null = null;
+let logoImgLoaded = false;
+const pendingLogoRedraws: (() => void)[] = [];
+
+function getBrandLogoImage(onReady?: () => void): HTMLImageElement | null {
+  if (typeof Image === 'undefined') return null;
+  if (logoImgLoaded && cachedLogoImg && cachedLogoImg.naturalWidth > 0) {
+    return cachedLogoImg;
+  }
+  if (onReady) {
+    pendingLogoRedraws.push(onReady);
+  }
+  if (!cachedLogoImg) {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      logoImgLoaded = true;
+      const callbacks = pendingLogoRedraws.splice(0);
+      for (const cb of callbacks) {
+        cb();
+      }
+    };
+    img.src = 'images/niletronix-3d-logo.png';
+    cachedLogoImg = img;
+  }
+  return null;
+}
+
 class AssetBuilder {
   readonly geometries: ThreeNamespace.BufferGeometry[] = [];
   readonly materials: ThreeNamespace.Material[] = [];
@@ -101,6 +129,15 @@ class AssetBuilder {
     texture.colorSpace = this.T.SRGBColorSpace;
     texture.anisotropy = 4;
     texture.needsUpdate = true;
+
+    if (!logoImgLoaded && ctx) {
+      getBrandLogoImage(() => {
+        ctx.clearRect(0, 0, width, height);
+        draw(ctx, width, height);
+        texture.needsUpdate = true;
+      });
+    }
+
     return this.tex(texture);
   }
 }
@@ -112,6 +149,18 @@ function drawNileTronixLogo(
   scale: number,
   darkText = true
 ): void {
+  const img = getBrandLogoImage();
+  if (img) {
+    const drawH = 34 * scale;
+    const drawW = drawH * (img.naturalWidth / img.naturalHeight);
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
+    ctx.restore();
+    return;
+  }
+
   ctx.save();
   ctx.translate(cx, cy);
 
@@ -256,12 +305,13 @@ function createLcdTexture(
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(16, 16, w - 32, h - 32);
 
-      // Top title bar
+      // Top title bar + NileTronix logo
+      drawNileTronixLogo(ctx, 132, 74, 0.72, true);
       ctx.fillStyle = '#0c4e8a';
-      ctx.font = '700 40px "Cairo", sans-serif';
+      ctx.font = '700 34px "IBM Plex Sans Arabic", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('تسجيل و تصوير  |  شباك', w / 2, 76);
+      ctx.fillText('تسجيل و تصوير  |  شباك', w * 0.62, 76);
 
       // Green tile (2)
       ctx.fillStyle = '#16a34a';
@@ -289,10 +339,17 @@ function createLcdTexture(
       ctx.arc(170, 175, 76, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#0d8a55';
-      ctx.font = '800 30px "Space Grotesk", sans-serif';
+      ctx.font = '800 30px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('CLINIC', 170, 178);
+
+      // NileTronix brand plate below clinic badge
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(54, 310, 232, 78, 12);
+      ctx.fill();
+      drawNileTronixLogo(ctx, 170, 349, 0.85, true);
 
       // Right white clinic number card
       ctx.fillStyle = '#ffffff';
@@ -319,11 +376,12 @@ function createLcdTexture(
     } else if (variant === 'counter-stand') {
       ctx.fillStyle = '#f3f7fa';
       ctx.fillRect(0, 0, w, h);
+      drawNileTronixLogo(ctx, 148, 84, 0.78, true);
       ctx.fillStyle = '#082f43';
-      ctx.font = '700 36px "Outfit", sans-serif';
+      ctx.font = '700 36px "IBM Plex Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('Surgical Operations', w * 0.62, 86);
+      ctx.fillText('Surgical Operations', w * 0.64, 86);
 
       ctx.fillStyle = '#0b7897';
       ctx.beginPath();
@@ -382,12 +440,8 @@ function createLedTexture(
       }
     }
 
-    // Q-Control mini emblem on left
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
-    ctx.font = '700 20px "Space Grotesk", sans-serif';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('Q-CONTROL', 32, ch - 38);
+    // NileTronix logo badge on bottom-left
+    drawNileTronixLogo(ctx, 118, ch - 38, 0.68, false);
 
     // Glowing red LED digits
     ctx.shadowColor = '#ff1e2d';
@@ -442,12 +496,11 @@ function createQctBrandStripTexture(b: AssetBuilder): ThreeNamespace.CanvasTextu
     ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#e5ebf0';
     ctx.fillRect(0, h - 22, w, 16);
+    drawNileTronixLogo(ctx, 132, 32, 0.85, false);
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 26px "Space Grotesk", sans-serif';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('Q-CONTROL', 24, 34);
+    ctx.font = '700 24px "IBM Plex Sans", sans-serif';
     ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
     ctx.fillText('QCT-101', w - 24, 34);
   });
 }

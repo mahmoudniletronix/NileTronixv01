@@ -222,6 +222,10 @@
   }
 </header>
 
+@if (solutionsOpen()) {
+  <div class="mega-backdrop" (click)="closeSolutionsMenu()" aria-hidden="true"></div>
+}
+
 <!-- Mobile Navigation Drawer -->
 @if (mobileDrawerOpen()) {
   <div class="drawer-backdrop" (click)="closeMobileDrawer()" aria-hidden="true"></div>

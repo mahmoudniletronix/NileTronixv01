@@ -82,9 +82,8 @@ export const HARDWARE_STUDIO_COPY: HardwareStudioCopy = {
 
 const HARDWARE_3D_CONFIG_MAP: Readonly<Record<string, Hardware3DConfig>> = {
   'kiosk-curved-aio': {
-    glbUrl: 'models/kiosk-curved-aio.glb',
     proceduralId: 'kiosk-curved-aio',
-    sourceType: 'glb',
+    sourceType: 'procedural-reference',
     referenceImage: 'originals/kiosks/curved-floor-kiosk.png',
     defaultYawDeg: 22,
     defaultPitchDeg: 10,
@@ -131,8 +130,9 @@ const HARDWARE_3D_CONFIG_MAP: Readonly<Record<string, Hardware3DConfig>> = {
     ],
   },
   'kiosk-slim-dark': {
+    glbUrl: 'models/kiosk-curved-aio.glb',
     proceduralId: 'kiosk-slim-dark',
-    sourceType: 'procedural-reference',
+    sourceType: 'glb',
     referenceImage: 'originals/kiosks/pedestal-kiosk.png',
     defaultYawDeg: 20,
     defaultPitchDeg: 10,

@@ -12,60 +12,45 @@ describe('SolutionsShowcaseComponent', () => {
     }).compileComponents();
   });
 
-  it('should render all 5 chapters with Q-Control active and arrow controls for its 3 screens', () => {
+  it('should render active chapters with NPark active initially and hide controls for single screen', () => {
     const fixture = TestBed.createComponent(SolutionsShowcaseComponent);
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
     const chapters = el.querySelectorAll('.story-chapter');
-    const dashes = el.querySelectorAll('.screen-dash');
 
-    expect(chapters.length).toBe(5);
+    expect(chapters.length).toBe(2);
     expect(chapters[0].classList.contains('is-active')).toBe(true);
-    expect(chapters[0].querySelector('.chapter-title')?.textContent?.trim()).toBe('Q-Control');
-    expect(dashes.length).toBe(3);
-    expect(dashes[0].classList.contains('is-active')).toBe(true);
-    expect(el.querySelector('.caption-title')?.textContent?.trim()).toBe('Hall Display');
+    expect(chapters[0].querySelector('.chapter-title')?.textContent?.trim()).toBe('NPark');
+    expect(el.querySelector('.screen-controls')).toBeNull();
   });
 
-  it('should cycle screens via next/prev arrow buttons and switch chapters cleanly', () => {
+  it('should switch to AI Vision & Security and cycle its 6 screens via next/prev arrows', () => {
     const fixture = TestBed.createComponent(SolutionsShowcaseComponent);
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
+    const chapters = el.querySelectorAll('.story-chapter') as NodeListOf<HTMLElement>;
+    chapters[1].click(); // AI Vision & Security (6 screens)
+    fixture.detectChanges();
+
+    expect(chapters[1].classList.contains('is-active')).toBe(true);
+    expect(chapters[1].querySelector('.chapter-title')?.textContent?.trim()).toBe(
+      'AI Vision & Security'
+    );
+    expect(el.querySelectorAll('.screen-dash').length).toBe(6);
+    expect(el.querySelector('.caption-title')?.textContent?.trim()).toBe('Zone Flow');
+
     const nextBtn = el.querySelector('.screen-arrow-next') as HTMLButtonElement;
     const prevBtn = el.querySelector('.screen-arrow-prev') as HTMLButtonElement;
 
     nextBtn.click();
     fixture.detectChanges();
-    expect(el.querySelector('.caption-title')?.textContent?.trim()).toBe('Window Display');
+    expect(el.querySelector('.caption-title')?.textContent?.trim()).toBe('Live Monitor');
 
     prevBtn.click();
     fixture.detectChanges();
-    expect(el.querySelector('.caption-title')?.textContent?.trim()).toBe('Hall Display');
-
-    const chapters = el.querySelectorAll('.story-chapter') as NodeListOf<HTMLElement>;
-    chapters[4].click(); // AI Vision & Security (6 screens)
-    fixture.detectChanges();
-
-    expect(chapters[4].classList.contains('is-active')).toBe(true);
-    expect(chapters[4].querySelector('.chapter-title')?.textContent?.trim()).toBe(
-      'AI Vision & Security'
-    );
-    expect(el.querySelectorAll('.screen-dash').length).toBe(6);
     expect(el.querySelector('.caption-title')?.textContent?.trim()).toBe('Zone Flow');
-  });
-
-  it('should hide screen controls for single-screen solutions like NPark', () => {
-    const fixture = TestBed.createComponent(SolutionsShowcaseComponent);
-    fixture.detectChanges();
-
-    const el = fixture.nativeElement as HTMLElement;
-    const chapters = el.querySelectorAll('.story-chapter') as NodeListOf<HTMLElement>;
-    chapters[1].click(); // NPark (1 screen)
-    fixture.detectChanges();
-
-    expect(el.querySelector('.screen-controls')).toBeNull();
   });
 
   it('should switch section copy to Arabic when language changes', () => {
@@ -76,7 +61,7 @@ describe('SolutionsShowcaseComponent', () => {
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.section-headline')?.textContent).toContain('أنظمة حقيقية');
-    expect(el.querySelector('.caption-title')?.textContent?.trim()).toBe('شاشة الصالة');
+    expect(el.querySelector('.caption-title')?.textContent?.trim()).toBe('بوابة إدارة NPark');
 
     lang.setLanguage('en');
     fixture.detectChanges();

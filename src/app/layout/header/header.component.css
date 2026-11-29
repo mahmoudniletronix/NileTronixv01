@@ -472,6 +472,14 @@
   color: var(--nt-brand-red-ink);
 }
 
+.mega-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background-color: rgba(10, 25, 36, 0.28);
+  animation: ntFadeIn 180ms var(--nt-ease) both;
+}
+
 .mega-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -479,6 +487,10 @@
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.mega-grid > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .mega-item {
@@ -673,7 +685,8 @@
 
   .desktop-nav,
   .header-actions .header-cta,
-  .mega-menu {
+  .mega-menu,
+  .mega-backdrop {
     display: none;
   }
 

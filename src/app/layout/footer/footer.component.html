@@ -30,7 +30,7 @@
           @if (lang() === 'ar') {
             نايل ترونكس للحلول المتقدمة — شريككم الهندسي في تطوير البرمجيات المؤسسية، والأنظمة الذكية، والأجهزة الميدانية، وتكامل أنظمة التيار الخفيف.
           } @else {
-            Niletronix For Advanced Solutions — engineering integrated enterprise software, intelligent field hardware, and reliable smart infrastructure.
+            NileTronix For Advanced Solutions — engineering integrated enterprise software, intelligent field hardware, and reliable smart infrastructure.
           }
         </p>
 
@@ -71,16 +71,19 @@
           {{ lang() === 'ar' ? 'الحلول والأنظمة' : 'Solutions' }}
         </h3>
         <ul class="footer-links">
+          <!-- Temporarily hidden — uncomment to restore Q-Control
           <li>
             <a routerLink="/solutions/queue-management">
               {{ lang() === 'ar' ? 'إدارة الانتظار (Q-Control)' : 'Queue Management (Q-Control)' }}
             </a>
           </li>
+          -->
           <li>
             <a routerLink="/solutions/parking-management">
               {{ lang() === 'ar' ? 'إدارة المواقف (NPark)' : 'Parking Management (NPark)' }}
             </a>
           </li>
+          <!-- Temporarily hidden — uncomment to restore Feedback & Surveys and Traffic Control
           <li>
             <a routerLink="/solutions/customer-feedback">
               {{ lang() === 'ar' ? 'منصة استبيان ورضا العملاء' : 'Customer Feedback & Surveys' }}
@@ -91,6 +94,7 @@
               {{ lang() === 'ar' ? 'إدارة المرور والإشارات' : 'Traffic Signal Control' }}
             </a>
           </li>
+          -->
           <li>
             <a routerLink="/solutions/security-low-current">
               {{ lang() === 'ar' ? 'الأمن والرؤية الذكية والتيار الخفيف' : 'AI Vision, Security & Low Current' }}
@@ -162,7 +166,7 @@
         @if (lang() === 'ar') {
           © {{ currentYear }} نايل ترونكس للحلول المتقدمة. جميع الحقوق محفوظة.
         } @else {
-          © {{ currentYear }} Niletronix For Advanced Solutions. All rights reserved.
+          © {{ currentYear }} NileTronix For Advanced Solutions. All rights reserved.
         }
       </p>
 

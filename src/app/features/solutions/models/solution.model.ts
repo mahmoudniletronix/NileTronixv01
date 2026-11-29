@@ -20,14 +20,35 @@ export interface SolutionScreenshot {
   readonly addressBar: string;
 }
 
+export interface SolutionSpecItem {
+  readonly label: LocalizedText;
+  readonly value: LocalizedText;
+}
+
+export interface SolutionArchitectureStep {
+  readonly phase: LocalizedText;
+  readonly title: LocalizedText;
+  readonly detail: LocalizedText;
+}
+
+export interface SolutionHardwareLink {
+  readonly code: string;
+  readonly name: LocalizedText;
+  readonly role: LocalizedText;
+}
+
 export interface SolutionItem {
   readonly slug: SolutionSlug;
   readonly route: string;
-  readonly productCode: string;
+  readonly productCode: LocalizedText;
   readonly navLabel: LocalizedText;
   readonly title: LocalizedText;
   readonly valueStatement: LocalizedText;
   readonly capabilities: readonly LocalizedText[];
+  readonly specs: readonly SolutionSpecItem[];
+  readonly architectureSteps: readonly SolutionArchitectureStep[];
+  readonly hardwareEcosystem: readonly SolutionHardwareLink[];
+  readonly sectors: readonly LocalizedText[];
   readonly screenshots: readonly SolutionScreenshot[];
 }
 

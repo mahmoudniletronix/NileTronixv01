@@ -199,14 +199,20 @@
   transform: scale(1.04);
 }
 
-/* Full Architectural Hairline Matrix View (Zero Gray Orphan Slots) */
+/* Full Architectural Hairline Matrix View (5-col desktop avoids 1-item orphan on 19 logos) */
 .references-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0;
   background-color: var(--nt-surface-quiet);
   border-block-start: 1px solid var(--nt-border);
   border-inline-start: 1px solid var(--nt-border);
+}
+
+@media (max-width: 1100px) {
+  .references-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .grid-tile {

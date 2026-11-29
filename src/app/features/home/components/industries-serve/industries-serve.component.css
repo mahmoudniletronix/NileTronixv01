@@ -40,9 +40,17 @@
   align-items: center;
   gap: 0.45rem;
   margin-block-end: 1.25rem;
+  padding-inline-end: 1.5rem;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2rem), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2rem), transparent 100%);
+}
+
+:host-context([dir='rtl']) .sector-tabs {
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 calc(100% - 2rem), transparent 100%);
+  mask-image: linear-gradient(to left, #000 0%, #000 calc(100% - 2rem), transparent 100%);
 }
 
 .sector-tabs::-webkit-scrollbar {

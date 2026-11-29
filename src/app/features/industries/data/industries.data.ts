@@ -283,10 +283,10 @@ export const INDUSTRIES_CATALOG: readonly IndustryItem[] = [
     image: {
       src: 'industries/government.webp',
       width: 1400,
-      height: 1050,
+      height: 788,
       alt: {
-        en: 'Public service center hall engineered for high-volume citizen queue organization and counter service.',
-        ar: 'صالة مركز خدمات حكومي مهيأة لتنظيم استقبال المراجعين وتقديم الخدمات بكفاءة.',
+        en: 'Contemporary stone-and-glass government administrative building illuminated at dusk.',
+        ar: 'واجهة معمارية عصرية لمبنى حكومي وإداري من الحجر والزجاج مضاء وقت الغروب.',
       },
     },
     ctaRoute: '/solutions/queue-management',
