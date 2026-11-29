@@ -10,16 +10,14 @@
   overflow-x: clip;
 }
 
-/* Desktop Sticky Scroll Track: ~50vh per chapter across 5 solutions */
+/* Natural Flow Section (click chapter titles to switch systems) */
 .solutions-scroll-track {
   position: relative;
-  min-height: 350vh;
 }
 
 .solutions-sticky-viewport {
-  position: sticky;
-  top: calc(var(--nt-header-height) + 0.5rem);
-  padding-block: clamp(0.75rem, 1.5vh, 1.35rem) clamp(1rem, 2vh, 1.75rem);
+  position: relative;
+  padding-block: clamp(3.75rem, 6vw, 5.75rem);
 }
 
 /* Unified Left-Aligned Editorial Header */
@@ -425,20 +423,12 @@
   transform: scale(0.94);
 }
 
-/* Short viewports or Tablet & Mobile: release sticky track to normal compact flow */
-@media (max-width: 1023px), (max-height: 640px) {
-  .solutions-scroll-track {
-    min-height: auto;
-  }
-
-  .solutions-sticky-viewport {
-    position: static;
-    padding-block: clamp(48px, 4.5vw, 72px) clamp(24px, 2.5vw, 40px);
-  }
-}
-
 /* Tablet & Mobile (< 1024px) */
 @media (max-width: 1023px) {
+  .solutions-sticky-viewport {
+    padding-block: clamp(48px, 4.5vw, 72px) clamp(24px, 2.5vw, 40px);
+  }
+
   .solutions-header {
     margin-block-end: 1.75rem;
   }

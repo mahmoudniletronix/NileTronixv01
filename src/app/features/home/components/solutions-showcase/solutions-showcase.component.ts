@@ -16,9 +16,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type GsapType from 'gsap';
-import type { ScrollTrigger as ScrollTriggerType } from 'gsap/ScrollTrigger';
-import { loadGsap, loadGsapWithScrollTrigger } from '../../../../core/animation/gsap-loader';
-import { SmoothScrollService } from '../../../../core/animation/smooth-scroll.service';
+import { loadGsap } from '../../../../core/animation/gsap-loader';
 import { LanguageService } from '../../../../core/i18n/language.service';
 import { NtIconComponent } from '../../../../shared/ui/nt-icon.component';
 import { SOLUTIONS_CATALOG, SOLUTIONS_SECTION_COPY } from '../../../solutions/data/solutions.data';
@@ -39,16 +37,12 @@ type WipeDirection = 'up' | 'down' | 'next' | 'prev';
 })
 export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
   private readonly langService = inject(LanguageService);
-  private readonly smoothScroll = inject(SmoothScrollService);
   private readonly ngZone = inject(NgZone);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
 
-  @ViewChild('sectionRoot', { static: true }) private sectionRootRef!: ElementRef<HTMLElement>;
-  @ViewChild('scrollTrack') private scrollTrackRef?: ElementRef<HTMLElement>;
   @ViewChild('chaptersContainer') private chaptersContainerRef?: ElementRef<HTMLElement>;
   @ViewChild('activeRail') private activeRailRef?: ElementRef<HTMLElement>;
-  @ViewChild('visualFrame') private visualFrameRef?: ElementRef<HTMLElement>;
   @ViewChild('activeSlide') private activeSlideRef?: ElementRef<HTMLElement>;
   @ViewChild('activeImg') private activeImgRef?: ElementRef<HTMLElement>;
   @ViewChild('captionBlock') private captionBlockRef?: ElementRef<HTMLElement>;
@@ -77,14 +71,9 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
   });
 
   private resizeObserver: ResizeObserver | null = null;
-  private entranceTrigger: ScrollTriggerType | null = null;
-  private stepTrigger: ScrollTriggerType | null = null;
   private wipeTimeline: ReturnType<typeof GsapType.timeline> | null = null;
   private railTween: ReturnType<typeof GsapType.to> | null = null;
   private gsapRef: typeof GsapType | null = null;
-  private lastScrollStep = 0;
-  private scrollSyncLockTimer: ReturnType<typeof setTimeout> | null = null;
-  private isProgrammaticScroll = false;
   private touchStartX: number | null = null;
   private touchStartY: number | null = null;
   private destroyed = false;
@@ -95,21 +84,12 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
     this.preloadSolutionScreens(this.activeSolution());
     this.syncRail(true);
     this.setupResizeObserver();
-    this.setupScrollChoreography();
   }
 
   ngOnDestroy(): void {
     this.destroyed = true;
-    if (this.scrollSyncLockTimer !== null) {
-      clearTimeout(this.scrollSyncLockTimer);
-      this.scrollSyncLockTimer = null;
-    }
     this.resizeObserver?.disconnect();
     this.resizeObserver = null;
-    this.entranceTrigger?.kill();
-    this.entranceTrigger = null;
-    this.stepTrigger?.kill();
-    this.stepTrigger = null;
     this.wipeTimeline?.kill();
     this.wipeTimeline = null;
     this.railTween?.kill();
@@ -135,32 +115,7 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
   protected selectIndex(index: number): void {
     if (index < 0 || index >= this.solutions.length || index === this.activeIndex()) return;
     const direction: WipeDirection = index > this.activeIndex() ? 'up' : 'down';
-    this.lastScrollStep = index;
     this.transitionTo(index, 0, direction);
-
-    if (
-      this.isBrowser &&
-      this.stepTrigger &&
-      typeof window !== 'undefined' &&
-      window.innerWidth >= 1024 &&
-      window.innerHeight > 640
-    ) {
-      const { start, end } = this.stepTrigger;
-      const span = end - start;
-      if (span > 0) {
-        const targetProgress = (index + 0.5) / this.solutions.length;
-        const targetY = Math.round(start + targetProgress * span);
-        this.isProgrammaticScroll = true;
-        if (this.scrollSyncLockTimer !== null) {
-          clearTimeout(this.scrollSyncLockTimer);
-        }
-        this.smoothScroll.scrollTo(targetY, { duration: 0.55 });
-        this.scrollSyncLockTimer = setTimeout(() => {
-          this.isProgrammaticScroll = false;
-          this.scrollSyncLockTimer = null;
-        }, 620);
-      }
-    }
   }
 
   protected nextShot(): void {
@@ -244,81 +199,6 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
         this.resizeObserver.observe(this.chaptersContainerRef.nativeElement);
       }
     });
-  }
-
-  private setupScrollChoreography(): void {
-    if (this.prefersReducedMotion()) return;
-
-    void loadGsapWithScrollTrigger()
-      .then(({ gsap, ScrollTrigger }) => {
-        if (this.destroyed) return;
-        this.gsapRef = gsap;
-
-        if (this.visualFrameRef) {
-          this.entranceTrigger = ScrollTrigger.create({
-            trigger: this.sectionRootRef.nativeElement,
-            start: 'top 78%',
-            once: true,
-            onEnter: () => {
-              if (!this.visualFrameRef) return;
-              gsap.fromTo(
-                this.visualFrameRef.nativeElement,
-                { clipPath: 'inset(7% 3% 7% 3% round 12px)' },
-                {
-                  clipPath: 'inset(0% 0% 0% 0% round 10px)',
-                  duration: 0.95,
-                  ease: 'expo.out',
-                  clearProps: 'clipPath',
-                },
-              );
-            },
-          });
-        }
-
-        if (this.scrollTrackRef) {
-          const total = this.solutions.length;
-          const isDesktopSticky = () =>
-            typeof window !== 'undefined' &&
-            window.innerWidth >= 1024 &&
-            window.innerHeight > 640;
-
-          const applyStep = (step: number) => {
-            if (this.isProgrammaticScroll || !isDesktopSticky()) return;
-            if (step !== this.lastScrollStep) {
-              const direction: WipeDirection = step > this.lastScrollStep ? 'up' : 'down';
-              this.lastScrollStep = step;
-              if (step !== this.activeIndex()) {
-                this.ngZone.run(() => this.transitionTo(step, 0, direction));
-              }
-            }
-          };
-
-          this.stepTrigger = ScrollTrigger.create({
-            trigger: this.scrollTrackRef.nativeElement,
-            start: 'top top+=84',
-            end: 'bottom bottom',
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              if (!self.isActive) return;
-              const step = Math.min(total - 1, Math.max(0, Math.floor(self.progress * total)));
-              applyStep(step);
-            },
-            onLeave: () => applyStep(total - 1),
-            onLeaveBack: () => applyStep(0),
-          });
-
-          if (typeof document !== 'undefined' && 'fonts' in document) {
-            void document.fonts.ready.then(() => {
-              if (!this.destroyed) {
-                ScrollTrigger.refresh();
-              }
-            });
-          }
-        }
-      })
-      .catch(() => {
-        // Ignore aborted dynamic import on teardown
-      });
   }
 
   private syncRail(immediate: boolean): void {
