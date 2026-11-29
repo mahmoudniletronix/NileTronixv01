@@ -14,6 +14,15 @@
   animation: ntHeaderEnter 260ms var(--nt-ease) both;
 }
 
+.site-header.is-over-dark:not(.is-mega-open) {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 25, 36, 0.78) 0%,
+    rgba(10, 25, 36, 0.44) 64%,
+    transparent 100%
+  );
+}
+
 .site-header.is-mega-open:not(.is-scrolled) {
   background-color: var(--nt-bg-main);
   pointer-events: auto;
@@ -77,6 +86,36 @@
   transition: height 280ms var(--nt-ease);
 }
 
+.brand-dark-lockup {
+  display: none;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.site-header.is-over-dark .brand-dark-lockup {
+  display: inline-flex;
+}
+
+.site-header.is-over-dark .brand-logo {
+  display: none;
+}
+
+.brand-emblem {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  font-family: var(--nt-font-en-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--nt-text-on-dark);
+  line-height: 1;
+}
+
 .site-header.is-scrolled .brand-logo {
   height: 26px;
 }
@@ -129,7 +168,13 @@
 }
 
 .site-header.is-over-dark .nav-link {
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(10, 25, 36, 0.45);
+}
+
+.nav-link:focus-visible {
+  border-radius: 6px;
+  outline-offset: 4px;
 }
 
 .nav-link::after {
@@ -140,8 +185,12 @@
   height: 2px;
   background-color: var(--nt-brand-red);
   transform: scaleX(0);
-  transform-origin: inline-start;
+  transform-origin: left center;
   transition: transform var(--nt-dur-fast) var(--nt-ease);
+}
+
+:host-context([dir='rtl']) .nav-link::after {
+  transform-origin: right center;
 }
 
 .nav-link:hover,
@@ -156,7 +205,7 @@
   color: var(--nt-text-on-dark);
 }
 
-.nav-link.is-active::after,
+.site-header:not(.is-mega-open) .nav-link.is-active::after,
 .nav-link.is-open::after {
   transform: scaleX(1);
 }
@@ -200,7 +249,7 @@
 }
 
 .site-header.is-over-dark .lang-icon {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .site-header.is-over-dark .lang-switcher:hover .lang-icon {
@@ -222,7 +271,7 @@
 }
 
 .site-header.is-over-dark .lang-sep {
-  color: rgba(255, 255, 255, 0.34);
+  color: rgba(255, 255, 255, 0.52);
 }
 
 .lang-option {
@@ -245,7 +294,8 @@
 }
 
 .site-header.is-over-dark .lang-option {
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 1px 8px rgba(10, 25, 36, 0.5);
 }
 
 .lang-option-ar {

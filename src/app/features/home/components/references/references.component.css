@@ -188,6 +188,7 @@
   max-height: 100%;
   object-fit: contain;
   opacity: 0.88;
+  mix-blend-mode: multiply;
   transition:
     opacity var(--nt-dur-base) var(--nt-ease),
     transform var(--nt-dur-base) var(--nt-ease);

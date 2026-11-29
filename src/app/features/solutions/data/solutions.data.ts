@@ -98,8 +98,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
           ar: 'شاشة النداء الرئيسية لنظام Q-Control تعرض أرقام التذاكر النشطة وتوزيع العيادات والشبابيك.',
         },
         caption: {
-          en: 'Main Waiting Hall Calling Display — live ticket routing across clinics and service counters.',
-          ar: 'شاشة النداء الرئيسية — عرض لحظي لأرقام التذاكر وتوجيهها إلى العيادات والشبابيك.',
+          en: 'Hall Display — live ticket routing across clinics and service counters.',
+          ar: 'شاشة الصالة — عرض لحظي لأرقام التذاكر وتوجيهها إلى العيادات والشبابيك.',
         },
       },
       {
@@ -113,8 +113,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
           ar: 'شاشة شباك الخدمة في نظام Q-Control تعرض رقم التذكرة الحالي وحالة تقديم الخدمة.',
         },
         caption: {
-          en: 'Counter Window Display — clear active-ticket indicator mounted above each clinic or counter.',
-          ar: 'شاشة شباك الخدمة — عرض واضح لرقم التذكرة الجاري خدمتها فوق كل عيادة أو شباك.',
+          en: 'Window Display — clear active-ticket indicator mounted above each clinic or counter.',
+          ar: 'شاشة الشباك — عرض واضح لرقم التذكرة الجاري خدمتها فوق كل عيادة أو شباك.',
         },
       },
       {
@@ -128,8 +128,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
           ar: 'واجهة الدخول إلى لوحة التحكم المركزية لنظام Q-Control مع دعم تبديل اللغة.',
         },
         caption: {
-          en: 'Central Management Console — unified access for branch supervisors and system administrators.',
-          ar: 'بوابة الإدارة المركزية — وصول موحّد لمشرفي الفروع ومديري النظام.',
+          en: 'Admin Console — unified access for branch supervisors and system administrators.',
+          ar: 'لوحة التحكم — وصول موحّد لمشرفي الفروع ومديري النظام.',
         },
       },
     ],
@@ -224,8 +224,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
           ar: 'لوحة النظام الرئيسية لمنصة استبيان العملاء تعرض اتجاهات الرضا وأداء الفروع ونشاط الأقسام.',
         },
         caption: {
-          en: 'Executive System Dashboard — cross-branch satisfaction trends, response quality, and department activity.',
-          ar: 'لوحة النظام التنفيذية — متابعة اتجاهات الرضا وجودة الردود وأداء الفروع والأقسام.',
+          en: 'Executive — cross-branch satisfaction trends, response quality, and department activity.',
+          ar: 'لوحة النظام — متابعة اتجاهات الرضا وجودة الردود وأداء الفروع والأقسام.',
         },
       },
       {
@@ -239,8 +239,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
           ar: 'لوحة الاستبيانات الموحّدة لإدارة الفرع تعرض توزيع الردود ومؤشرات الشكاوى والرضا.',
         },
         caption: {
-          en: 'Unified Branch Dashboard — combined analytics for operator-assisted and anonymous public surveys.',
-          ar: 'لوحة الفرع الموحّدة — تحليلات مجمّعة لنماذج المشغلين والاستبيانات العامة.',
+          en: 'Branch View — combined analytics for operator-assisted and anonymous public surveys.',
+          ar: 'لوحة الفرع — تحليلات مجمّعة لنماذج المشغلين والاستبيانات العامة.',
         },
       },
       {
@@ -254,8 +254,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
           ar: 'منشئ هيكل الأسئلة الشرطية لربط الأسئلة الفرعية بدرجات تقييم محددة.',
         },
         caption: {
-          en: 'Conditional Survey Builder — branch follow-up questions automatically based on respondent ratings.',
-          ar: 'منشئ الاستبيانات الشرطية — توجيه الأسئلة الفرعية تلقائياً بناءً على تقييم المستفيد.',
+          en: 'Survey Builder — branch follow-up questions automatically based on respondent ratings.',
+          ar: 'منشئ الاستبيان — توجيه الأسئلة الفرعية تلقائياً بناءً على تقييم المستفيد.',
         },
       },
       {
@@ -269,8 +269,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
           ar: 'شاشة تصدير تقارير PDF وExcel مع فلاتر الفترة الزمنية واللغة وحدود التقييم.',
         },
         caption: {
-          en: 'Executive Report Export — configurable PDF and Excel exports with bilingual layout control.',
-          ar: 'تصدير التقارير التنفيذية — تقارير PDF وExcel قابلة للتخصيص باللغتين العربية والإنجليزية.',
+          en: 'Reports — configurable PDF and Excel exports with bilingual layout control.',
+          ar: 'التقارير — تقارير PDF وExcel قابلة للتخصيص باللغتين العربية والإنجليزية.',
         },
       },
       {
@@ -284,8 +284,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
           ar: 'واجهة استبيان الشكاوى والمقترحات المستقل لقياس رضا العملاء من نايل ترونكس.',
         },
         caption: {
-          en: 'Anonymous Public Survey — streamlined multi-step bilingual feedback collection powered by NileTronix.',
-          ar: 'استبيان المستفيدين المستقل — جمع آراء ومقترحات العملاء بخطوات بسيطة ثنائية اللغة.',
+          en: 'Public Survey — streamlined multi-step bilingual feedback collection powered by NileTronix.',
+          ar: 'استبيان عام — جمع آراء ومقترحات العملاء بخطوات بسيطة ثنائية اللغة.',
         },
       },
       {
@@ -299,8 +299,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
           ar: 'واجهة إدارة الفروع والأقسام ومديري الفروع في منصة استبيان العملاء.',
         },
         caption: {
-          en: 'Branch & Department Administration — centralized onboarding for facilities, managers, and departments.',
-          ar: 'إدارة الفروع والأقسام — تهيئة مركزية للمنشآت ومديري الفروع والأقسام التشغيلية.',
+          en: 'Branches — centralized onboarding for facilities, managers, and departments.',
+          ar: 'الفروع — تهيئة مركزية للمنشآت ومديري الفروع والأقسام التشغيلية.',
         },
       },
     ],
@@ -347,8 +347,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
           ar: 'لوحة تحكم إشارات المرور من نايل ترونكس تعرض خريطة التقاطعات التفاعلية والمسار الأخضر.',
         },
         caption: {
-          en: 'Traffic Signals Map & Green Way — interactive intersection monitoring, marker placement, and corridor synchronization.',
-          ar: 'خريطة إشارات المرور والمسار الأخضر — مراقبة التقاطعات التفاعلية ومزامنة المسارات المرورية.',
+          en: 'Corridor Map — interactive intersection monitoring, marker placement, and corridor synchronization.',
+          ar: 'خريطة الإشارات — مراقبة التقاطعات التفاعلية ومزامنة المسارات المرورية.',
         },
       },
       {
@@ -362,8 +362,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
           ar: 'واجهة الدخول إلى لوحة التحكم في إشارات المرور ثنائية اللغة من نايل ترونكس.',
         },
         caption: {
-          en: 'Traffic Controller Panel — bilingual configuration gateway for field signal controllers.',
-          ar: 'لوحة وحدة التحكم المروري — واجهة إعداد ثنائية اللغة لوحدات التحكم الميدانية.',
+          en: 'Controller Panel — bilingual configuration gateway for field signal controllers.',
+          ar: 'وحدة التحكم — واجهة إعداد ثنائية اللغة لوحدات التحكم الميدانية.',
         },
       },
     ],
@@ -400,6 +400,66 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
     ],
     screenshots: [
       {
+        id: 'vision-zone-analytics',
+        src: 'solutions/security-low-current/zone-analytics.webp',
+        width: 1440,
+        height: 851,
+        addressBar: 'ai-vision / zones / zone-01',
+        alt: {
+          en: 'NileTronix AI Vision zone analytics screen displaying flow comparison charts, movement distribution donut chart, and alert thresholds.',
+          ar: 'شاشة تحليلات المنطقة في نظام نايل ترونكس للرؤية الحاسوبية تعرض مقارنة تدفق الحركة وتوزيع الحركات وحدود التنبيه.',
+        },
+        caption: {
+          en: 'Zone Flow — real-time entry, exit, wrong-way breakdown, and configurable alert thresholds per zone.',
+          ar: 'تدفق المناطق — مقارنة فورية لحركة الدخول والخروج وعكس السير وتوزيع الحركات وحدود التنبيه.',
+        },
+      },
+      {
+        id: 'vision-live-monitoring',
+        src: 'solutions/security-low-current/live-monitoring.webp',
+        width: 1440,
+        height: 1006,
+        addressBar: 'ai-vision / live-monitoring',
+        alt: {
+          en: 'NileTronix AI Vision live monitoring console showing camera performance, status distribution, and real-time zone observation table.',
+          ar: 'لوحة المراقبة الحية في نظام نايل ترونكس لتحليلات الكاميرات تعرض أداء الكاميرات والموظفين وجدول مشاهدات المناطق.',
+        },
+        caption: {
+          en: 'Live Monitor — real-time camera health, frame-rate telemetry, staff presence, and per-zone occupancy observations.',
+          ar: 'المراقبة الحية — متابعة حالة الكاميرات ومعدل الإطارات وتواجد الموظفين ومشاهدات كل منطقة لحظياً.',
+        },
+      },
+      {
+        id: 'vision-traffic-flow',
+        src: 'solutions/security-low-current/traffic-flow.webp',
+        width: 1440,
+        height: 717,
+        addressBar: 'ai-vision / analytics / traffic',
+        alt: {
+          en: 'NileTronix AI Vision traffic analytics dashboard comparing zone entries, gate crossings, and departures.',
+          ar: 'لوحة تحليلات حركة المرور في نظام نايل ترونكس تعرض إحصائيات القادمين والمغادرين والدخول والخروج عبر البوابات.',
+        },
+        caption: {
+          en: 'Gate Traffic — comparative inbound and outbound visitor flow across monitored zones and gates.',
+          ar: 'حركة البوابات — قياس مقارن لتدفق الزوار عبر البوابات والمناطق المرصودة.',
+        },
+      },
+      {
+        id: 'vision-dwell-distribution',
+        src: 'solutions/security-low-current/dwell-distribution.webp',
+        width: 1440,
+        height: 922,
+        addressBar: 'ai-vision / analytics / dwell-time',
+        alt: {
+          en: 'NileTronix AI Vision dwell time distribution view tracking average stay duration and long-stay thresholds.',
+          ar: 'شاشة توزيع مدة البقاء في نظام نايل ترونكس لتحليلات الكاميرات تعرض متوسط مدة البقاء وتحليل البقاء الطويل.',
+        },
+        caption: {
+          en: 'Dwell Time — visitor stay-duration analytics with configurable long-stay monitoring per zone.',
+          ar: 'مدة البقاء — تحليل متوسط وأطول مدة بقاء للزوار مع رصد حالات البقاء الطويل في كل منطقة.',
+        },
+      },
+      {
         id: 'vision-floors',
         src: 'solutions/security-low-current/floors.webp',
         width: 1440,
@@ -410,8 +470,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
           ar: 'واجهة نظام نايل ترونكس لتحليلات الكاميرات وإدارة مضلعات المناطق والخرائط الحرارية للطوابق.',
         },
         caption: {
-          en: 'AI Vision Floor & Zone Management — polygon zone mapping and heatmap administration per facility floor.',
-          ar: 'إدارة الطوابق والمناطق في AI Vision — تخطيط مضلعات المناطق والخرائط الحرارية لكل طابق.',
+          en: 'Floor Plans — polygon zone mapping and heatmap administration per facility floor.',
+          ar: 'الطوابق — تخطيط مضلعات المناطق والخرائط الحرارية لكل طابق.',
         },
       },
       {
@@ -425,8 +485,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
           ar: 'مساحة إدارة التنبيهات الأمنية وقواعد التنبيه في نظام نايل ترونكس لتحليلات الكاميرات.',
         },
         caption: {
-          en: 'Security Alerts & Rules — centralized triage for automated camera-analytics events and alert policies.',
-          ar: 'التنبيهات وقواعد المراقبة — متابعة مركزية لأحداث تحليلات الكاميرات وسياسات التنبيه.',
+          en: 'Alerts — centralized triage for automated camera-analytics events and alert policies.',
+          ar: 'التنبيهات — متابعة مركزية لأحداث تحليلات الكاميرات وسياسات التنبيه.',
         },
       },
     ],

@@ -1,6 +1,6 @@
 <div
   #viewerShell
-  class="viewer-shell nt-corner-marks"
+  class="viewer-shell"
   [class.is-fullscreen]="isFullscreen()"
   [class.is-ready]="viewerState() === 'ready' && viewMode() === '3d'"
   [attr.data-lenis-prevent]="isFullscreen() ? '' : null"
@@ -8,9 +8,6 @@
   role="region"
   [attr.aria-label]="t(product().name)"
 >
-  <!-- Subtle Model Code Watermark -->
-  <span class="viewer-watermark" aria-hidden="true">{{ product().modelCode }}</span>
-
   <!-- Top Telemetry & Mode Bar -->
   <div class="viewer-top-bar">
     <div class="viewer-ident">
@@ -20,7 +17,6 @@
 
       @if (viewerState() === 'ready' && viewMode() === '3d') {
         <span class="badge-360">
-          <span class="badge-dot" aria-hidden="true"></span>
           <span>{{ t(copy.badge360) }}</span>
         </span>
       }

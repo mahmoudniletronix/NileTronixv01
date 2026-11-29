@@ -10,90 +10,6 @@
   overflow: hidden;
 }
 
-.footer-signal-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.footer-track {
-  stroke: rgba(255, 255, 255, 0.04);
-  stroke-width: 1;
-  stroke-linejoin: round;
-}
-
-.footer-pulse {
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 15 85;
-  stroke-dashoffset: 115;
-  animation: ntFooterSignal 16s linear infinite;
-}
-
-@keyframes ntFooterSignal {
-  0% {
-    stroke-dashoffset: 115;
-  }
-  100% {
-    stroke-dashoffset: -15;
-  }
-}
-
-/* Architectural Top Datum Mirroring Hero Signature */
-.footer-datum-bar {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  border-block-start: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.footer-top-line {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 3px;
-  background-color: transparent;
-}
-
-.footer-top-line::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: 0;
-  inset-block: 0;
-  width: 52px;
-  background-color: var(--nt-brand-red);
-}
-
-.footer-top-line::after {
-  content: '';
-  position: absolute;
-  inset-inline-start: 56px;
-  inset-block: 0;
-  width: 12px;
-  background-color: rgba(255, 255, 255, 0.36);
-}
-
-/* Subtle Architectural Ghost Watermark */
-.footer-watermark {
-  position: absolute;
-  inset-inline: 0;
-  bottom: -0.18em;
-  text-align: center;
-  font-family: var(--nt-font-display);
-  font-size: clamp(4.5rem, 12.5vw, 11rem);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.024);
-  line-height: 0.9;
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
-}
-
 .footer-inner {
   position: relative;
   z-index: 2;
@@ -331,16 +247,5 @@
   .footer-bottom {
     padding-inline-end: 0;
     padding-block-end: 3.5rem;
-  }
-}
-
-.site-footer.is-offscreen .footer-pulse {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .footer-pulse {
-    animation: none;
-    opacity: 0;
   }
 }

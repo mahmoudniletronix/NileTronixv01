@@ -118,23 +118,13 @@
 .dossier-meta {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-block-end: 0.65rem;
+  margin-block-end: 0.55rem;
   font-size: var(--nt-caption-size);
   font-weight: 700;
 }
 
-.dossier-counter {
-  color: var(--nt-brand-red-ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.dossier-sep {
-  color: var(--nt-border-strong);
-}
-
 .dossier-badge {
-  color: var(--nt-text-secondary);
+  color: var(--nt-brand-red-ink);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -271,17 +261,6 @@
   font-weight: 700;
   background-color: var(--nt-surface-soft);
   border-color: var(--nt-border);
-}
-
-.index-num {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--nt-slate-ink);
-}
-
-.index-row-btn.is-active .index-num {
-  color: var(--nt-brand-red-ink);
 }
 
 .index-name {

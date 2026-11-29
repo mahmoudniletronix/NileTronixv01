@@ -76,19 +76,6 @@
   color: var(--nt-text-on-dark);
 }
 
-.tab-index {
-  font-family: var(--nt-font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-  color: var(--nt-text-secondary);
-}
-
-.sector-tab.is-active .tab-index {
-  color: var(--nt-brand-red);
-}
-
 /* ==========================================================================
    Expanding Architectural Panels Deck (Wide Desktop Showcase — 60fps Tuned)
    ========================================================================== */
@@ -199,17 +186,15 @@
   gap: 1.25rem;
 }
 
-/* Top Engineering Datum Row */
+/* Top Eyebrow Row */
 .stage-topbar {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.6rem;
   font-size: 0.78125rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.84);
+  color: var(--nt-silver-on-dark);
 }
 
 :host-context([dir='rtl']) .stage-topbar {
@@ -218,38 +203,8 @@
   font-size: 0.84375rem;
 }
 
-.stage-index {
-  font-family: var(--nt-font-display);
-  color: var(--nt-text-on-dark);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.stage-datum {
-  position: relative;
-  display: inline-block;
-  width: 24px;
-  height: 2px;
-  background-color: var(--nt-brand-red);
-  flex-shrink: 0;
-}
-
-.stage-datum::after {
-  content: '';
-  position: absolute;
-  inset-inline-end: -6px;
-  top: 0;
-  width: 4px;
-  height: 2px;
-  background-color: rgba(255, 255, 255, 0.42);
-}
-
 .stage-subtitle {
-  padding-inline-start: 0.25rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: inherit;
 }
 
 /* Middle Editorial Headline & Lead */
@@ -380,46 +335,16 @@
   z-index: 2;
   width: 100%;
   height: 100%;
-  padding: 1.35rem 0.65rem;
+  padding: 1.5rem 0.65rem;
   border: 0;
   background: transparent;
   color: var(--nt-text-on-dark);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   cursor: pointer;
   text-align: center;
-}
-
-.spine-top {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.spine-num {
-  font-size: 0.75rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
-  color: var(--nt-silver-on-dark);
-}
-
-.spine-rule {
-  display: block;
-  width: 1px;
-  height: 28px;
-  background-color: var(--nt-border-on-dark-strong);
-  transition:
-    background-color var(--nt-dur-fast) var(--nt-ease),
-    height var(--nt-dur-fast) var(--nt-ease);
-}
-
-.industry-panel:not(.is-active):hover .spine-rule {
-  background-color: var(--nt-brand-red);
-  height: 40px;
 }
 
 .spine-label {

@@ -56,12 +56,6 @@ export class IndustriesServeComponent implements AfterViewInit, OnDestroy {
     () => this.industries[this.activeIndex()] ?? this.industries[0]
   );
 
-  protected readonly formattedIndex = computed(() =>
-    String(this.activeIndex() + 1).padStart(2, '0')
-  );
-
-  protected readonly formattedTotal = String(INDUSTRIES_CATALOG.length).padStart(2, '0');
-
   private viewReady = false;
   private activeTimeline: ReturnType<typeof GsapType.timeline> | null = null;
   private destroyed = false;
@@ -88,10 +82,6 @@ export class IndustriesServeComponent implements AfterViewInit, OnDestroy {
 
   protected t(text: LocalizedText): string {
     return this.lang() === 'ar' ? text.ar : text.en;
-  }
-
-  protected formatNum(index: number): string {
-    return String(index + 1).padStart(2, '0');
   }
 
   protected selectIndustry(id: IndustryId): void {

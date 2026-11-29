@@ -74,10 +74,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private openedViaHover = false;
   private scrollRafId: number | null = null;
   private routerSub: Subscription | null = null;
-  private resizeObserver: ResizeObserver | null = null;
   private cachedViewportHeight = 800;
-  private cachedSectionOffsets: Array<{ id: Exclude<NavSectionId, 'home'>; top: number }> = [];
-  private offsetsDirty = true;
 
   private readonly boundPassiveScroll = () => {
     if (this.scrollRafId !== null) return;
@@ -88,7 +85,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
   };
 
   private readonly boundResize = () => {
-    this.offsetsDirty = true;
     this.cachedViewportHeight = window.innerHeight || 800;
     this.boundPassiveScroll();
   };
@@ -112,7 +108,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => {
         this.syncRouteState(event.urlAfterRedirects);
-        this.offsetsDirty = true;
         if (this.isBrowser) {
           this.syncScrollState();
         }
@@ -124,12 +119,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.ngZone.runOutsideAngular(() => {
       window.addEventListener('scroll', this.boundPassiveScroll, { passive: true });
       window.addEventListener('resize', this.boundResize, { passive: true });
-      if (typeof ResizeObserver !== 'undefined' && this.document.body) {
-        this.resizeObserver = new ResizeObserver(() => {
-          this.offsetsDirty = true;
-        });
-        this.resizeObserver.observe(this.document.body);
-      }
     });
   }
 
@@ -137,8 +126,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.clearCloseTimer();
     this.routerSub?.unsubscribe();
     this.routerSub = null;
-    this.resizeObserver?.disconnect();
-    this.resizeObserver = null;
     if (this.scrollRafId !== null) {
       cancelAnimationFrame(this.scrollRafId);
       this.scrollRafId = null;
@@ -159,21 +146,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
-  private refreshSectionOffsets(): void {
-    const next: Array<{ id: Exclude<NavSectionId, 'home'>; top: number }> = [];
-    for (const id of HeaderComponent.SECTION_ORDER) {
-      const el = this.document.getElementById(id);
-      if (el) {
-        next.push({ id, top: el.offsetTop });
-      }
-    }
-    this.cachedSectionOffsets = next;
-    this.offsetsDirty = false;
-  }
-
   private syncScrollState(): void {
     const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
-    const nextScrolled = scrollY >= this.cachedViewportHeight * 0.8;
+    const nextScrolled = scrollY >= this.cachedViewportHeight * 0.65;
 
     const currentUrl = this.router.url.split('#')[0];
     let nextSection: NavSectionId = 'home';
@@ -181,13 +156,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (currentUrl.startsWith('/solutions/')) {
       nextSection = 'solutions';
     } else if (this.isHomeRoute()) {
-      if (this.offsetsDirty || this.cachedSectionOffsets.length === 0) {
-        this.refreshSectionOffsets();
-      }
-      const offset = 140;
-      for (const entry of this.cachedSectionOffsets) {
-        if (entry.top - offset <= scrollY) {
-          nextSection = entry.id;
+      const activationLine = 190;
+      for (const id of HeaderComponent.SECTION_ORDER) {
+        const el = this.document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= activationLine) {
+          nextSection = id;
           break;
         }
       }
@@ -224,15 +197,17 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   private smoothScrollTo(section: NavSectionId): void {
-    const headerHeight = 76;
     if (section === 'home') {
       this.smoothScroll.scrollToTop();
       return;
     }
 
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
+    const scrollOffset = section === 'solutions' && !isMobile ? -76 : isMobile ? -84 : -82;
+
     this.smoothScroll.scrollToElement(section, {
-      offset: -headerHeight,
-      duration: 1.05,
+      offset: scrollOffset,
+      duration: 0.95,
     });
   }
 

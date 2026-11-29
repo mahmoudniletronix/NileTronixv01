@@ -8,7 +8,6 @@ import {
   OnDestroy,
   OnInit,
   PLATFORM_ID,
-  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -131,13 +130,11 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
         }
       </div>
 
-      <!-- Main Floating Social Toggle Button with Auto-Cycling Icon -->
+      <!-- Main Floating Social Toggle Button (Restrained NileTronix Identity) -->
       <button
         type="button"
         class="fab-trigger"
         [class.is-open]="isOpen()"
-        [style.--active-brand]="activeItem().brandColor"
-        [style.--active-bg]="activeItem().brandBg"
         [attr.aria-expanded]="isOpen()"
         [attr.aria-label]="
           isOpen()
@@ -146,16 +143,15 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
         "
         (click)="toggle()"
       >
-        <span class="fab-pulse" aria-hidden="true"></span>
         @if (isOpen()) {
-          <app-nt-icon name="close" class="fab-icon is-close" [size]="18" />
+          <app-nt-icon name="close" class="fab-icon is-close" [size]="16" />
         } @else {
           @for (item of items; track item.id; let idx = $index) {
             <app-nt-icon
               [name]="item.icon"
               class="fab-icon cycle-icon"
               [class.is-current]="idx === activeIconIndex()"
-              [size]="20"
+              [size]="17"
             />
           }
         }
@@ -165,12 +161,12 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
   styles: `
     .social-fab-wrap {
       position: fixed;
-      inset-block-end: 5.15rem;
-      inset-inline-end: 1.5rem;
+      inset-block-end: 4.15rem;
+      inset-inline-end: 0.65rem;
       z-index: 155;
-      width: 46px;
-      height: 46px;
-      --arc-radius: 78px;
+      width: 38px;
+      height: 38px;
+      --arc-radius: 68px;
       --arc-dir: 1;
     }
 
@@ -186,25 +182,26 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
 
     .arc-btn {
       position: absolute;
-      inset: 3px;
-      width: 44px;
-      height: 44px;
+      inset: 0;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: var(--brand-bg);
+      background: var(--nt-navy);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.08rem;
+      font-size: 1rem;
       text-decoration: none;
-      box-shadow: 0 10px 24px rgba(8, 47, 67, 0.22);
+      box-shadow: 0 8px 20px rgba(10, 25, 36, 0.22);
       opacity: 0;
       transform: translate3d(0, 0, 0) scale(0.35);
       pointer-events: none;
       transition:
         transform 260ms cubic-bezier(0.4, 0, 1, 1) var(--arc-close-delay, 0ms),
         opacity 200ms var(--nt-ease) var(--arc-close-delay, 0ms),
-        filter 180ms var(--nt-ease),
+        background 180ms var(--nt-ease),
         box-shadow 180ms var(--nt-ease);
     }
 
@@ -217,48 +214,49 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
         0
       ) scale(1);
       transition:
-        transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--arc-open-delay, 0ms),
-        opacity 280ms var(--nt-ease) var(--arc-open-delay, 0ms),
-        filter 180ms var(--nt-ease),
+        transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--arc-open-delay, 0ms),
+        opacity 260ms var(--nt-ease) var(--arc-open-delay, 0ms),
+        background 180ms var(--nt-ease),
         box-shadow 180ms var(--nt-ease);
     }
 
     .arc-btn:hover,
     .arc-btn:focus-visible {
-      filter: brightness(1.08);
-      box-shadow: 0 12px 28px rgba(8, 47, 67, 0.3);
+      background: var(--brand-bg);
+      border-color: transparent;
+      box-shadow: 0 10px 24px rgba(10, 25, 36, 0.28);
       outline: none;
     }
 
-    /* Main Floating Social Trigger */
+    /* Main Floating Social Trigger (Clean NileTronix Navy) */
     .fab-trigger {
       position: relative;
       z-index: 2;
-      width: 46px;
-      height: 46px;
+      width: 38px;
+      height: 38px;
       padding: 0;
-      border: 0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 50%;
-      background: var(--active-bg);
+      background: rgba(10, 25, 36, 0.92);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 12px 28px rgba(8, 47, 67, 0.28);
+      box-shadow: 0 8px 22px rgba(10, 25, 36, 0.22);
       cursor: pointer;
       transition:
-        background 360ms var(--nt-ease),
-        transform 200ms var(--nt-ease),
-        filter 200ms var(--nt-ease);
+        background-color 200ms var(--nt-ease),
+        transform 200ms var(--nt-ease);
     }
 
     .fab-trigger:hover {
-      filter: brightness(1.06);
-      transform: scale(1.06);
+      background: var(--nt-brand-red);
+      border-color: transparent;
+      transform: scale(1.05);
     }
 
     .fab-trigger.is-open {
-      background: var(--nt-dark-navy);
+      background: var(--nt-navy);
     }
 
     .fab-trigger.is-open:hover {
@@ -270,24 +268,8 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
       outline-offset: 3px;
     }
 
-    .fab-pulse {
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 2px solid var(--active-brand);
-      opacity: 0;
-      pointer-events: none;
-      animation: socialPulse 2.8s var(--nt-ease) infinite;
-      transition: border-color 320ms var(--nt-ease);
-    }
-
-    .fab-trigger.is-open .fab-pulse {
-      animation: none;
-      opacity: 0;
-    }
-
     .fab-icon {
-      font-size: 1.2rem;
+      font-size: 1rem;
       line-height: 1;
     }
 
@@ -307,23 +289,7 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
     }
 
     .fab-icon.is-close {
-      font-size: 1.1rem;
       animation: closeSpinIn 240ms var(--nt-ease) both;
-    }
-
-    @keyframes socialPulse {
-      0% {
-        transform: scale(0.92);
-        opacity: 0.55;
-      }
-      70% {
-        transform: scale(1.26);
-        opacity: 0;
-      }
-      100% {
-        transform: scale(1.26);
-        opacity: 0;
-      }
     }
 
     @keyframes closeSpinIn {
@@ -337,32 +303,14 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
       }
     }
 
+    /* Mobile: hide entirely — social links are in footer/contact */
     @media (max-width: 767px) {
       .social-fab-wrap {
-        inset-block-end: 4.75rem;
-        inset-inline-end: 1.1rem;
-        width: 46px;
-        height: 46px;
-        --arc-radius: 68px;
-      }
-
-      .fab-trigger {
-        width: 46px;
-        height: 46px;
-      }
-
-      .arc-btn {
-        inset: 2px;
-        width: 42px;
-        height: 42px;
-        font-size: 1rem;
+        display: none;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .fab-pulse {
-        animation: none;
-      }
       .cycle-icon {
         transition: opacity 150ms linear;
         transform: none;
@@ -388,9 +336,6 @@ export class SocialFabComponent implements OnInit, OnDestroy {
 
   protected readonly isOpen = signal(false);
   protected readonly activeIconIndex = signal(0);
-  protected readonly activeItem = computed(
-    () => this.items[this.activeIconIndex()] ?? this.items[0]
-  );
 
   private cycleTimer: ReturnType<typeof setInterval> | null = null;
 

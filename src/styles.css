@@ -79,10 +79,10 @@
   --nt-shadow-md: 0 12px 28px rgba(10, 25, 36, 0.11);
   --nt-shadow-dark-stage: 0 22px 48px -14px rgba(0, 0, 0, 0.48);
 
-  /* 8. Typography Families */
-  --nt-font-en: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --nt-font-en-display: 'Space Grotesk', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-  --nt-font-ar: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  /* 8. Typography Families (IBM Plex Enterprise Bilingual System) */
+  --nt-font-en: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --nt-font-en-display: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --nt-font-ar: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
   --nt-font-sans: var(--nt-font-en);
   --nt-font-display: var(--nt-font-en-display);
 
@@ -229,49 +229,29 @@ a {
   }
 }
 
-/* Smooth anchor scroll clearance beneath sticky header */
+/* Smooth anchor scroll clearance beneath sticky floating header */
 app-solutions-showcase[id],
 app-industries-serve[id],
 app-site-products[id],
 app-references[id],
 app-contact-section[id] {
-  scroll-margin-top: calc(var(--nt-header-height) + 12px);
+  scroll-margin-top: calc(var(--nt-header-height) + 16px);
 }
 
 /* ==========================================================================
    Engineering Alignment System & Editorial Typography Primitives
    ========================================================================== */
 
-/* Editorial Section Index + Eyebrow Lockup */
+/* Editorial Section Eyebrow */
 .nt-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
+  display: block;
   margin: 0 0 0.75rem;
   font-size: var(--nt-eyebrow-size);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--nt-slate-ink);
+  color: var(--nt-brand-red-ink);
   line-height: 1.25;
-}
-
-.nt-eyebrow-index {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--nt-text-primary);
-  font-family: var(--nt-font-display);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
-}
-
-.nt-eyebrow-index::after {
-  content: '';
-  display: inline-block;
-  width: 22px;
-  height: 2px;
-  background-color: var(--nt-brand-red);
 }
 
 html[dir='rtl'] .nt-eyebrow {
@@ -284,9 +264,9 @@ html[dir='rtl'] .nt-eyebrow {
 .nt-section-title {
   margin: 0;
   font-size: var(--nt-h2-size);
-  font-weight: 800;
-  line-height: 1.09;
-  letter-spacing: -0.028em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.026em;
   color: var(--nt-text-primary);
 }
 
@@ -335,45 +315,6 @@ html[dir='rtl'] .nt-section-title {
     linear-gradient(to right, var(--nt-grid-line-dark) 1px, transparent 1px),
     linear-gradient(to bottom, var(--nt-grid-line-dark) 1px, transparent 1px);
   background-size: var(--nt-grid-size) var(--nt-grid-size);
-}
-
-/* Minimal Technical Corner Registration Marks */
-.nt-corner-marks {
-  position: relative;
-}
-
-.nt-corner-marks::before,
-.nt-corner-marks::after {
-  content: '';
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.nt-corner-marks::before {
-  top: 12px;
-  inset-inline-start: 12px;
-  border-top: 1.5px solid var(--nt-corner-mark-light);
-  border-inline-start: 1.5px solid var(--nt-corner-mark-light);
-}
-
-.nt-corner-marks::after {
-  bottom: 12px;
-  inset-inline-end: 12px;
-  border-bottom: 1.5px solid var(--nt-corner-mark-light);
-  border-inline-end: 1.5px solid var(--nt-corner-mark-light);
-}
-
-.nt-corner-marks-dark::before {
-  border-top-color: var(--nt-corner-mark-dark);
-  border-inline-start-color: var(--nt-corner-mark-dark);
-}
-
-.nt-corner-marks-dark::after {
-  border-bottom-color: var(--nt-corner-mark-dark);
-  border-inline-end-color: var(--nt-corner-mark-dark);
 }
 
 /* Screen-reader only utility */

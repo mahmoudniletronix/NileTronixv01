@@ -12,12 +12,11 @@ import {
 import { RouterLink } from '@angular/router';
 import { loadGsapWithScrollTrigger } from '../../core/animation/gsap-loader';
 import { LanguageService } from '../../core/i18n/language.service';
-import { NtSpotlightDirective } from '../../shared/directives/nt-spotlight.directive';
 import { NtIconComponent } from '../../shared/ui/nt-icon.component';
 
 @Component({
   selector: 'app-footer',
-  imports: [RouterLink, NtIconComponent, NtSpotlightDirective],
+  imports: [RouterLink, NtIconComponent],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -64,7 +63,6 @@ export class FooterComponent implements AfterViewInit, OnDestroy {
       if (this.destroyed) return;
 
       const root = this.footerRootRef.nativeElement;
-      const isRtl = this.langService.isRtl();
 
       // Safe onEnter reveal: footer always stays at opacity: 1 in resting DOM
       this.gsapCtx = gsap.context(() => {
@@ -73,20 +71,9 @@ export class FooterComponent implements AfterViewInit, OnDestroy {
           start: 'top 95%',
           once: true,
           onEnter: () => {
-            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-            const topLine = root.querySelector('.footer-top-line');
             const cols = root.querySelectorAll('.footer-brand, .footer-col');
-
-            if (topLine) {
-              tl.fromTo(
-                topLine,
-                { scaleX: 0, transformOrigin: isRtl ? 'right center' : 'left center' },
-                { scaleX: 1, duration: 0.65, ease: 'power2.out', clearProps: 'transform' },
-                0
-              );
-            }
             if (cols.length) {
-              tl.fromTo(
+              gsap.fromTo(
                 cols,
                 { opacity: 0.55, y: 12 },
                 {
@@ -94,9 +81,9 @@ export class FooterComponent implements AfterViewInit, OnDestroy {
                   y: 0,
                   duration: 0.45,
                   stagger: 0.06,
+                  ease: 'power3.out',
                   clearProps: 'transform,opacity',
-                },
-                0.06
+                }
               );
             }
           },

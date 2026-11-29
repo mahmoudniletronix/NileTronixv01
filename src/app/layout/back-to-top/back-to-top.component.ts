@@ -47,20 +47,20 @@ import { NtIconComponent } from '../../shared/ui/nt-icon.component';
   styles: `
     .back-to-top {
       position: fixed;
-      inset-block-end: 1.5rem;
-      inset-inline-end: 1.5rem;
+      inset-block-end: 1.1rem;
+      inset-inline-end: 0.65rem;
       z-index: 150;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 46px;
-      height: 46px;
+      width: 38px;
+      height: 38px;
       padding: 0;
       border: 0;
       border-radius: 50%;
-      background-color: rgba(10, 25, 36, 0.94);
+      background-color: rgba(10, 25, 36, 0.92);
       color: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 8px 24px rgba(10, 25, 36, 0.24);
+      box-shadow: 0 8px 22px rgba(10, 25, 36, 0.22);
       cursor: pointer;
       opacity: 0;
       transform: translateY(12px) scale(0.92);
@@ -128,10 +128,10 @@ import { NtIconComponent } from '../../shared/ui/nt-icon.component';
 
     @media (max-width: 767px) {
       .back-to-top {
-        inset-block-end: 1.1rem;
-        inset-inline-end: 1.1rem;
-        width: 44px;
-        height: 44px;
+        inset-block-end: 0.85rem;
+        inset-inline-end: 0.85rem;
+        width: 40px;
+        height: 40px;
       }
     }
   `,

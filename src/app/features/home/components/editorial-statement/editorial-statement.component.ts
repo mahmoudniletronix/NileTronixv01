@@ -69,14 +69,11 @@ const STATEMENT_AR: readonly StatementWord[] = [
 
         <div class="statement-layout">
           <p class="statement-meta">
-            <span class="meta-dot" aria-hidden="true"></span>
-            <span>
-              {{
-                lang() === 'ar'
-                  ? 'تكامل كامل من التصميم للتشغيل'
-                  : 'END-TO-END SYSTEMS INTEGRATION'
-              }}
-            </span>
+            {{
+              lang() === 'ar'
+                ? 'تكامل كامل من التصميم للتشغيل'
+                : 'END-TO-END SYSTEMS INTEGRATION'
+            }}
           </p>
 
           <p #statementCopy class="statement-copy">
@@ -84,14 +81,6 @@ const STATEMENT_AR: readonly StatementWord[] = [
               <span class="statement-word" [class.is-accent]="word.accent">{{ word.text }}</span>{{ ' ' }}
             }
           </p>
-
-          <div class="statement-pillars" aria-hidden="true">
-            <span>{{ lang() === 'ar' ? 'تطوير البرمجيات' : 'SOFTWARE PLATFORMS' }}</span>
-            <span class="pillar-sep">/</span>
-            <span>{{ lang() === 'ar' ? 'الأجهزة الميدانية' : 'FIELD HARDWARE' }}</span>
-            <span class="pillar-sep">/</span>
-            <span>{{ lang() === 'ar' ? 'التيار الخفيف والتكامل' : 'LOW-CURRENT & INTEGRATION' }}</span>
-          </div>
         </div>
 
         <span #bottomRule class="statement-rule" aria-hidden="true"></span>
@@ -111,7 +100,7 @@ const STATEMENT_AR: readonly StatementWord[] = [
     }
 
     .statement-inner {
-      padding-block: clamp(48px, 5vw, 84px);
+      padding-block: clamp(20px, 2.5vw, 40px);
     }
 
     .statement-rule {
@@ -122,37 +111,26 @@ const STATEMENT_AR: readonly StatementWord[] = [
     }
 
     .statement-layout {
-      padding-block: clamp(2.5rem, 4.8vw, 4.5rem);
+      padding-block: clamp(2rem, 3.6vw, 3.25rem);
       display: flex;
       flex-direction: column;
-      gap: clamp(1.35rem, 2.2vw, 2rem);
+      gap: clamp(1rem, 1.8vw, 1.5rem);
       max-width: 1080px;
     }
 
     .statement-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
       margin: 0;
       font-size: var(--nt-eyebrow-size);
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--nt-text-secondary);
+      color: var(--nt-brand-red-ink);
     }
 
     :host-context([dir='rtl']) .statement-meta {
       letter-spacing: 0.02em;
       text-transform: none;
       font-size: 0.84375rem;
-    }
-
-    .meta-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--nt-brand-red);
-      flex-shrink: 0;
     }
 
     .statement-copy {
@@ -179,31 +157,6 @@ const STATEMENT_AR: readonly StatementWord[] = [
 
     .statement-word.is-accent {
       color: var(--nt-navy);
-      text-decoration: underline;
-      text-decoration-color: rgba(231, 31, 53, 0.34);
-      text-decoration-thickness: 2px;
-      text-underline-offset: 0.2em;
-    }
-
-    .statement-pillars {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.6rem 0.9rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--nt-text-secondary);
-    }
-
-    :host-context([dir='rtl']) .statement-pillars {
-      letter-spacing: 0.01em;
-      font-size: 0.84375rem;
-    }
-
-    .pillar-sep {
-      color: var(--nt-brand-red);
-      font-weight: 700;
     }
 
     @media (max-width: 767px) {

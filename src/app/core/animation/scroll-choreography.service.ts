@@ -108,35 +108,13 @@ export class ScrollChoreographyService {
           once: true,
           onEnter: () => {
             const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-            animateEditorialHeader(tl, solutionsRoot, '.section-eyebrow', '.section-headline');
-
-            const navGroup = solutionsRoot.querySelector('.header-nav-group');
-            const stage = solutionsRoot.querySelector('.cinema-stage');
-
-            if (navGroup) {
-              tl.fromTo(
-                navGroup,
-                { opacity: 0.35, y: 12 },
-                { opacity: 1, y: 0, duration: 0.52, clearProps: 'transform,opacity' },
-                0.12
-              );
-            }
-
-            if (stage) {
-              tl.fromTo(
-                stage,
-                { opacity: 0.5, y: 24, scale: 0.985 },
-                {
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                  duration: 0.72,
-                  ease: 'power3.out',
-                  clearProps: 'transform,opacity',
-                },
-                0.14
-              );
-            }
+            animateEditorialHeader(
+              tl,
+              solutionsRoot,
+              '.section-eyebrow',
+              '.section-headline',
+              '.header-desc'
+            );
           },
         });
       }

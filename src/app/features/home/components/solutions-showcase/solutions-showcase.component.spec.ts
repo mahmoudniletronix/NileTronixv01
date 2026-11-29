@@ -12,56 +12,63 @@ describe('SolutionsShowcaseComponent', () => {
     }).compileComponents();
   });
 
-  it('should render all 5 layered product deck cards with Q-Control active by default', () => {
+  it('should render all 5 chapters with Q-Control active and arrow controls for its 3 screens', () => {
     const fixture = TestBed.createComponent(SolutionsShowcaseComponent);
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
-    const cards = el.querySelectorAll('.deck-card');
-    expect(cards.length).toBe(5);
-    expect(cards[0].classList.contains('is-active')).toBe(true);
-    expect(el.querySelector('.spotlight-name')?.textContent?.trim()).toBe('Q-Control');
-    expect(el.querySelector('.counter-active')?.textContent?.trim()).toBe('01');
+    const chapters = el.querySelectorAll('.story-chapter');
+    const dashes = el.querySelectorAll('.screen-dash');
+
+    expect(chapters.length).toBe(5);
+    expect(chapters[0].classList.contains('is-active')).toBe(true);
+    expect(chapters[0].querySelector('.chapter-title')?.textContent?.trim()).toBe('Q-Control');
+    expect(dashes.length).toBe(3);
+    expect(dashes[0].classList.contains('is-active')).toBe(true);
+    expect(el.querySelector('.caption-title')?.textContent?.trim()).toBe('Hall Display');
   });
 
-  it('should wrap around cleanly on next and previous arrow clicks', () => {
+  it('should cycle screens via next/prev arrow buttons and switch chapters cleanly', () => {
     const fixture = TestBed.createComponent(SolutionsShowcaseComponent);
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
-    const prevBtn = el.querySelector('.stage-arrow-prev') as HTMLButtonElement;
-    const nextBtn = el.querySelector('.stage-arrow-next') as HTMLButtonElement;
+    const nextBtn = el.querySelector('.screen-arrow-next') as HTMLButtonElement;
+    const prevBtn = el.querySelector('.screen-arrow-prev') as HTMLButtonElement;
 
-    // Wrap backward 01 -> 05
-    prevBtn.click();
-    fixture.detectChanges();
-    expect(el.querySelector('.counter-active')?.textContent?.trim()).toBe('05');
-    expect(el.querySelector('.spotlight-name')?.textContent?.trim()).toBe('AI Vision & Security');
-
-    // Wrap forward 05 -> 01
     nextBtn.click();
     fixture.detectChanges();
-    expect(el.querySelector('.counter-active')?.textContent?.trim()).toBe('01');
-    expect(el.querySelector('.spotlight-name')?.textContent?.trim()).toBe('Q-Control');
+    expect(el.querySelector('.caption-title')?.textContent?.trim()).toBe('Window Display');
+
+    prevBtn.click();
+    fixture.detectChanges();
+    expect(el.querySelector('.caption-title')?.textContent?.trim()).toBe('Hall Display');
+
+    const chapters = el.querySelectorAll('.story-chapter') as NodeListOf<HTMLElement>;
+    chapters[4].click(); // AI Vision & Security (6 screens)
+    fixture.detectChanges();
+
+    expect(chapters[4].classList.contains('is-active')).toBe(true);
+    expect(chapters[4].querySelector('.chapter-title')?.textContent?.trim()).toBe(
+      'AI Vision & Security'
+    );
+    expect(el.querySelectorAll('.screen-dash').length).toBe(6);
+    expect(el.querySelector('.caption-title')?.textContent?.trim()).toBe('Zone Flow');
   });
 
-  it('should bring a clicked selector tab or side card to the front', () => {
+  it('should hide screen controls for single-screen solutions like NPark', () => {
     const fixture = TestBed.createComponent(SolutionsShowcaseComponent);
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
-    const selectorTabs = el.querySelectorAll('.selector-item') as NodeListOf<HTMLButtonElement>;
-    selectorTabs[2].click();
+    const chapters = el.querySelectorAll('.story-chapter') as NodeListOf<HTMLElement>;
+    chapters[1].click(); // NPark (1 screen)
     fixture.detectChanges();
 
-    expect(el.querySelector('.counter-active')?.textContent?.trim()).toBe('03');
-    expect(el.querySelector('.spotlight-name')?.textContent?.trim()).toBe('Feedback & Surveys');
-    expect(el.querySelector('.explore-cta')?.getAttribute('href')).toBe(
-      '/solutions/customer-feedback'
-    );
+    expect(el.querySelector('.screen-controls')).toBeNull();
   });
 
-  it('should switch deck copy to Arabic when language changes', () => {
+  it('should switch section copy to Arabic when language changes', () => {
     const fixture = TestBed.createComponent(SolutionsShowcaseComponent);
     const lang = TestBed.inject(LanguageService);
     lang.setLanguage('ar');
@@ -69,6 +76,7 @@ describe('SolutionsShowcaseComponent', () => {
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.section-headline')?.textContent).toContain('أنظمة حقيقية');
+    expect(el.querySelector('.caption-title')?.textContent?.trim()).toBe('شاشة الصالة');
 
     lang.setLanguage('en');
     fixture.detectChanges();

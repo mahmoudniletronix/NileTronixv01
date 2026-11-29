@@ -12,6 +12,18 @@
       [attr.aria-label]="content().brand.homeAriaLabel"
       (click)="navigateToSection('home', $event)"
     >
+      <span class="brand-dark-lockup" [attr.aria-hidden]="!isOverDarkHero()">
+        <img
+          class="brand-emblem"
+          src="images/niletronix-icon.png"
+          alt=""
+          width="32"
+          height="32"
+          loading="eager"
+          decoding="async"
+        />
+        <span class="brand-wordmark">NILETRONIX</span>
+      </span>
       <img
         class="brand-logo"
         src="images/niletronix-logo.png"

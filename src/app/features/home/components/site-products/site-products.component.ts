@@ -65,14 +65,6 @@ export class SiteProductsComponent implements AfterViewInit, OnDestroy {
     return list[this.activeModelIndex()] ?? list[0];
   });
 
-  protected readonly formattedIndex = computed(() =>
-    String(this.activeModelIndex() + 1).padStart(2, '0')
-  );
-
-  protected readonly formattedTotal = computed(() =>
-    String(this.categoryProducts().length).padStart(2, '0')
-  );
-
   private viewReady = false;
   private swapTimeline: ReturnType<typeof GsapType.timeline> | null = null;
   private entranceTimeline: ReturnType<typeof GsapType.timeline> | null = null;
@@ -119,10 +111,6 @@ export class SiteProductsComponent implements AfterViewInit, OnDestroy {
 
   protected t(text: LocalizedText): string {
     return this.lang() === 'ar' ? text.ar : text.en;
-  }
-
-  protected formatNum(idx: number): string {
-    return String(idx + 1).padStart(2, '0');
   }
 
   protected selectCategory(category: ProductCategoryId): void {

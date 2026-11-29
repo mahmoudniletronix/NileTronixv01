@@ -7,10 +7,7 @@
     <!-- Editorial Section Header -->
     <header #sectionHeader class="blueprint-header">
       <div class="header-main">
-        <p class="section-eyebrow nt-eyebrow">
-          <span class="nt-eyebrow-index" aria-hidden="true">03</span>
-          <span>{{ t(copy.eyebrowText) }}</span>
-        </p>
+        <p class="section-eyebrow nt-eyebrow">{{ t(copy.eyebrowText) }}</p>
         <h2 id="site-products-heading" class="section-headline nt-section-title">
           <span>{{ t(copy.headline) }}</span>
         </h2>
@@ -55,8 +52,6 @@
       <div class="spec-dossier">
         <div #dossierCopy class="dossier-head">
           <div class="dossier-meta">
-            <span class="dossier-counter">{{ formattedIndex() }} / {{ formattedTotal() }}</span>
-            <span class="dossier-sep" aria-hidden="true">—</span>
             <span class="dossier-badge">{{ t(activeProduct().categoryBadge) }}</span>
           </div>
 
@@ -99,7 +94,6 @@
                         decoding="async"
                       />
                     </span>
-                    <span class="index-num">{{ formatNum(idx) }}</span>
                     <span class="index-name">{{ t(prod.name) }}</span>
                     <span class="index-code">{{ prod.modelCode }}</span>
                   </button>

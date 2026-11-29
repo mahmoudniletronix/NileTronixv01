@@ -35,7 +35,7 @@ import { CAMERA_PRESETS, CameraPresetId } from '../../models/camera-preset.model
       <div class="controls-group actions-group">
         <button
           type="button"
-          class="ctrl-btn icon-btn"
+          class="ctrl-btn icon-btn zoom-btn"
           [attr.aria-label]="t(copy.zoomIn)"
           [attr.title]="t(copy.zoomIn)"
           (click)="zoomInClicked.emit()"
@@ -45,7 +45,7 @@ import { CAMERA_PRESETS, CameraPresetId } from '../../models/camera-preset.model
 
         <button
           type="button"
-          class="ctrl-btn icon-btn"
+          class="ctrl-btn icon-btn zoom-btn"
           [attr.aria-label]="t(copy.zoomOut)"
           [attr.title]="t(copy.zoomOut)"
           (click)="zoomOutClicked.emit()"
@@ -55,7 +55,7 @@ import { CAMERA_PRESETS, CameraPresetId } from '../../models/camera-preset.model
 
         <button
           type="button"
-          class="ctrl-btn icon-btn"
+          class="ctrl-btn icon-btn rotate-btn"
           [class.is-active]="autoRotate()"
           [attr.aria-label]="t(copy.autoRotate)"
           [attr.title]="t(copy.autoRotate)"
@@ -112,7 +112,7 @@ import { CAMERA_PRESETS, CameraPresetId } from '../../models/camera-preset.model
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 0.35rem;
       max-width: 100%;
       padding: 0.3rem 0.4rem;
@@ -185,9 +185,9 @@ import { CAMERA_PRESETS, CameraPresetId } from '../../models/camera-preset.model
 
     @media (max-width: 767px) {
       .controls-bar {
-        width: 100%;
-        padding: 0.3rem;
-        gap: 0.3rem;
+        width: auto;
+        padding: 0.25rem 0.35rem;
+        gap: 0.25rem;
       }
 
       .ctrl-divider {
@@ -195,28 +195,22 @@ import { CAMERA_PRESETS, CameraPresetId } from '../../models/camera-preset.model
       }
 
       .presets-group {
-        display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        width: 100%;
-        gap: 0.15rem;
-        overflow: visible;
+        display: none;
+      }
+
+      .zoom-btn,
+      .rotate-btn {
+        display: none;
       }
 
       .actions-group {
-        width: 100%;
-        justify-content: space-between;
+        gap: 0.3rem;
+        justify-content: center;
       }
 
       .ctrl-btn {
         min-height: 36px;
         font-size: 0.72rem;
-      }
-
-      .preset-btn {
-        padding: 0 0.2rem;
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
 
       .icon-btn {

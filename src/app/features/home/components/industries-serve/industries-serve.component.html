@@ -6,10 +6,7 @@
     <!-- Editorial Header -->
     <header class="industries-header">
       <div class="header-left">
-        <p class="section-eyebrow nt-eyebrow">
-          <span class="nt-eyebrow-index" aria-hidden="true">02</span>
-          <span>{{ t(copy.eyebrowText) }}</span>
-        </p>
+        <p class="section-eyebrow nt-eyebrow">{{ t(copy.eyebrowText) }}</p>
         <h2 id="industries-section-heading" class="section-headline nt-section-title">
           <span>{{ t(copy.headline) }}</span>
         </h2>
@@ -38,7 +35,6 @@
           (click)="selectIndustry(item.id)"
           (keydown)="onTabKeydown($event, idx)"
         >
-          <span class="tab-index" aria-hidden="true">{{ formatNum(idx) }}</span>
           <span class="tab-label">{{ t(item.name) }}</span>
         </button>
       }
@@ -85,8 +81,6 @@
             <!-- Active Panel Swiss Editorial Content (Top Datum / Middle Headline / Lower Spec Rows + CTA) -->
             <div class="stage-content">
               <div class="stage-topbar">
-                <span class="stage-index">{{ formattedIndex() }} / {{ formattedTotal }}</span>
-                <span class="stage-datum" aria-hidden="true"></span>
                 <span class="stage-subtitle">{{ t(item.subtitle) }}</span>
               </div>
 
@@ -140,11 +134,6 @@
               [attr.aria-label]="t(item.name)"
               (click)="selectIndustry(item.id); $event.stopPropagation()"
             >
-              <span class="spine-top">
-                <span class="spine-num">{{ formatNum(idx) }}</span>
-                <span class="spine-rule" aria-hidden="true"></span>
-              </span>
-
               <span class="spine-label">{{ t(item.name) }}</span>
             </button>
           }
