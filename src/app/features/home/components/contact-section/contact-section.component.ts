@@ -29,7 +29,7 @@ const INQUIRY_TOPICS: readonly InquiryTopic[] = [
   { id: 'feedback', label: { en: 'Customer Survey', ar: 'استبيانات العملاء' } },
   { id: 'traffic', label: { en: 'Traffic Control', ar: 'إدارة المرور' } },
   { id: 'security', label: { en: 'AI Vision & Security', ar: 'الأمن والرؤية الذكية' } },
-  { id: 'hardware', label: { en: 'Kiosks & Displays', ar: 'الأكشاك والشاشات' } },
+  { id: 'hardware', label: { en: 'Kiosks & Displays', ar: 'أجهزة الكيوسك والشاشات' } },
 ];
 
 @Component({

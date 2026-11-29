@@ -7,7 +7,7 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: loadHomeComponent,
-    title: 'NileTronix — Enterprise Technology & Systems Integration',
+    title: 'NileTronix | Queue, Parking & Security Systems in Egypt',
   },
   {
     path: 'solutions',

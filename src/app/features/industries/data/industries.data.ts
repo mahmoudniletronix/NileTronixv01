@@ -11,8 +11,8 @@ export const INDUSTRIES_SECTION_COPY: IndustriesSectionCopy = {
     ar: 'تكنولوجيا تتكيّف مع كل بيئة عمل',
   },
   supportingText: {
-    en: 'Integrated technology solutions for healthcare, finance, commercial facilities, mobility, and public services.',
-    ar: 'حلول تكنولوجية متكاملة لقطاعات الرعاية الصحية، والمالية، والمنشآت التجارية، والمواقف، والخدمات الحكومية.',
+    en: 'Queue management, parking and security systems for hospitals and healthcare, banks and finance, commercial facilities, mobility and public services.',
+    ar: 'أنظمة إدارة الطوابير والمواقف والأمن لقطاعات المستشفيات والرعاية الصحية، والبنوك، والمنشآت التجارية، والمواقف، والخدمات الحكومية.',
   },
   capabilitiesLabel: {
     en: 'Applicable Solutions',
@@ -86,7 +86,7 @@ export const INDUSTRIES_CATALOG: readonly IndustryItem[] = [
       height: 1050,
       alt: {
         en: 'Modern healthcare reception environment equipped with self-service ticketing kiosk and digital queue display.',
-        ar: 'بيئة استقبال حديثة في منشأة رعاية صحية مجهزة بكشك خدمة ذاتية وشاشة نداء رقمية.',
+        ar: 'بيئة استقبال حديثة في منشأة رعاية صحية مجهزة بكيوسك خدمة ذاتية وشاشة نداء رقمية.',
       },
     },
     ctaRoute: '/solutions/queue-management',

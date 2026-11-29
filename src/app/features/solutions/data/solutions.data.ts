@@ -94,7 +94,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
       },
       {
         label: { en: 'Client Interfaces', ar: 'واجهات التشغيل' },
-        value: { en: 'Touch Kiosks, LCD & LED Signage, Teller Terminals', ar: 'أكشاك لمس، شاشات LCD وLED، وحدات شباك' },
+        value: { en: 'Touch Kiosks, LCD & LED Signage, Teller Terminals', ar: 'أجهزة كيوسك لمس، شاشات LCD وLED، وحدات شباك' },
       },
       {
         label: { en: 'Localization', ar: 'دعم اللغات' },
@@ -111,7 +111,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
         title: { en: 'Self-Service Intake & Priority Routing', ar: 'استقبال ذاتي وتوجيه ذكي للأولويات' },
         detail: {
           en: 'Visitors select services on floor kiosks or pre-book digitally, automatically routing VIP, priority, and standard tickets to the right queue.',
-          ar: 'يختار الزائر الخدمة من كشك الخدمة الذاتية ليتم توجيه التذكرة تلقائياً إلى المسار المناسب وفق قواعد الأولوية.',
+          ar: 'يختار الزائر الخدمة من كيوسك الخدمة الذاتية ليتم توجيه التذكرة تلقائياً إلى المسار المناسب وفق قواعد الأولوية.',
         },
       },
       {
@@ -134,7 +134,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
     hardwareEcosystem: [
       {
         code: 'Q-KIOSK AIO',
-        name: { en: 'Curved Floor Ticketing Kiosk', ar: 'كشك إصدار تذاكر أرضي منحني' },
+        name: { en: 'Curved Floor Ticketing Kiosk', ar: 'كيوسك إصدار تذاكر أرضي منحني' },
         role: { en: '21.5" capacitive touch + 80mm thermal ticket printer', ar: 'شاشة لمس 21.5 بوصة + طابعة تذاكر حرارية 80 مم' },
       },
       {
@@ -388,7 +388,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
       },
       {
         phase: { en: '02 · Point-of-Service Capture', ar: '02 · جمع التقييم لحظة الخدمة' },
-        title: { en: 'Frictionless Kiosk, Tablet & QR Feedback', ar: 'تقييم فوري عبر الكشك أو التابلت أو QR' },
+        title: { en: 'Frictionless Kiosk, Tablet & QR Feedback', ar: 'تقييم فوري عبر الكيوسك أو التابلت أو QR' },
         detail: {
           en: 'Customers complete 15-second surveys right at the counter or via QR code—optionally linked to their Q-Control service ticket.',
           ar: 'يقيّم العميل تجربته في ثوانٍ عند الشباك أو عبر رمز QR مع إمكانية الربط المباشر بتذكرة الانتظار.',
@@ -411,8 +411,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
       },
       {
         code: 'Q-KIOSK',
-        name: { en: 'Integrated Kiosk Survey Mode', ar: 'وضع الاستبيان المدمج بالأكشاك' },
-        role: { en: 'Shared floor kiosk deployment in waiting areas', ar: 'تشغيل مباشر على أكشاك الخدمة في صالات الانتظار' },
+        name: { en: 'Integrated Kiosk Survey Mode', ar: 'وضع الاستبيان المدمج بأجهزة الكيوسك' },
+        role: { en: 'Shared floor kiosk deployment in waiting areas', ar: 'تشغيل مباشر على أجهزة كيوسك الخدمة في صالات الانتظار' },
       },
       {
         code: 'QR-POINT',

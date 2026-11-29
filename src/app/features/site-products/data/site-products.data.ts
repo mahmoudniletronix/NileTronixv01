@@ -7,16 +7,16 @@ import {
 export const SITE_PRODUCTS_COPY: SiteProductsCopy = {
   eyebrowNum: '04 /',
   eyebrowText: {
-    en: 'HARDWARE & FIELD SYSTEMS',
-    ar: 'الأجهزة والأنظمة الميدانية',
+    en: 'QUEUE SYSTEM HARDWARE',
+    ar: 'أجهزة نظام الطوابير',
   },
   headline: {
-    en: 'Engineered hardware built to perform',
-    ar: 'أجهزة ميدانية مصممة للعمل المتواصل',
+    en: 'Queue kiosks and calling displays built to perform',
+    ar: 'كيوسك وشاشات نداء لنظام الطوابير مصممة للعمل المتواصل',
   },
   supportingText: {
-    en: 'Self-service ticketing kiosks, LED and LCD calling displays, and counter terminals built for seamless integration with NileTronix software.',
-    ar: 'أكشاك خدمة ذاتية، وشاشات نداء رقمية بتقنيتي LED وLCD، ووحدات استدعاء مصممة للتكامل الكامل مع برمجيات نايل ترونكس.',
+    en: 'Self-service ticket kiosks, LED and LCD calling displays and counter terminals for queue management systems, built for seamless integration with NileTronix software.',
+    ar: 'كيوسك خدمة ذاتية لإصدار التذاكر، وشاشات نداء رقمية بتقنيتي LED وLCD، ووحدات استدعاء لأنظمة إدارة الطوابير واستدعاء العملاء، مصممة للتكامل الكامل مع برمجيات نايل ترونكس.',
   },
   filterAriaLabel: {
     en: 'Hardware categories',
@@ -52,7 +52,7 @@ export const PRODUCT_CATEGORIES: readonly ProductCategoryTab[] = [
   {
     id: 'kiosks',
     icon: 'fa-solid fa-tablet-screen-button',
-    label: { en: 'Self-Service Kiosks', ar: 'أكشاك الخدمة الذاتية' },
+    label: { en: 'Self-Service Kiosks', ar: 'أجهزة كيوسك الخدمة الذاتية' },
   },
   {
     id: 'lcd',
@@ -76,14 +76,14 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
     id: 'kiosk-curved-aio',
     category: 'kiosks',
     modelCode: 'Q-KIOSK AIO',
-    categoryBadge: { en: 'Self-Service Kiosk', ar: 'كشك خدمة ذاتية' },
+    categoryBadge: { en: 'Self-Service Kiosk', ar: 'كيوسك خدمة ذاتية' },
     name: {
       en: 'All-in-One Curved Floor Kiosk',
-      ar: 'كشك خدمة ذاتية متكامل (Curved)',
+      ar: 'كيوسك خدمة ذاتية متكامل (Curved)',
     },
     summary: {
       en: 'Ergonomic floor-standing ticketing terminal with integrated thermal printer and responsive touch display.',
-      ar: 'كشك أرضي بتصميم انسيابي مزود بشاشة لمس وطابعة تذاكر حرارية مدمجة للصالات الحديثة.',
+      ar: 'كيوسك أرضي بتصميم انسيابي مزود بشاشة لمس وطابعة تذاكر حرارية مدمجة للصالات الحديثة.',
     },
     specs: [
       {
@@ -108,7 +108,7 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
       height: 720,
       alt: {
         en: 'NileTronix all-in-one curved floor-standing self-service ticketing kiosk.',
-        ar: 'كشك خدمة ذاتية أرضي متكامل من نايل ترونكس لإصدار التذاكر.',
+        ar: 'كيوسك خدمة ذاتية أرضي متكامل من نايل ترونكس لإصدار التذاكر.',
       },
     },
   },
@@ -116,14 +116,14 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
     id: 'kiosk-slim-dark',
     category: 'kiosks',
     modelCode: 'Q-KIOSK SLIM',
-    categoryBadge: { en: 'Self-Service Kiosk', ar: 'كشك خدمة ذاتية' },
+    categoryBadge: { en: 'Self-Service Kiosk', ar: 'كيوسك خدمة ذاتية' },
     name: {
       en: 'Slim Pedestal Kiosk Terminal',
-      ar: 'كشك خدمة ذاتية نحيف (Slim)',
+      ar: 'كيوسك خدمة ذاتية نحيف (Slim)',
     },
     summary: {
       en: 'Compact dark-frame bilingual kiosk engineered for modern lobbies, banks, and narrow entrances.',
-      ar: 'كشك نحيف بإطار داكن ثنائي اللغة مصمم للبنوك والصالات الحديثة والمداخل المحدودة.',
+      ar: 'كيوسك نحيف بإطار داكن ثنائي اللغة مصمم للبنوك والصالات الحديثة والمداخل المحدودة.',
     },
     specs: [
       {
@@ -148,7 +148,7 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
       height: 720,
       alt: {
         en: 'NileTronix slim pedestal dark-frame self-service ticketing kiosk.',
-        ar: 'كشك خدمة ذاتية نحيف بإطار داكن من نايل ترونكس.',
+        ar: 'كيوسك خدمة ذاتية نحيف بإطار داكن من نايل ترونكس.',
       },
     },
   },
@@ -156,14 +156,14 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
     id: 'kiosk-angled-pro',
     category: 'kiosks',
     modelCode: 'Q-KIOSK PRO',
-    categoryBadge: { en: 'Self-Service Kiosk', ar: 'كشك خدمة ذاتية' },
+    categoryBadge: { en: 'Self-Service Kiosk', ar: 'كيوسك خدمة ذاتية' },
     name: {
       en: 'Angled Touch Ticketing Kiosk',
-      ar: 'كشك تذاكر بشاشة لمس مائلة',
+      ar: 'كيوسك تذاكر بشاشة لمس مائلة',
     },
     summary: {
       en: 'High-durability angled screen kiosk built for comfortable high-volume daily visitor traffic.',
-      ar: 'كشك عملي بشاشة مائلة مريحة للاستخدام ومصمم للعمل الكثيف في المستشفيات والمراكز.',
+      ar: 'كيوسك عملي بشاشة مائلة مريحة للاستخدام ومصمم للعمل الكثيف في المستشفيات والمراكز.',
     },
     specs: [
       {
@@ -188,7 +188,7 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
       height: 720,
       alt: {
         en: 'NileTronix angled touch floor-standing ticketing kiosk.',
-        ar: 'كشك إصدار تذاكر بشاشة لمس مائلة من نايل ترونكس.',
+        ar: 'كيوسك إصدار تذاكر بشاشة لمس مائلة من نايل ترونكس.',
       },
     },
   },
@@ -196,10 +196,10 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
     id: 'kiosk-compact-white',
     category: 'kiosks',
     modelCode: 'Q-KIOSK WIDE',
-    categoryBadge: { en: 'Self-Service Kiosk', ar: 'كشك خدمة ذاتية' },
+    categoryBadge: { en: 'Self-Service Kiosk', ar: 'كيوسك خدمة ذاتية' },
     name: {
       en: 'Widescreen Multilingual Kiosk',
-      ar: 'كشك خدمة ذاتية بشاشة عريضة',
+      ar: 'كيوسك خدمة ذاتية بشاشة عريضة',
     },
     summary: {
       en: 'Landscape widescreen self-service terminal supporting expansive multi-department service menus.',
@@ -228,7 +228,7 @@ export const SITE_PRODUCTS_CATALOG: readonly SiteProductItem[] = [
       height: 720,
       alt: {
         en: 'NileTronix landscape widescreen bilingual ticketing kiosk.',
-        ar: 'كشك خدمة ذاتية بشاشة أفقية عريضة من نايل ترونكس.',
+        ar: 'كيوسك خدمة ذاتية بشاشة أفقية عريضة من نايل ترونكس.',
       },
     },
   },

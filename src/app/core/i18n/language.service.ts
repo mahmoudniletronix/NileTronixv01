@@ -1,4 +1,5 @@
 import { DOCUMENT } from '@angular/common';
+import { Meta } from '@angular/platform-browser';
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 
 export type SupportedLang = 'en' | 'ar';
@@ -121,16 +122,16 @@ const CONTENT_EN: SiteContent = {
   },
   hero: {
     regionLabel: 'NileTronix Enterprise Technology Overview',
-    eyebrow: 'ENTERPRISE TECHNOLOGY · SYSTEMS INTEGRATION · SMART OPERATIONS',
+    eyebrow: 'QUEUE MANAGEMENT · SMART PARKING · SECURITY & LOW CURRENT',
     headlineLine1: 'Engineering',
     headlineAccent: 'Smarter',
     headlineLine2End: 'Operations.',
     description:
-      'Integrated software, intelligent systems, and reliable infrastructure — engineered to simplify business operations across your facilities.',
+      'Queue management systems, self-service ticket kiosks, smart parking and AI security — integrated software and hardware engineered in Egypt for hospitals, banks and high-traffic facilities.',
     primaryCta: 'Explore Solutions',
     secondaryCta: 'Explore Hardware',
     imageAlt:
-      'Modern enterprise service lobby equipped with a NileTronix self-service ticketing kiosk, overhead digital queue display, and organized service counters.',
+      'Hospital and bank service lobby with a NileTronix queue management system: self-service ticket kiosk, overhead digital queue display and organized service counters.',
     indicatorsLabel: 'Core integrated capabilities',
     indicators: [
       { id: 'software', line1: 'Software', line2: 'Solutions' },
@@ -171,7 +172,7 @@ const CONTENT_AR: SiteContent = {
         id: 'queue',
         route: '/solutions/queue-management',
         title: 'أنظمة إدارة الانتظار (Q-Control)',
-        summary: 'أكشاك حجز التذاكر الذاتية، وشاشات العرض الرقمية، وتنظيم تدفق العملاء.',
+        summary: 'أجهزة كيوسك حجز التذاكر الذاتية، وشاشات العرض الرقمية، وتنظيم تدفق العملاء.',
       },
       */
       {
@@ -204,16 +205,16 @@ const CONTENT_AR: SiteContent = {
   },
   hero: {
     regionLabel: 'نبذة عن حلول نايل ترونكس المؤسسية',
-    eyebrow: 'التكنولوجيا المؤسسية · تكامل الأنظمة · العمليات الذكية',
+    eyebrow: 'أنظمة إدارة الطوابير · المواقف الذكية · الأمن والتيار الخفيف',
     headlineLine1: 'نهندس',
     headlineAccent: 'عمليات أذكى',
     headlineLine2End: 'لمنشآتك.',
     description:
-      'برمجيات متكاملة، وأنظمة ذكية، وبنية تحتية موثوقة — مُصممة لتبسيط العمليات التشغيلية ورفع كفاءة منشآتك.',
+      'أنظمة إدارة الطوابير واستدعاء العملاء، وكيوسك الخدمة الذاتية لإصدار التذاكر، والمواقف الذكية، والأمن بالذكاء الاصطناعي — برمجيات وأجهزة متكاملة من مصر للمستشفيات والبنوك والمنشآت عالية الكثافة.',
     primaryCta: 'استكشف الحلول',
     secondaryCta: 'استعرض الأجهزة',
     imageAlt:
-      'ردهة خدمة مؤسسية حديثة مجهزة بكشك خدمة ذاتية لإصدار التذاكر من نايل ترونكس وشاشة رقمية لإدارة الانتظار ومكاتب استقبال منظمة.',
+      'صالة خدمة في مستشفى أو بنك مجهزة بنظام إدارة الطوابير من نايل ترونكس: كيوسك خدمة ذاتية لإصدار التذاكر وشاشة رقمية لاستدعاء العملاء ومكاتب استقبال منظمة.',
     indicatorsLabel: 'القدرات المتكاملة الأساسية',
     indicators: [
       { id: 'software', line1: 'الحلول', line2: 'البرمجية' },
@@ -226,6 +227,7 @@ const CONTENT_AR: SiteContent = {
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   private readonly document = inject(DOCUMENT);
+  private readonly meta = inject(Meta);
 
   readonly lang = signal<SupportedLang>('en');
   readonly dir = computed<'ltr' | 'rtl'>(() => (this.lang() === 'ar' ? 'rtl' : 'ltr'));
@@ -247,8 +249,15 @@ export class LanguageService {
       if (!pathname.startsWith('/solutions/') && pathname !== '/privacy' && pathname !== '/terms') {
         this.document.title =
           currentLang === 'ar'
-            ? 'نايل ترونكس — التكنولوجيا المؤسسية وتكامل الأنظمة'
-            : 'NileTronix — Enterprise Technology & Systems Integration';
+            ? 'نايل ترونكس | أنظمة إدارة الطوابير والمواقف والأمن في مصر'
+            : 'NileTronix | Queue, Parking & Security Systems in Egypt';
+        this.meta.updateTag({
+          name: 'description',
+          content:
+            currentLang === 'ar'
+              ? 'أنظمة إدارة الطوابير واستدعاء العملاء، وكيوسك إصدار التذاكر، وإدارة المواقف NPark، والأمن بالذكاء الاصطناعي والتيار الخفيف للمستشفيات والبنوك في مصر.'
+              : 'Queue management systems, ticket kiosks, NPark parking management, AI security and low current solutions for hospitals, banks and facilities in Egypt.',
+        });
       }
     });
   }
