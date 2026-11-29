@@ -29,43 +29,74 @@
         <!-- Direct Info Strip (Architectural Typographic Directory) -->
         <div class="info-list">
           <div class="info-row">
+            <span class="info-icon" aria-hidden="true">
+              <app-nt-icon name="pin" [size]="17" />
+            </span>
             <div class="info-text">
               <span class="info-label">{{
                 lang() === 'ar' ? 'المقر الرئيسي' : 'Headquarters'
               }}</span>
-              <span class="info-value">
-                {{
-                  lang() === 'ar'
-                    ? '6 عمارات الميريلاند، مصر الجديدة، القاهرة'
-                    : '6 Merryland Buildings, Heliopolis, Cairo'
-                }}
-              </span>
+              <a
+                class="info-value info-link info-location-link"
+                [href]="mapsLink"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>
+                  {{
+                    lang() === 'ar'
+                      ? '6 عمارات الميريلاند، مصر الجديدة، القاهرة'
+                      : '6 Merryland Buildings, Heliopolis, Cairo'
+                  }}
+                </span>
+                <app-nt-icon name="arrow-up-right" class="info-ext-arrow nt-dir-icon" [size]="14" />
+              </a>
             </div>
           </div>
 
-          <div class="info-row">
+          <div class="info-row info-row-phones">
+            <span class="info-icon" aria-hidden="true">
+              <app-nt-icon name="phone" [size]="17" />
+            </span>
             <div class="info-text">
               <span class="info-label">{{
                 lang() === 'ar' ? 'الهاتف وواتساب' : 'Phone & WhatsApp'
               }}</span>
-              @for (p of phones; track p.tel) {
-                <span class="info-value">
-                  <a class="info-link" [href]="'tel:' + p.tel" dir="ltr">{{ p.display }}</a>
-                  <span aria-hidden="true"> · </span>
-                  <a
-                    class="info-link"
-                    [href]="p.whatsapp"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {{ lang() === 'ar' ? 'واتساب' : 'WhatsApp' }}
-                  </a>
-                </span>
-              }
+              <ul class="phone-directory">
+                @for (p of phones; track p.tel) {
+                  <li class="phone-item">
+                    <a
+                      class="phone-dial-link"
+                      [href]="'tel:' + p.tel"
+                      dir="ltr"
+                      [attr.aria-label]="(lang() === 'ar' ? 'اتصل على ' : 'Call ') + p.display"
+                    >
+                      {{ p.display }}
+                    </a>
+                    <a
+                      class="wa-action-link"
+                      [href]="p.whatsapp"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      [attr.aria-label]="
+                        (lang() === 'ar' ? 'تواصل عبر واتساب على ' : 'Chat on WhatsApp at ') +
+                        p.display
+                      "
+                    >
+                      <app-nt-icon name="whatsapp" [size]="15" />
+                      <span>{{ lang() === 'ar' ? 'واتساب' : 'WhatsApp' }}</span>
+                      <app-nt-icon name="arrow-up-right" class="wa-arrow nt-dir-icon" [size]="13" />
+                    </a>
+                  </li>
+                }
+              </ul>
             </div>
           </div>
 
           <div class="info-row">
+            <span class="info-icon" aria-hidden="true">
+              <app-nt-icon name="mail" [size]="17" />
+            </span>
             <div class="info-text">
               <span class="info-label">{{
                 lang() === 'ar' ? 'البريد الإلكتروني' : 'Business Inquiries'
@@ -96,6 +127,9 @@
           </div>
 
           <div class="info-row">
+            <span class="info-icon" aria-hidden="true">
+              <app-nt-icon name="clock" [size]="17" />
+            </span>
             <div class="info-text">
               <span class="info-label">{{
                 lang() === 'ar' ? 'ساعات العمل' : 'Working Hours'

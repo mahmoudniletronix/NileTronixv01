@@ -147,9 +147,9 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
         @if (isOpen()) {
           <app-nt-icon name="close" class="fab-icon is-close" [size]="16" />
         } @else {
-          @for (item of items; track item.id; let idx = $index) {
+          @for (iconName of cycleIcons; track iconName; let idx = $index) {
             <app-nt-icon
-              [name]="item.icon"
+              [name]="iconName"
               class="fab-icon cycle-icon"
               [class.is-current]="idx === activeIconIndex()"
               [size]="17"
@@ -350,6 +350,10 @@ export class SocialFabComponent implements OnInit, OnDestroy {
 
   protected readonly lang = this.langService.lang;
   protected readonly items = SOCIAL_ITEMS;
+  protected readonly cycleIcons: readonly NtIconName[] = [
+    'share-nodes',
+    ...SOCIAL_ITEMS.map((item) => item.icon),
+  ];
 
   protected readonly isOpen = signal(false);
   protected readonly activeIconIndex = signal(0);
@@ -362,7 +366,7 @@ export class SocialFabComponent implements OnInit, OnDestroy {
       this.cycleTimer = setInterval(() => {
         if (!this.isOpen() && typeof document !== 'undefined' && !document.hidden) {
           this.ngZone.run(() => {
-            this.activeIconIndex.update((i) => (i + 1) % this.items.length);
+            this.activeIconIndex.update((i) => (i + 1) % this.cycleIcons.length);
           });
         }
       }, 2600);
