@@ -17,7 +17,7 @@ import { NtIconComponent } from '../../shared/ui/nt-icon.component';
           @if (lang() === 'ar') {
             الرابط الذي طلبته غير متاح أو تم نقله. يمكنك العودة إلى الصفحة الرئيسية لاستعراض أنظمة وأجهزة نايل ترونكس.
           } @else {
-            The page you requested is unavailable or has moved. Return to the homepage to explore NileTronix solutions and hardware.
+            The page you requested is unavailable or has moved. Return to the homepage to explore Niletronix solutions and hardware.
           }
         </p>
         <a class="home-cta" [routerLink]="langService.localizePath('/')">

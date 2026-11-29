@@ -30,7 +30,7 @@ import { NtIconComponent } from '../../shared/ui/nt-icon.component';
               </p>
             } @else {
               <p>
-                NileTronix For Advanced Solutions respects the privacy of visitors and organizations that contact us through this website. Information submitted through the technical consultation form is used solely to review your request and prepare engineering recommendations.
+                Niletronix For Advanced Solutions respects the privacy of visitors and organizations that contact us through this website. Information submitted through the technical consultation form is used solely to review your request and prepare engineering recommendations.
               </p>
               <p>
                 We do not sell or share your contact details with third parties for marketing purposes. To update or remove any inquiry information, contact our team at Info&#64;niletronix.com.
@@ -51,10 +51,10 @@ import { NtIconComponent } from '../../shared/ui/nt-icon.component';
               </p>
             } @else {
               <p>
-                This website presents an overview of software platforms, field hardware, and integration services delivered by NileTronix For Advanced Solutions. Final technical specifications, delivery schedules, warranties, and maintenance terms are governed by signed project agreements.
+                This website presents an overview of software platforms, field hardware, and integration services delivered by Niletronix For Advanced Solutions. Final technical specifications, delivery schedules, warranties, and maintenance terms are governed by signed project agreements.
               </p>
               <p>
-                All product interfaces, brand marks, and materials displayed on this website remain the property of NileTronix For Advanced Solutions or their respective organizations and may not be reproduced without written permission.
+                All product interfaces, brand marks, and materials displayed on this website remain the property of Niletronix For Advanced Solutions or their respective organizations and may not be reproduced without written permission.
               </p>
             }
           </div>

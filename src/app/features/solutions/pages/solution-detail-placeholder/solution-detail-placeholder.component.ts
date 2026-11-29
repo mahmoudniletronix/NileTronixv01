@@ -33,7 +33,7 @@ import { LocalizedText } from '../../models/solution.model';
 
           <nav
             class="sibling-nav"
-            [attr.aria-label]="lang() === 'ar' ? 'أنظمة نايل ترونكس' : 'NileTronix Systems'"
+            [attr.aria-label]="lang() === 'ar' ? 'أنظمة نايل ترونكس' : 'Niletronix Systems'"
           >
             @for (item of catalog; track item.slug) {
               <a
@@ -549,7 +549,7 @@ export class SolutionDetailPlaceholderComponent {
     effect(() => {
       const current = this.solution();
       const currentLang = this.lang();
-      const brand = currentLang === 'ar' ? 'نايل ترونكس' : 'NileTronix';
+      const brand = currentLang === 'ar' ? 'نايل ترونكس' : 'Niletronix';
       this.document.title = `${this.t(current.title)} — ${brand}`;
       this.meta.updateTag({
         name: 'description',

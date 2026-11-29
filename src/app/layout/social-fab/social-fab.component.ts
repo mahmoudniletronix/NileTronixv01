@@ -11,6 +11,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { COMPANY_PHONES } from '../../core/contact/company-contact';
 import { LanguageService } from '../../core/i18n/language.service';
 import { NtIconComponent, NtIconName } from '../../shared/ui/nt-icon.component';
 
@@ -56,7 +57,7 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
     'whatsapp',
     'WhatsApp',
     'واتساب',
-    'https://wa.me/201000000000',
+    COMPANY_PHONES[0].whatsapp,
     '#25d366',
     '#25d366',
     95
@@ -130,7 +131,7 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
         }
       </div>
 
-      <!-- Main Floating Social Toggle Button (Restrained NileTronix Identity) -->
+      <!-- Main Floating Social Toggle Button (Restrained Niletronix Identity) -->
       <button
         type="button"
         class="fab-trigger"
@@ -228,7 +229,7 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
       outline: none;
     }
 
-    /* Main Floating Social Trigger (Clean NileTronix Navy) */
+    /* Main Floating Social Trigger (Clean Niletronix Navy) */
     .fab-trigger {
       position: relative;
       z-index: 2;

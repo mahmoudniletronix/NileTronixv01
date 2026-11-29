@@ -82,17 +82,20 @@
 }
 
 .hero-headline {
-  margin: 0 0 1.5rem;
-  font-size: var(--nt-h1-size);
+  margin: 0 0 1.35rem;
+  max-width: 100%;
+  font-size: clamp(2.15rem, 3.2vw, 3.1rem);
   font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.032em;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
   color: var(--nt-text-on-dark);
+  text-wrap: balance;
 }
 
 :host-context([dir='rtl']) .hero-headline {
+  font-size: clamp(2rem, 3vw, 2.85rem);
   letter-spacing: 0;
-  line-height: 1.18;
+  line-height: 1.24;
 }
 
 .hero-headline-row {
@@ -282,7 +285,7 @@
   }
 
   .hero-headline {
-    font-size: clamp(1.95rem, 8.5vw, 2.45rem);
+    font-size: clamp(1.7rem, 7vw, 2.25rem);
     margin-block-end: 1rem;
   }
 

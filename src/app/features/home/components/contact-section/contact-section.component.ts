@@ -12,6 +12,11 @@ import {
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import {
+  COMPANY_EMAIL,
+  COMPANY_PHONES,
+  CONTACT_FORM_ENDPOINT,
+} from '../../../../core/contact/company-contact';
 import { LanguageService } from '../../../../core/i18n/language.service';
 import { NtMagneticDirective } from '../../../../shared/directives/nt-magnetic.directive';
 import { NtSpotlightDirective } from '../../../../shared/directives/nt-spotlight.directive';
@@ -50,15 +55,18 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
 
   protected readonly lang = this.langService.lang;
   protected readonly topics = INQUIRY_TOPICS;
-  protected readonly companyEmail = 'Info@niletronix.com';
+  protected readonly companyEmail = COMPANY_EMAIL;
+  protected readonly phones = COMPANY_PHONES;
   protected readonly mapsLink = 'https://maps.app.goo.gl/wRaZuHYx6UQc4bCj9';
   protected readonly mapEmbedUrl: SafeResourceUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-    'https://www.google.com/maps?q=NileTronix+For+Advanced+Solutions@30.10099,31.3179473&z=16&output=embed',
+    'https://www.google.com/maps?q=Niletronix+For+Advanced+Solutions@30.10099,31.3179473&z=16&output=embed',
   );
 
   protected readonly selectedTopic = signal<string>('queue');
   protected readonly submitted = signal<boolean>(false);
-  protected readonly submittedMailtoHref = signal<string>('mailto:Info@niletronix.com');
+  protected readonly submittedMailtoHref = signal<string>(`mailto:${COMPANY_EMAIL}`);
+  protected readonly sending = signal<boolean>(false);
+  protected readonly sendFailed = signal<boolean>(false);
   protected readonly mapReady = signal<boolean>(false);
   protected readonly mapActive = signal<boolean>(false);
   protected readonly emailCopied = signal<boolean>(false);
@@ -129,30 +137,64 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
     this.copyTimer = setTimeout(() => this.emailCopied.set(false), 2000);
   }
 
-  protected onSubmit(): void {
+  protected async onSubmit(): Promise<void> {
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
       return;
     }
+    if (this.sending()) return;
+
     const { fullName, organization, email, phone, message } = this.contactForm.getRawValue();
     const topic = this.topics.find((item) => item.id === this.selectedTopic());
     const topicLabel = topic ? topic.label.en : this.selectedTopic();
-    const subject = encodeURIComponent(`NileTronix Consultation — ${topicLabel} (${organization})`);
-    const body = encodeURIComponent(
+    const subjectText = `Niletronix Consultation — ${topicLabel} (${organization})`;
+    const bodyText =
       `Solution of Interest: ${topicLabel}\n` +
-        `Full Name: ${fullName}\n` +
-        `Company / Facility: ${organization}\n` +
-        `Work Email: ${email}\n` +
-        `Phone: ${phone}\n\n` +
-        `Project Details:\n${message}`,
+      `Full Name: ${fullName}\n` +
+      `Company / Facility: ${organization}\n` +
+      `Work Email: ${email}\n` +
+      `Phone: ${phone}\n\n` +
+      `Project Details:\n${message}`;
+    this.submittedMailtoHref.set(
+      `mailto:${this.companyEmail}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`,
     );
-    this.submittedMailtoHref.set(`mailto:${this.companyEmail}?subject=${subject}&body=${body}`);
-    this.submitted.set(true);
+
+    this.sending.set(true);
+    this.sendFailed.set(false);
+    try {
+      const response = await fetch(CONTACT_FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: subjectText,
+          _template: 'table',
+          _replyto: email,
+          'Solution of Interest': topicLabel,
+          'Full Name': fullName,
+          'Company / Facility': organization,
+          'Work Email': email,
+          Phone: phone,
+          'Project Details': message,
+          Language: this.lang(),
+        }),
+      });
+      const result = (await response.json().catch(() => null)) as {
+        success?: string | boolean;
+      } | null;
+      const ok = response.ok && result !== null && String(result.success) === 'true';
+      this.sendFailed.set(!ok);
+    } catch {
+      this.sendFailed.set(true);
+    } finally {
+      this.sending.set(false);
+      this.submitted.set(true);
+    }
   }
 
   protected resetForm(): void {
     this.contactForm.reset();
     this.submitted.set(false);
+    this.sendFailed.set(false);
   }
 
   protected hasError(

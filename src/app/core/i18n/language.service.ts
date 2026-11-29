@@ -65,9 +65,9 @@ export interface SiteContent {
 const CONTENT_EN: SiteContent = {
   skipToContent: 'Skip to main content',
   brand: {
-    name: 'NileTronix',
+    name: 'Niletronix',
     tagline: 'Technology, Solutions & Systems Integration',
-    homeAriaLabel: 'NileTronix — Home',
+    homeAriaLabel: 'Niletronix — Home',
   },
   nav: {
     primaryAriaLabel: 'Primary navigation',
@@ -122,17 +122,17 @@ const CONTENT_EN: SiteContent = {
     ],
   },
   hero: {
-    regionLabel: 'NileTronix Enterprise Technology Overview',
+    regionLabel: 'Niletronix Enterprise Technology Overview',
     eyebrow: 'QUEUE MANAGEMENT · SMART PARKING · SECURITY & LOW CURRENT',
-    headlineLine1: 'Engineering',
-    headlineAccent: 'Smarter',
-    headlineLine2End: 'Operations.',
+    headlineLine1: 'Queue Management &',
+    headlineAccent: 'Smart Parking',
+    headlineLine2End: 'Systems.',
     description:
       'Queue management systems, self-service ticket kiosks, smart parking and AI security — integrated software and hardware engineered in Egypt for hospitals, banks and high-traffic facilities.',
     primaryCta: 'Explore Solutions',
     secondaryCta: 'Explore Hardware',
     imageAlt:
-      'Hospital and bank service lobby with a NileTronix queue management system: self-service ticket kiosk, overhead digital queue display and organized service counters.',
+      'Hospital and bank service lobby with a Niletronix queue management system: self-service ticket kiosk, overhead digital queue display and organized service counters.',
     indicatorsLabel: 'Core integrated capabilities',
     indicators: [
       { id: 'software', line1: 'Software', line2: 'Solutions' },
@@ -202,9 +202,9 @@ const CONTENT_AR: SiteContent = {
   hero: {
     regionLabel: 'نبذة عن حلول نايل ترونكس المؤسسية',
     eyebrow: 'أنظمة إدارة الطوابير · المواقف الذكية · الأمن والتيار الخفيف',
-    headlineLine1: 'نهندس',
-    headlineAccent: 'عمليات أذكى',
-    headlineLine2End: 'لمنشآتك.',
+    headlineLine1: 'أنظمة إدارة الطوابير',
+    headlineAccent: 'والمواقف الذكية',
+    headlineLine2End: 'والأمن.',
     description:
       'أنظمة إدارة الطوابير واستدعاء العملاء، وكيوسك الخدمة الذاتية لإصدار التذاكر، والمواقف الذكية، والأمن بالذكاء الاصطناعي — برمجيات وأجهزة متكاملة من مصر للمستشفيات والبنوك والمنشآت عالية الكثافة.',
     primaryCta: 'استكشف الحلول',
@@ -274,7 +274,7 @@ export class LanguageService {
         this.document.title =
           currentLang === 'ar'
             ? 'نايل ترونكس | أنظمة إدارة الطوابير والمواقف والأمن في مصر'
-            : 'NileTronix | Queue, Parking & Security Systems in Egypt';
+            : 'Niletronix | Queue, Parking & Security Systems in Egypt';
         this.meta.updateTag({
           name: 'description',
           content:

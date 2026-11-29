@@ -28,7 +28,7 @@ const ALL_LOGOS: readonly ReferenceLogo[] = Array.from({ length: 19 }, (_, idx) 
   return {
     id: `ref-${num}`,
     src: `reference/${num}.webp`,
-    altEn: `NileTronix client and partner reference ${num}`,
+    altEn: `Niletronix client and partner reference ${num}`,
     altAr: `شعار أحد عملاء وشركاء نايل ترونكس ${num}`,
   };
 });
