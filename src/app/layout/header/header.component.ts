@@ -139,7 +139,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   private syncRouteState(url: string): void {
-    const cleanPath = url.split(/[?#]/)[0];
+    const cleanPath = LanguageService.stripLangPrefix(url);
     const isHome = HeaderComponent.HOME_PATHS.has(cleanPath);
     if (isHome !== this.isHomeRoute()) {
       this.isHomeRoute.set(isHome);
@@ -150,7 +150,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
     const nextScrolled = scrollY >= this.cachedViewportHeight * 0.1;
 
-    const currentUrl = this.router.url.split('#')[0];
+    const currentUrl = LanguageService.stripLangPrefix(this.router.url);
     let nextSection: NavSectionId = 'home';
 
     if (currentUrl.startsWith('/solutions/')) {
@@ -185,9 +185,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
     if (!this.isBrowser) return;
 
-    const currentPath = this.router.url.split('#')[0];
-    if (currentPath !== '/' && currentPath !== '') {
-      this.router.navigate(['/']).then(() => {
+    const homePath = this.lang.localizePath('/');
+    const currentPath = (this.router.url.split(/[?#]/)[0] || '/').replace(/\/+$/, '') || '/';
+    if (currentPath !== homePath) {
+      this.router.navigate([homePath]).then(() => {
         setTimeout(() => this.smoothScrollTo(section), 60);
       });
       return;

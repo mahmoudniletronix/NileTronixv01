@@ -49,7 +49,7 @@
 
                 <a
                   class="chapter-link"
-                  [routerLink]="item.route"
+                  [routerLink]="route(item.route)"
                   (click)="$event.stopPropagation()"
                 >
                   <span class="link-text">{{ t(copy.exploreCta) }}</span>

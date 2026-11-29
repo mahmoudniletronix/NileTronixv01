@@ -38,7 +38,7 @@
         <a
           class="hero-btn-primary"
           appNtMagnetic
-          routerLink="/"
+          [routerLink]="route('/')"
           fragment="solutions"
           (click)="scrollToSection('solutions', $event)"
         >
@@ -48,7 +48,7 @@
 
         <a
           class="hero-btn-secondary"
-          routerLink="/"
+          [routerLink]="route('/')"
           fragment="hardware"
           (click)="scrollToSection('hardware', $event)"
         >

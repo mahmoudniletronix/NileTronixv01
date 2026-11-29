@@ -45,7 +45,7 @@ describe('SiteProductsComponent (3D Hardware Studio)', () => {
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.section-headline')?.textContent).toContain(
-      'أجهزة ميدانية مصممة للعمل المتواصل'
+      'كيوسك وشاشات نداء لنظام الطوابير مصممة للعمل المتواصل'
     );
   });
 });

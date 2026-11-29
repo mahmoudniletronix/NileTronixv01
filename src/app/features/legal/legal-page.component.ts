@@ -11,7 +11,7 @@ import { NtIconComponent } from '../../shared/ui/nt-icon.component';
   template: `
     <section class="legal-page">
       <div class="nt-container legal-inner">
-        <a class="back-link" routerLink="/">
+        <a class="back-link" [routerLink]="langService.localizePath('/')">
           <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="15" />
           <span>{{ lang() === 'ar' ? 'العودة إلى الرئيسية' : 'Back to Home' }}</span>
         </a>
@@ -115,7 +115,8 @@ import { NtIconComponent } from '../../shared/ui/nt-icon.component';
 })
 export class LegalPageComponent {
   private readonly route = inject(ActivatedRoute);
-  protected readonly lang = inject(LanguageService).lang;
+  protected readonly langService = inject(LanguageService);
+  protected readonly lang = this.langService.lang;
 
   private readonly routeDoc = toSignal(
     this.route.data.pipe(map((d) => (d['doc'] as 'privacy' | 'terms') ?? 'privacy')),

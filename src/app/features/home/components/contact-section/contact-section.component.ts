@@ -52,10 +52,9 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
   protected readonly topics = INQUIRY_TOPICS;
   protected readonly companyEmail = 'Info@niletronix.com';
   protected readonly mapsLink = 'https://maps.app.goo.gl/wRaZuHYx6UQc4bCj9';
-  protected readonly mapEmbedUrl: SafeResourceUrl =
-    this.sanitizer.bypassSecurityTrustResourceUrl(
-      'https://www.google.com/maps?q=NileTronix+For+Advanced+Solutions@30.10099,31.3179473&z=16&output=embed'
-    );
+  protected readonly mapEmbedUrl: SafeResourceUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+    'https://www.google.com/maps?q=NileTronix+For+Advanced+Solutions@30.10099,31.3179473&z=16&output=embed',
+  );
 
   protected readonly selectedTopic = signal<string>('queue');
   protected readonly submitted = signal<boolean>(false);
@@ -82,7 +81,7 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
             this.ngZone.run(() => this.mapReady.set(true));
           }
         },
-        { rootMargin: '500px 0px' }
+        { rootMargin: '500px 0px' },
       );
       this.mapObserver.observe(this.hostEl.nativeElement);
     });
@@ -145,7 +144,7 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
         `Company / Facility: ${organization}\n` +
         `Work Email: ${email}\n` +
         `Phone: ${phone}\n\n` +
-        `Project Details:\n${message}`
+        `Project Details:\n${message}`,
     );
     this.submittedMailtoHref.set(`mailto:${this.companyEmail}?subject=${subject}&body=${body}`);
     this.submitted.set(true);
@@ -156,13 +155,15 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
     this.submitted.set(false);
   }
 
-  protected hasError(controlName: 'fullName' | 'organization' | 'email' | 'phone' | 'message'): boolean {
+  protected hasError(
+    controlName: 'fullName' | 'organization' | 'email' | 'phone' | 'message',
+  ): boolean {
     const ctrl = this.contactForm.controls[controlName];
     return ctrl.invalid && (ctrl.dirty || ctrl.touched);
   }
 
   protected getErrorMessage(
-    controlName: 'fullName' | 'organization' | 'email' | 'phone' | 'message'
+    controlName: 'fullName' | 'organization' | 'email' | 'phone' | 'message',
   ): string {
     const ctrl = this.contactForm.controls[controlName];
     if (!ctrl.errors) return '';

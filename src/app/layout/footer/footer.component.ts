@@ -32,6 +32,10 @@ export class FooterComponent implements AfterViewInit, OnDestroy {
   protected readonly currentYear = new Date().getFullYear();
   protected readonly mapsLink = 'https://maps.app.goo.gl/wRaZuHYx6UQc4bCj9';
 
+  protected route(path: string): string {
+    return this.langService.localizePath(path);
+  }
+
   private gsapCtx: gsap.Context | null = null;
   private visibilityObserver: IntersectionObserver | null = null;
   private destroyed = false;

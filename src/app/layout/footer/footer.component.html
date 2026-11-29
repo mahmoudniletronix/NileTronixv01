@@ -5,7 +5,7 @@
       <div class="footer-brand">
         <a
           class="footer-brand-lockup"
-          routerLink="/"
+          [routerLink]="route('/')"
           [attr.aria-label]="content().brand.homeAriaLabel"
         >
           <span class="brand-emblem-ring">
@@ -21,16 +21,22 @@
           <span class="brand-text-stack">
             <span class="brand-wordmark">NILETRONIX</span>
             <span class="brand-subline">
-              {{ lang() === 'ar' ? 'للحلول المتقدمة وتكامل الأنظمة' : 'Technology & Systems Integration' }}
+              {{
+                lang() === 'ar'
+                  ? 'للحلول المتقدمة وتكامل الأنظمة'
+                  : 'Technology & Systems Integration'
+              }}
             </span>
           </span>
         </a>
 
         <p class="footer-tagline">
           @if (lang() === 'ar') {
-            نايل ترونكس للحلول المتقدمة — شريككم الهندسي في تطوير البرمجيات المؤسسية، والأنظمة الذكية، والأجهزة الميدانية، وتكامل أنظمة التيار الخفيف.
+            نايل ترونكس للحلول المتقدمة — شريككم الهندسي في تطوير البرمجيات المؤسسية، والأنظمة
+            الذكية، والأجهزة الميدانية، وتكامل أنظمة التيار الخفيف.
           } @else {
-            NileTronix For Advanced Solutions — engineering integrated enterprise software, intelligent field hardware, and reliable smart infrastructure.
+            NileTronix For Advanced Solutions — engineering integrated enterprise software,
+            intelligent field hardware, and reliable smart infrastructure.
           }
         </p>
 
@@ -40,7 +46,9 @@
             [href]="mapsLink"
             target="_blank"
             rel="noopener noreferrer"
-            [attr.aria-label]="lang() === 'ar' ? 'موقعنا على خرائط جوجل' : 'NileTronix on Google Maps'"
+            [attr.aria-label]="
+              lang() === 'ar' ? 'موقعنا على خرائط جوجل' : 'NileTronix on Google Maps'
+            "
             [attr.title]="lang() === 'ar' ? 'موقعنا على الخريطة' : 'Google Maps'"
           >
             <app-nt-icon name="pin" [size]="16" />
@@ -48,14 +56,16 @@
           <a
             class="social-btn"
             href="mailto:Info@niletronix.com"
-            [attr.aria-label]="lang() === 'ar' ? 'راسلنا عبر البريد الإلكتروني' : 'Email NileTronix'"
+            [attr.aria-label]="
+              lang() === 'ar' ? 'راسلنا عبر البريد الإلكتروني' : 'Email NileTronix'
+            "
             [attr.title]="lang() === 'ar' ? 'البريد الإلكتروني' : 'Email Us'"
           >
             <app-nt-icon name="mail" [size]="16" />
           </a>
           <a
             class="social-btn"
-            routerLink="/"
+            [routerLink]="route('/')"
             fragment="contact"
             [attr.aria-label]="lang() === 'ar' ? 'اطلب استشارة' : 'Request a Consultation'"
             [attr.title]="lang() === 'ar' ? 'اطلب استشارة' : 'Consultation'"
@@ -71,33 +81,33 @@
           {{ lang() === 'ar' ? 'الحلول والأنظمة' : 'Solutions' }}
         </h3>
         <ul class="footer-links">
-          <!-- Temporarily hidden — uncomment to restore Q-Control
           <li>
-            <a routerLink="/solutions/queue-management">
+            <a [routerLink]="route('/solutions/queue-management')">
               {{ lang() === 'ar' ? 'إدارة الانتظار (Q-Control)' : 'Queue Management (Q-Control)' }}
             </a>
           </li>
-          -->
           <li>
-            <a routerLink="/solutions/parking-management">
+            <a [routerLink]="route('/solutions/parking-management')">
               {{ lang() === 'ar' ? 'إدارة المواقف (NPark)' : 'Parking Management (NPark)' }}
             </a>
           </li>
-          <!-- Temporarily hidden — uncomment to restore Feedback & Surveys and Traffic Control
           <li>
-            <a routerLink="/solutions/customer-feedback">
+            <a [routerLink]="route('/solutions/customer-feedback')">
               {{ lang() === 'ar' ? 'منصة استبيان ورضا العملاء' : 'Customer Feedback & Surveys' }}
             </a>
           </li>
           <li>
-            <a routerLink="/solutions/traffic-management">
+            <a [routerLink]="route('/solutions/traffic-management')">
               {{ lang() === 'ar' ? 'إدارة المرور والإشارات' : 'Traffic Signal Control' }}
             </a>
           </li>
-          -->
           <li>
-            <a routerLink="/solutions/security-low-current">
-              {{ lang() === 'ar' ? 'الأمن والرؤية الذكية والتيار الخفيف' : 'AI Vision, Security & Low Current' }}
+            <a [routerLink]="route('/solutions/security-low-current')">
+              {{
+                lang() === 'ar'
+                  ? 'الأمن والرؤية الذكية والتيار الخفيف'
+                  : 'AI Vision, Security & Low Current'
+              }}
             </a>
           </li>
         </ul>
@@ -110,27 +120,27 @@
         </h3>
         <ul class="footer-links">
           <li>
-            <a routerLink="/" fragment="solutions">
+            <a [routerLink]="route('/')" fragment="solutions">
               {{ lang() === 'ar' ? 'حلولنا البرمجية' : 'Our Solutions' }}
             </a>
           </li>
           <li>
-            <a routerLink="/" fragment="industries">
+            <a [routerLink]="route('/')" fragment="industries">
               {{ lang() === 'ar' ? 'القطاعات التي نخدمها' : 'Industries We Serve' }}
             </a>
           </li>
           <li>
-            <a routerLink="/" fragment="hardware">
+            <a [routerLink]="route('/')" fragment="hardware">
               {{ lang() === 'ar' ? 'الأجهزة والأنظمة الميدانية' : 'Hardware & Field Systems' }}
             </a>
           </li>
           <li>
-            <a routerLink="/" fragment="references">
+            <a [routerLink]="route('/')" fragment="references">
               {{ lang() === 'ar' ? 'عملاؤنا وشركاء النجاح' : 'Clients & References' }}
             </a>
           </li>
           <li>
-            <a routerLink="/" fragment="contact">
+            <a [routerLink]="route('/')" fragment="contact">
               {{ lang() === 'ar' ? 'تواصل معنا' : 'Contact Us' }}
             </a>
           </li>
@@ -153,7 +163,11 @@
           </li>
           <li>
             <span>
-              {{ lang() === 'ar' ? 'الأحد – الخميس · 9:00 ص – 5:00 م' : 'Sun – Thu · 9:00 AM – 5:00 PM' }}
+              {{
+                lang() === 'ar'
+                  ? 'الأحد – الخميس · 9:00 ص – 5:00 م'
+                  : 'Sun – Thu · 9:00 AM – 5:00 PM'
+              }}
             </span>
           </li>
         </ul>
@@ -171,11 +185,11 @@
       </p>
 
       <div class="footer-bottom-meta">
-        <a routerLink="/privacy">
+        <a [routerLink]="route('/privacy')">
           {{ lang() === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy' }}
         </a>
         <span aria-hidden="true">·</span>
-        <a routerLink="/terms">
+        <a [routerLink]="route('/terms')">
           {{ lang() === 'ar' ? 'الشروط والأحكام' : 'Terms of Service' }}
         </a>
       </div>

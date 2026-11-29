@@ -20,10 +20,7 @@ import type { ScrollTrigger as ScrollTriggerType } from 'gsap/ScrollTrigger';
 import { loadGsap, loadGsapWithScrollTrigger } from '../../../../core/animation/gsap-loader';
 import { LanguageService } from '../../../../core/i18n/language.service';
 import { NtIconComponent } from '../../../../shared/ui/nt-icon.component';
-import {
-  SOLUTIONS_CATALOG,
-  SOLUTIONS_SECTION_COPY,
-} from '../../../solutions/data/solutions.data';
+import { SOLUTIONS_CATALOG, SOLUTIONS_SECTION_COPY } from '../../../solutions/data/solutions.data';
 import {
   LocalizedText,
   SolutionItem,
@@ -57,6 +54,10 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
 
   protected readonly lang = this.langService.lang;
   protected readonly isRtl = this.langService.isRtl;
+
+  protected route(path: string): string {
+    return this.langService.localizePath(path);
+  }
   protected readonly copy = SOLUTIONS_SECTION_COPY;
   protected readonly solutions = SOLUTIONS_CATALOG;
 
@@ -65,7 +66,7 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
   protected readonly outgoingShot = signal<SolutionScreenshot | null>(null);
 
   protected readonly activeSolution = computed<SolutionItem>(
-    () => this.solutions[this.activeIndex()] ?? this.solutions[0]
+    () => this.solutions[this.activeIndex()] ?? this.solutions[0],
   );
 
   protected readonly activeShot = computed<SolutionScreenshot>(() => {
@@ -235,7 +236,7 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
                   duration: 0.95,
                   ease: 'expo.out',
                   clearProps: 'clipPath',
-                }
+                },
               );
             },
           });
@@ -376,7 +377,7 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
         ease: 'expo.out',
         clearProps: 'clipPath',
       },
-      0
+      0,
     );
 
     tl.fromTo(
@@ -390,7 +391,7 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
         ease: 'expo.out',
         clearProps: 'transform',
       },
-      0
+      0,
     );
 
     if (captionEl) {
@@ -404,7 +405,7 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
           ease: 'power3.out',
           clearProps: 'transform,opacity',
         },
-        0.06
+        0.06,
       );
     }
   }

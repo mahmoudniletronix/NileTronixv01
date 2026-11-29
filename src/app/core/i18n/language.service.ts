@@ -1,6 +1,10 @@
 import { DOCUMENT } from '@angular/common';
 import { Meta } from '@angular/platform-browser';
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { NavigationEnd, Router, RoutesRecognized } from '@angular/router';
+import { filter } from 'rxjs';
+
+const SITE_ORIGIN = 'https://www.niletronix.com';
 
 export type SupportedLang = 'en' | 'ar';
 
@@ -84,21 +88,18 @@ const CONTENT_EN: SiteContent = {
       'Integrated hardware, software, and infrastructure tailored for high-traffic facilities.',
     viewAllSolutions: 'Explore All Solutions',
     solutionsList: [
-      /* Temporarily hidden — uncomment to restore Q-Control
       {
         id: 'queue',
         route: '/solutions/queue-management',
         title: 'Queue Management (Q-Control)',
         summary: 'Self-service ticketing kiosks, digital signage, and real-time service flow.',
       },
-      */
       {
         id: 'parking',
         route: '/solutions/parking-management',
         title: 'Parking Management (NPark)',
         summary: 'Automated access control, ticketing, tariffs, and smart parking operations.',
       },
-      /* Temporarily hidden — uncomment to restore Feedback & Surveys and Traffic Control
       {
         id: 'feedback',
         route: '/solutions/customer-feedback',
@@ -109,9 +110,9 @@ const CONTENT_EN: SiteContent = {
         id: 'traffic',
         route: '/solutions/traffic-management',
         title: 'Traffic Signal & Corridor Control',
-        summary: 'Bilingual traffic controller panels, intersection monitoring, and signal templates.',
+        summary:
+          'Bilingual traffic controller panels, intersection monitoring, and signal templates.',
       },
-      */
       {
         id: 'security',
         route: '/solutions/security-low-current',
@@ -163,41 +164,36 @@ const CONTENT_AR: SiteContent = {
     openMenuLabel: 'فتح قائمة التنقل',
     closeMenuLabel: 'إغلاق قائمة التنقل',
     megaMenuHeading: 'الحلول المؤسسية',
-    megaMenuSubheading:
-      'أجهزة وبرمجيات وبنية تحتية متكاملة مصممة للمنشآت عالية الكثافة التشغيلية.',
+    megaMenuSubheading: 'أجهزة وبرمجيات وبنية تحتية متكاملة مصممة للمنشآت عالية الكثافة التشغيلية.',
     viewAllSolutions: 'استكشف جميع الحلول',
     solutionsList: [
-      /* مخفي مؤقتاً — أزل التعليق لإظهار Q-Control
       {
         id: 'queue',
-        route: '/solutions/queue-management',
+        route: '/ar/solutions/queue-management',
         title: 'أنظمة إدارة الانتظار (Q-Control)',
         summary: 'أجهزة كيوسك حجز التذاكر الذاتية، وشاشات العرض الرقمية، وتنظيم تدفق العملاء.',
       },
-      */
       {
         id: 'parking',
-        route: '/solutions/parking-management',
+        route: '/ar/solutions/parking-management',
         title: 'أنظمة إدارة المواقف (NPark)',
         summary: 'التحكم الآلي في الدخول والخروج والتعريفات وإدارة مواقف السيارات الذكية.',
       },
-      /* مخفي مؤقتاً — أزل التعليق لإظهار استبيانات العملاء وإدارة المرور
       {
         id: 'feedback',
-        route: '/solutions/customer-feedback',
+        route: '/ar/solutions/customer-feedback',
         title: 'منصة قياس رضا العملاء والاستبيانات',
         summary: 'جمع آراء المستفيدين فورياً وتحليلات دقيقة لدعم قرارات الإدارة.',
       },
       {
         id: 'traffic',
-        route: '/solutions/traffic-management',
+        route: '/ar/solutions/traffic-management',
         title: 'أنظمة التحكم في الإشارات والمرور',
         summary: 'لوحات تحكم ثنائية اللغة لإشارات المرور ومراقبة التقاطعات والمسارات.',
       },
-      */
       {
         id: 'security',
-        route: '/solutions/security-low-current',
+        route: '/ar/solutions/security-low-current',
         title: 'الرؤية الذكية والأمن والتيار الخفيف',
         summary: 'تحليلات الكاميرات، وتخطيط مناطق الطوابق، والتنبيهات الأمنية الذكية.',
       },
@@ -228,25 +224,53 @@ const CONTENT_AR: SiteContent = {
 export class LanguageService {
   private readonly document = inject(DOCUMENT);
   private readonly meta = inject(Meta);
+  private readonly router = inject(Router, { optional: true });
 
-  readonly lang = signal<SupportedLang>('en');
+  private readonly currentUrl = signal<string>(this.resolveInitialUrl());
+
+  readonly lang = signal<SupportedLang>(LanguageService.detectLangFromUrl(this.currentUrl()));
   readonly dir = computed<'ltr' | 'rtl'>(() => (this.lang() === 'ar' ? 'rtl' : 'ltr'));
   readonly isRtl = computed(() => this.lang() === 'ar');
-  readonly content = computed<SiteContent>(() =>
-    this.lang() === 'ar' ? CONTENT_AR : CONTENT_EN
-  );
+  readonly content = computed<SiteContent>(() => (this.lang() === 'ar' ? CONTENT_AR : CONTENT_EN));
+
+  static detectLangFromUrl(url: string): SupportedLang {
+    const cleanPath = (url.split(/[?#]/)[0] || '/').replace(/\/+$/, '') || '/';
+    return cleanPath === '/ar' || cleanPath.startsWith('/ar/') ? 'ar' : 'en';
+  }
+
+  static stripLangPrefix(path: string): string {
+    const cleanPath = (path.split(/[?#]/)[0] || '/').replace(/\/+$/, '') || '/';
+    if (cleanPath === '/ar') return '/';
+    if (cleanPath.startsWith('/ar/')) return cleanPath.slice(3) || '/';
+    return cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
+  }
 
   constructor() {
+    this.router?.events
+      .pipe(
+        filter(
+          (event): event is RoutesRecognized | NavigationEnd =>
+            event instanceof RoutesRecognized || event instanceof NavigationEnd,
+        ),
+      )
+      .subscribe((event) => {
+        this.syncFromUrl(event.urlAfterRedirects);
+      });
+
     effect(() => {
       const currentLang = this.lang();
       const currentDir = this.dir();
+      const activeUrl = this.currentUrl();
       const htmlEl = this.document.documentElement;
       if (htmlEl) {
         htmlEl.lang = currentLang;
         htmlEl.dir = currentDir;
       }
-      const pathname = this.document.location?.pathname ?? '/';
-      if (!pathname.startsWith('/solutions/') && pathname !== '/privacy' && pathname !== '/terms') {
+
+      const basePath = LanguageService.stripLangPrefix(activeUrl);
+      this.syncHeadLinks(basePath, currentLang);
+
+      if (!basePath.startsWith('/solutions/') && basePath !== '/privacy' && basePath !== '/terms') {
         this.document.title =
           currentLang === 'ar'
             ? 'نايل ترونكس | أنظمة إدارة الطوابير والمواقف والأمن في مصر'
@@ -262,11 +286,88 @@ export class LanguageService {
     });
   }
 
-  toggleLanguage(): void {
-    this.lang.update((current) => (current === 'en' ? 'ar' : 'en'));
+  localizePath(path: string, targetLang: SupportedLang = this.lang()): string {
+    const base = LanguageService.stripLangPrefix(path);
+    if (targetLang === 'ar') {
+      return base === '/' ? '/ar' : `/ar${base}`;
+    }
+    return base;
   }
 
-  setLanguage(lang: SupportedLang): void {
-    this.lang.set(lang);
+  toggleLanguage(): void {
+    this.setLanguage(this.lang() === 'en' ? 'ar' : 'en');
+  }
+
+  setLanguage(targetLang: SupportedLang): void {
+    this.lang.set(targetLang);
+
+    if (!this.router || this.router.config.length === 0) return;
+
+    const currentFullUrl = this.router.url || this.currentUrl();
+    const currentUrlLang = LanguageService.detectLangFromUrl(currentFullUrl);
+    if (currentUrlLang === targetLang) return;
+
+    const match = currentFullUrl.match(/^([^?#]*)(.*)$/);
+    const pathname = match?.[1] || '/';
+    const suffix = match?.[2] || '';
+    const nextUrl = `${this.localizePath(pathname, targetLang)}${suffix}`;
+
+    void this.router.navigateByUrl(nextUrl);
+  }
+
+  private resolveInitialUrl(): string {
+    if (this.router?.url && this.router.url !== '/') {
+      return this.router.url;
+    }
+    return this.document.location?.pathname || '/';
+  }
+
+  private syncFromUrl(url: string): void {
+    this.currentUrl.set(url);
+    const detected = LanguageService.detectLangFromUrl(url);
+    if (detected !== this.lang()) {
+      this.lang.set(detected);
+    }
+  }
+
+  private syncHeadLinks(basePath: string, currentLang: SupportedLang): void {
+    const head = this.document.head;
+    if (!head) return;
+
+    const enUrl = `${SITE_ORIGIN}${basePath === '/' ? '/' : basePath}`;
+    const arUrl = `${SITE_ORIGIN}${basePath === '/' ? '/ar' : `/ar${basePath}`}`;
+    const canonicalUrl = currentLang === 'ar' ? arUrl : enUrl;
+
+    this.upsertHeadLink(head, 'link[rel="canonical"]', { rel: 'canonical', href: canonicalUrl });
+    this.upsertHeadLink(head, 'link[rel="alternate"][hreflang="en"]', {
+      rel: 'alternate',
+      hreflang: 'en',
+      href: enUrl,
+    });
+    this.upsertHeadLink(head, 'link[rel="alternate"][hreflang="ar"]', {
+      rel: 'alternate',
+      hreflang: 'ar',
+      href: arUrl,
+    });
+    this.upsertHeadLink(head, 'link[rel="alternate"][hreflang="x-default"]', {
+      rel: 'alternate',
+      hreflang: 'x-default',
+      href: enUrl,
+    });
+  }
+
+  private upsertHeadLink(
+    head: HTMLHeadElement,
+    selector: string,
+    attrs: Record<string, string>,
+  ): void {
+    let link = head.querySelector(selector) as HTMLLinkElement | null;
+    if (!link) {
+      link = this.document.createElement('link');
+      head.appendChild(link);
+    }
+    for (const [key, value] of Object.entries(attrs)) {
+      link.setAttribute(key, value);
+    }
   }
 }

@@ -33,22 +33,22 @@ import { SolutionsShowcaseComponent } from './components/solutions-showcase/solu
     <app-hero />
     <app-solutions-showcase id="solutions" />
     <app-editorial-statement />
-    @defer (on viewport; prefetch on idle) {
+    @defer (hydrate on viewport) {
       <app-industries-serve id="industries" />
     } @placeholder {
       <section id="industries" style="min-height: 720px" aria-hidden="true"></section>
     }
-    @defer (on viewport; prefetch on idle) {
+    @defer (hydrate on viewport) {
       <app-site-products id="hardware" />
     } @placeholder {
       <section id="hardware" style="min-height: 780px" aria-hidden="true"></section>
     }
-    @defer (on viewport; prefetch on idle) {
+    @defer (hydrate on viewport) {
       <app-references id="references" />
     } @placeholder {
       <section id="references" style="min-height: 460px" aria-hidden="true"></section>
     }
-    @defer (on viewport; prefetch on idle) {
+    @defer (hydrate on viewport) {
       <app-contact-section id="contact" />
     } @placeholder {
       <section id="contact" style="min-height: 760px" aria-hidden="true"></section>

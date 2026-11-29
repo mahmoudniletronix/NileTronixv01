@@ -1,4 +1,5 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { Meta } from '@angular/platform-browser';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -25,7 +26,7 @@ import { LocalizedText } from '../../models/solution.model';
       <!-- Top Navigation Bar: Back + Sibling System Switcher -->
       <div class="solution-topbar">
         <div class="nt-container topbar-inner">
-          <a class="back-link" routerLink="/" fragment="solutions">
+          <a class="back-link" [routerLink]="routePath('/')" fragment="solutions">
             <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="15" />
             <span>{{ t(copy.backToSolutions) }}</span>
           </a>
@@ -37,7 +38,7 @@ import { LocalizedText } from '../../models/solution.model';
             @for (item of catalog; track item.slug) {
               <a
                 class="sibling-link"
-                [routerLink]="item.route"
+                [routerLink]="routePath(item.route)"
                 [class.is-active]="item.slug === solution().slug"
                 [attr.aria-current]="item.slug === solution().slug ? 'page' : null"
               >
@@ -57,12 +58,12 @@ import { LocalizedText } from '../../models/solution.model';
             <p class="hero-value">{{ t(solution().valueStatement) }}</p>
 
             <div class="hero-actions">
-              <a class="primary-cta" routerLink="/" fragment="contact">
+              <a class="primary-cta" [routerLink]="routePath('/')" fragment="contact">
                 <span>{{ lang() === 'ar' ? 'اطلب استشارة فنية' : 'Request a Consultation' }}</span>
                 <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
               </a>
 
-              <a class="secondary-cta" routerLink="/" fragment="hardware">
+              <a class="secondary-cta" [routerLink]="routePath('/')" fragment="hardware">
                 <span>{{ lang() === 'ar' ? 'استعرض الأجهزة المتوافقة' : 'Inspect Hardware' }}</span>
                 <app-nt-icon name="arrow-up-right" class="nt-dir-icon" [size]="14" />
               </a>
@@ -221,7 +222,7 @@ import { LocalizedText } from '../../models/solution.model';
               </h2>
             </div>
 
-            <a class="inline-link" routerLink="/" fragment="hardware">
+            <a class="inline-link" [routerLink]="routePath('/')" fragment="hardware">
               <span>{{ lang() === 'ar' ? 'استوديو الأجهزة ثلاثي الأبعاد' : 'Explore 3D Hardware Studio' }}</span>
               <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
             </a>
@@ -273,7 +274,7 @@ import { LocalizedText } from '../../models/solution.model';
             </p>
           </div>
 
-          <a class="closing-btn" routerLink="/" fragment="contact">
+          <a class="closing-btn" [routerLink]="routePath('/')" fragment="contact">
             <span>{{ lang() === 'ar' ? 'اطلب استشارة فنية' : 'Request a Consultation' }}</span>
             <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
           </a>
@@ -286,7 +287,7 @@ import { LocalizedText } from '../../models/solution.model';
         [attr.aria-label]="lang() === 'ar' ? 'التنقل بين الحلول' : 'Adjacent Solutions'"
       >
         <div class="nt-container pager-grid">
-          <a class="pager-link pager-prev" [routerLink]="prevSolution().route">
+          <a class="pager-link pager-prev" [routerLink]="routePath(prevSolution().route)">
             <span class="pager-dir">
               <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="14" />
               <span>{{ lang() === 'ar' ? 'النظام السابق' : 'Previous System' }}</span>
@@ -294,7 +295,7 @@ import { LocalizedText } from '../../models/solution.model';
             <span class="pager-name">{{ t(prevSolution().productCode) }}</span>
           </a>
 
-          <a class="pager-link pager-next" [routerLink]="nextSolution().route">
+          <a class="pager-link pager-next" [routerLink]="routePath(nextSolution().route)">
             <span class="pager-dir">
               <span>{{ lang() === 'ar' ? 'النظام التالي' : 'Next System' }}</span>
               <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="14" />
@@ -494,8 +495,14 @@ import { LocalizedText } from '../../models/solution.model';
 export class SolutionDetailPlaceholderComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly document = inject(DOCUMENT);
+  private readonly meta = inject(Meta);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  protected readonly lang = inject(LanguageService).lang;
+  private readonly langService = inject(LanguageService);
+  protected readonly lang = this.langService.lang;
+
+  protected routePath(path: string): string {
+    return this.langService.localizePath(path);
+  }
 
   protected readonly catalog = SOLUTIONS_CATALOG;
   protected readonly copy = SOLUTIONS_SECTION_COPY;
@@ -544,6 +551,10 @@ export class SolutionDetailPlaceholderComponent {
       const currentLang = this.lang();
       const brand = currentLang === 'ar' ? 'نايل ترونكس' : 'NileTronix';
       this.document.title = `${this.t(current.title)} — ${brand}`;
+      this.meta.updateTag({
+        name: 'description',
+        content: this.t(current.valueStatement),
+      });
     });
   }
 

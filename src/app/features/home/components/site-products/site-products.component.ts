@@ -50,6 +50,10 @@ export class SiteProductsComponent implements AfterViewInit, OnDestroy {
 
   protected readonly lang = this.langService.lang;
   protected readonly isRtl = this.langService.isRtl;
+
+  protected route(path: string): string {
+    return this.langService.localizePath(path);
+  }
   protected readonly copy = SITE_PRODUCTS_COPY;
   protected readonly categories = PRODUCT_CATEGORIES;
 

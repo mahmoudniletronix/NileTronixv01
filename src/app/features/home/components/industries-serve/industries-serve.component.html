@@ -100,7 +100,7 @@
                 </ul>
 
                 <div class="stage-actions">
-                  <a class="stage-cta" [routerLink]="item.ctaRoute">
+                  <a class="stage-cta" [routerLink]="route(item.ctaRoute)">
                     <span>{{ t(copy.exploreCta) }}</span>
                     <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
                   </a>

@@ -41,6 +41,10 @@ export class IndustriesServeComponent implements AfterViewInit, OnDestroy {
 
   protected readonly lang = this.langService.lang;
   protected readonly isRtl = this.langService.isRtl;
+
+  protected route(path: string): string {
+    return this.langService.localizePath(path);
+  }
   protected readonly copy = INDUSTRIES_SECTION_COPY;
   protected readonly industries = INDUSTRIES_CATALOG;
   protected readonly total = INDUSTRIES_CATALOG.length;

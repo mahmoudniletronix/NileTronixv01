@@ -34,6 +34,10 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   protected readonly content = this.lang.content;
   protected readonly isDesktop = signal<boolean>(this.detectDesktop());
 
+  protected route(path: string): string {
+    return this.lang.localizePath(path);
+  }
+
   private desktopQuery: MediaQueryList | null = null;
   private visibilityObserver: IntersectionObserver | null = null;
 

@@ -20,7 +20,7 @@ import { NtIconComponent } from '../../shared/ui/nt-icon.component';
             The page you requested is unavailable or has moved. Return to the homepage to explore NileTronix solutions and hardware.
           }
         </p>
-        <a class="home-cta" routerLink="/">
+        <a class="home-cta" [routerLink]="langService.localizePath('/')">
           <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="15" />
           <span>{{ lang() === 'ar' ? 'العودة إلى الرئيسية' : 'Back to Home' }}</span>
         </a>
@@ -94,5 +94,6 @@ import { NtIconComponent } from '../../shared/ui/nt-icon.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotFoundComponent {
-  protected readonly lang = inject(LanguageService).lang;
+  protected readonly langService = inject(LanguageService);
+  protected readonly lang = this.langService.lang;
 }

@@ -105,7 +105,7 @@
 
         <!-- Bottom Action & Device Stepper -->
         <div class="dossier-footer">
-          <a class="dossier-cta" appNtMagnetic routerLink="/" fragment="contact">
+          <a class="dossier-cta" appNtMagnetic [routerLink]="route('/')" fragment="contact">
             <span>{{ t(copy.requestQuoteCta) }}</span>
             <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
           </a>
