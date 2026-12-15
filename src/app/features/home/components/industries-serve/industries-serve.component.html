@@ -41,7 +41,13 @@
     </div>
 
     <!-- Expanding Architectural Panels Deck (Desktop 5-Panel Accordion / Mobile Active Stage) -->
-    <div id="industry-stage-panel" class="panels-deck" role="tabpanel">
+    <div
+      id="industry-stage-panel"
+      class="panels-deck"
+      role="tabpanel"
+      (touchstart)="onStageTouchStart($event)"
+      (touchend)="onStageTouchEnd($event)"
+    >
       @for (item of industries; track item.id; let idx = $index) {
         @let isActive = item.id === selectedId();
 
@@ -82,6 +88,11 @@
             <div class="stage-content">
               <div class="stage-topbar">
                 <span class="stage-subtitle">{{ t(item.subtitle) }}</span>
+                <div class="stage-mobile-dashes" aria-hidden="true">
+                  @for (ind of industries; track ind.id; let dIdx = $index) {
+                    <span class="stage-dash" [class.is-active]="dIdx === activeIndex()"></span>
+                  }
+                </div>
               </div>
 
               <div #stageCopy class="stage-head">

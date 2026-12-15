@@ -77,8 +77,12 @@
   }
 
   <!-- Subtle Interaction Hint (Fades out after first user orbit) -->
-  @if (viewerState() === 'ready' && viewMode() === '3d' && !hasInteracted()) {
-    <div class="interaction-hint" aria-hidden="true">
+  @if (viewerState() === 'ready' && viewMode() === '3d') {
+    <div
+      class="interaction-hint"
+      [class.is-dismissed]="hasInteracted()"
+      aria-hidden="true"
+    >
       <span class="hint-desktop">{{ t(copy.dragHintDesktop) }}</span>
       <span class="hint-mobile">{{ t(copy.dragHintMobile) }}</span>
     </div>

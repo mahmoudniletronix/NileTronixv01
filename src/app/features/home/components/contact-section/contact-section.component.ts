@@ -140,6 +140,7 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
   protected async onSubmit(): Promise<void> {
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
+      this.focusFirstInvalidField();
       return;
     }
     if (this.sending()) return;
@@ -195,6 +196,47 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
     this.contactForm.reset();
     this.submitted.set(false);
     this.sendFailed.set(false);
+  }
+
+  private focusFirstInvalidField(): void {
+    if (!this.isBrowser) return;
+    const order: readonly {
+      name: 'fullName' | 'organization' | 'email' | 'phone' | 'message';
+      id: string;
+    }[] = [
+      { name: 'fullName', id: 'nt-full-name' },
+      { name: 'organization', id: 'nt-org' },
+      { name: 'email', id: 'nt-email' },
+      { name: 'phone', id: 'nt-phone' },
+      { name: 'message', id: 'nt-message' },
+    ];
+
+    const firstInvalid = order.find((item) => this.contactForm.controls[item.name].invalid);
+    if (!firstInvalid) return;
+
+    queueMicrotask(() => {
+      const inputEl = document.getElementById(firstInvalid.id);
+      if (!inputEl) return;
+      const fieldGroup = inputEl.closest<HTMLElement>('.field-group');
+      if (fieldGroup) {
+        fieldGroup.classList.remove('is-shaking');
+        void fieldGroup.offsetWidth;
+        fieldGroup.classList.add('is-shaking');
+        setTimeout(() => fieldGroup.classList.remove('is-shaking'), 420);
+      }
+
+      const rect = inputEl.getBoundingClientRect();
+      if (rect.top < 88 || rect.bottom > window.innerHeight - 60) {
+        const reducedMotion =
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+          top: Math.max(0, rect.top + window.scrollY - 110),
+          behavior: reducedMotion ? 'auto' : 'smooth',
+        });
+      }
+      inputEl.focus({ preventScroll: true });
+    });
   }
 
   protected hasError(

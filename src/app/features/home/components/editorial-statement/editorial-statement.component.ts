@@ -252,21 +252,42 @@ export class EditorialStatementComponent implements AfterViewInit, OnDestroy {
       }
 
       if (wordEls?.length) {
-        gsap.fromTo(
-          wordEls,
-          { opacity: 0.22 },
-          {
-            opacity: 1,
-            stagger: 0.08,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: root,
-              start: 'top 78%',
-              end: 'center 48%',
-              scrub: 0.45,
-            },
-          }
-        );
+        const mm = gsap.matchMedia();
+        mm.add('(min-width: 768px)', () => {
+          gsap.fromTo(
+            wordEls,
+            { opacity: 0.22 },
+            {
+              opacity: 1,
+              stagger: 0.08,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: root,
+                start: 'top 78%',
+                end: 'center 48%',
+                scrub: 0.45,
+              },
+            }
+          );
+        });
+
+        mm.add('(max-width: 767px)', () => {
+          gsap.fromTo(
+            wordEls,
+            { opacity: 0.24 },
+            {
+              opacity: 1,
+              stagger: 0.06,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: root,
+                start: 'top 86%',
+                end: 'bottom 62%',
+                scrub: 0.35,
+              },
+            }
+          );
+        });
       }
 
       if (this.bottomRuleRef) {

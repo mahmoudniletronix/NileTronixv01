@@ -36,6 +36,7 @@ export class IndustriesServeComponent implements AfterViewInit, OnDestroy {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
 
+  @ViewChild('stageImg') private stageImgRef?: ElementRef<HTMLElement>;
   @ViewChild('stageCopy') private stageCopyRef?: ElementRef<HTMLElement>;
   @ViewChild('stageList') private stageListRef?: ElementRef<HTMLElement>;
 
@@ -63,12 +64,18 @@ export class IndustriesServeComponent implements AfterViewInit, OnDestroy {
   private viewReady = false;
   private activeTimeline: ReturnType<typeof GsapType.timeline> | null = null;
   private destroyed = false;
+  private touchStartX: number | null = null;
+  private touchStartY: number | null = null;
+  private swipeDir: -1 | 0 | 1 = 0;
 
   constructor() {
     effect(() => {
-      this.selectedId();
+      const currentId = this.selectedId();
       if (this.viewReady && this.isBrowser) {
-        queueMicrotask(() => void this.animateActivePanel());
+        queueMicrotask(() => {
+          void this.animateActivePanel();
+          this.centerActiveTabOnMobile(currentId);
+        });
       }
     });
   }
@@ -90,6 +97,8 @@ export class IndustriesServeComponent implements AfterViewInit, OnDestroy {
 
   protected selectIndustry(id: IndustryId): void {
     if (this.selectedId() !== id) {
+      const nextIdx = this.industries.findIndex((item) => item.id === id);
+      this.swipeDir = nextIdx > this.activeIndex() ? 1 : -1;
       this.selectedId.set(id);
     }
   }
@@ -97,16 +106,50 @@ export class IndustriesServeComponent implements AfterViewInit, OnDestroy {
   protected selectByIndex(index: number): void {
     const target = this.industries[index];
     if (target && target.id !== this.selectedId()) {
+      this.swipeDir = index > this.activeIndex() ? 1 : -1;
       this.selectedId.set(target.id);
     }
   }
 
   protected next(): void {
-    this.selectByIndex((this.activeIndex() + 1) % this.total);
+    this.swipeDir = 1;
+    const target = this.industries[(this.activeIndex() + 1) % this.total];
+    if (target) this.selectedId.set(target.id);
   }
 
   protected prev(): void {
-    this.selectByIndex((this.activeIndex() - 1 + this.total) % this.total);
+    this.swipeDir = -1;
+    const target = this.industries[(this.activeIndex() - 1 + this.total) % this.total];
+    if (target) this.selectedId.set(target.id);
+  }
+
+  protected onStageTouchStart(event: TouchEvent): void {
+    if (event.touches.length !== 1) return;
+    this.touchStartX = event.touches[0].clientX;
+    this.touchStartY = event.touches[0].clientY;
+  }
+
+  protected onStageTouchEnd(event: TouchEvent): void {
+    if (
+      this.touchStartX === null ||
+      this.touchStartY === null ||
+      event.changedTouches.length !== 1
+    ) {
+      return;
+    }
+    const deltaX = event.changedTouches[0].clientX - this.touchStartX;
+    const deltaY = event.changedTouches[0].clientY - this.touchStartY;
+    this.touchStartX = null;
+    this.touchStartY = null;
+
+    if (Math.abs(deltaX) < 40 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+
+    const rtl = this.isRtl();
+    if ((deltaX < 0 && !rtl) || (deltaX > 0 && rtl)) {
+      this.next();
+    } else {
+      this.prev();
+    }
   }
 
   protected onTabKeydown(event: KeyboardEvent, index: number): void {
@@ -144,14 +187,33 @@ export class IndustriesServeComponent implements AfterViewInit, OnDestroy {
     if (this.destroyed) return;
 
     this.activeTimeline?.kill();
-    const tl = gsap.timeline({ defaults: { ease: 'power2.out', overwrite: 'auto' } });
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
+    const rtlSign = this.isRtl() ? -1 : 1;
+    const slideX = this.swipeDir !== 0 ? this.swipeDir * 18 * rtlSign : 0;
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out', overwrite: 'auto' } });
     this.activeTimeline = tl;
+
+    if (isMobile && this.stageImgRef) {
+      tl.fromTo(
+        this.stageImgRef.nativeElement,
+        { opacity: 0.4, scale: 1.06, x: slideX },
+        {
+          opacity: 0.96,
+          scale: 1,
+          x: 0,
+          duration: 0.48,
+          ease: 'expo.out',
+          clearProps: 'transform,opacity',
+        },
+        0
+      );
+    }
 
     if (this.stageCopyRef) {
       tl.fromTo(
         this.stageCopyRef.nativeElement,
-        { opacity: 0.35, y: 8 },
-        { opacity: 1, y: 0, duration: 0.26, clearProps: 'transform,opacity' },
+        { opacity: 0.35, y: isMobile ? 10 : 8, x: isMobile ? slideX * 0.45 : 0 },
+        { opacity: 1, y: 0, x: 0, duration: 0.3, clearProps: 'transform,opacity' },
         0.04
       );
     }
@@ -163,12 +225,26 @@ export class IndustriesServeComponent implements AfterViewInit, OnDestroy {
         {
           opacity: 1,
           y: 0,
-          duration: 0.22,
-          stagger: 0.035,
+          duration: 0.24,
+          stagger: 0.04,
           clearProps: 'transform,opacity',
         },
-        0.08
+        0.09
       );
     }
+  }
+
+  private centerActiveTabOnMobile(id: IndustryId): void {
+    if (!this.isBrowser || typeof window === 'undefined' || window.innerWidth >= 1024) return;
+    const tabEl = document.getElementById(`industry-tab-${id}`);
+    if (!tabEl) return;
+    const reducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tabEl.scrollIntoView({
+      behavior: reducedMotion ? 'auto' : 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
   }
 }

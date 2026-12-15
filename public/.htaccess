@@ -1,0 +1,57 @@
+# Niletronix website: one.com (Apache)
+# Placed in the website's root folder, next to index.html.
+
+Options -Indexes
+DirectoryIndex index.html
+DirectorySlash Off
+ErrorDocument 404 /404/index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) Send every visit to https://www.niletronix.com
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^niletronix\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.niletronix.com/$1 [R=301,L]
+
+  # 2) Old WordPress pages -> new pages (301)
+  #    Taken from the old sitemap: https://www.niletronix.com/page-sitemap.xml
+  RewriteRule ^queuing-management-system/?$  /solutions/queue-management     [NC,R=301,L]
+  RewriteRule ^kiosk-based-queues/?$         /solutions/queue-management     [NC,R=301,L]
+  RewriteRule ^online-queues/?$              /solutions/queue-management     [NC,R=301,L]
+  RewriteRule ^parking-management-system/?$  /solutions/parking-management   [NC,R=301,L]
+  RewriteRule ^security-system/?$            /solutions/security-low-current [NC,R=301,L]
+  RewriteRule ^low-current/?$                /solutions/security-low-current [NC,R=301,L]
+  RewriteRule ^cable-support-systems/?$      /solutions/security-low-current [NC,R=301,L]
+  RewriteRule ^room-management/?$            /solutions                      [NC,R=301,L]
+  RewriteRule ^general-supplies/?$           /solutions                      [NC,R=301,L]
+  RewriteRule ^our-work/?$                   /projects                       [NC,R=301,L]
+  RewriteRule ^our-partners/?$               /about                          [NC,R=301,L]
+  RewriteRule ^contact-us/?$                 /contact                        [NC,R=301,L]
+  RewriteRule ^privacy-policy/?$             /privacy                        [NC,R=301,L]
+  # Same addresses on both sites: /  /about  /solutions (trailing slash handled in step 3)
+
+  # Old WordPress system addresses
+  RewriteRule ^wp-admin(/.*)?$               /                               [NC,R=301,L]
+  RewriteRule ^wp-login\.php$                /                               [NC,R=301,L]
+  RewriteRule ^feed/?$                       /                               [NC,R=301,L]
+
+  # 3) Remove trailing slash from non-root paths to match canonical URLs and sitemap.xml
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # 4) Serve existing files directly (JS, CSS, images, models, sitemap.xml, robots.txt, 404/index.html)
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # 5) Serve root (/) directly via index.html
+  RewriteRule ^$ /index.html [L]
+
+  # 6) Serve prerendered Angular pages directly (e.g. /ar -> ar/index.html) without redirect
+  RewriteCond %{REQUEST_URI} !^/404$
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+)$ $1/index.html [L]
+
+  # 7) Unknown path -> return real HTTP 404 (renders ErrorDocument 404 /404/index.html)
+  RewriteRule ^ - [R=404,L]
+</IfModule>

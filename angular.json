@@ -31,6 +31,11 @@
                   "images/Marble Lobby with Digital Queue Screen.png",
                   "images/Niletronix Corporate Reception Lobby.png"
                 ]
+              },
+              {
+                "glob": ".htaccess",
+                "input": "public",
+                "output": "."
               }
             ],
             "styles": [

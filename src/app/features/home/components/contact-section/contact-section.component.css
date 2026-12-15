@@ -217,6 +217,19 @@
 .copy-btn.is-copied {
   background-color: rgba(22, 163, 74, 0.12);
   color: #15803d;
+  animation: ntCopyPop 260ms var(--nt-ease-spring);
+}
+
+@keyframes ntCopyPop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 /* Architectural Map Frame (Flat, Crisp — Aligns Vertically with Form) */
@@ -453,6 +466,38 @@
   font-weight: 600;
   color: var(--nt-brand-red-ink);
   line-height: 1.4;
+  animation: ntErrorReveal 220ms var(--nt-ease) both;
+}
+
+.field-group.is-shaking {
+  animation: ntFieldShake 360ms var(--nt-ease);
+}
+
+@keyframes ntErrorReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ntFieldShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  22% {
+    transform: translateX(-5px);
+  }
+  45% {
+    transform: translateX(4px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
 }
 
 .input-wrap input {
@@ -527,6 +572,18 @@
   text-align: center;
   gap: 0.85rem;
   padding-block: 3rem;
+  animation: ntSuccessIn 400ms var(--nt-ease) both;
+}
+
+@keyframes ntSuccessIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .success-icon {
@@ -611,6 +668,21 @@
 
   .contact-form-col {
     padding: 1.5rem 1.25rem;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form field focus */
+  .input-wrap input,
+  .textarea-input {
+    font-size: 1rem;
+  }
+
+  .topic-pill {
+    min-height: 40px;
+  }
+
+  .map-interact-hint {
+    opacity: 0.92;
+    transform: translateY(0);
   }
 }
 

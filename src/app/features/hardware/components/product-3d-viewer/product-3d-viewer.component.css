@@ -164,19 +164,60 @@
   z-index: 5;
   display: inline-flex;
   align-items: center;
-  padding: 0.22rem 0.65rem;
-  background-color: var(--nt-bg-main);
-  border: 1px solid var(--nt-border);
+  padding: 0.24rem 0.7rem;
+  background-color: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: var(--nt-text-secondary);
-  border-radius: var(--nt-radius-xs);
+  border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 600;
   pointer-events: none;
   white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(10, 25, 36, 0.08);
+  opacity: 1;
+  transition:
+    opacity 320ms var(--nt-ease),
+    transform 320ms var(--nt-ease);
+}
+
+.interaction-hint.is-dismissed {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-6px);
 }
 
 :host-context([dir='rtl']) .interaction-hint {
   transform: translateX(50%);
+}
+
+:host-context([dir='rtl']) .interaction-hint.is-dismissed {
+  transform: translateX(50%) translateY(-6px);
+}
+
+@keyframes ntMobileDragCue {
+  0%,
+  100% {
+    transform: translateX(-50%);
+  }
+  35% {
+    transform: translateX(calc(-50% + 5px));
+  }
+  70% {
+    transform: translateX(calc(-50% - 5px));
+  }
+}
+
+@keyframes ntMobileDragCueRtl {
+  0%,
+  100% {
+    transform: translateX(50%);
+  }
+  35% {
+    transform: translateX(calc(50% - 5px));
+  }
+  70% {
+    transform: translateX(calc(50% + 5px));
+  }
 }
 
 .hint-mobile {
@@ -209,7 +250,24 @@
   }
 
   .interaction-hint {
-    display: none;
+    display: inline-flex;
+    top: 3.6rem;
+    font-size: 0.7rem;
+    animation: ntMobileDragCue 3.2s var(--nt-ease) 0.8s 3;
+  }
+
+  :host-context([dir='rtl']) .interaction-hint {
+    animation-name: ntMobileDragCueRtl;
+  }
+
+  .interaction-hint.is-dismissed {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interaction-hint {
+    animation: none !important;
   }
 }
 

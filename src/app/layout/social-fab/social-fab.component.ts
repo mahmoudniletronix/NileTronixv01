@@ -60,7 +60,7 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
     COMPANY_PHONES[0].whatsapp,
     '#25d366',
     '#25d366',
-    95
+    90
   ),
   makeItem(
     'instagram',
@@ -70,7 +70,7 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
     'https://www.instagram.com/niletronix',
     '#dd2a7b',
     'linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%)',
-    140
+    120
   ),
   makeItem(
     'facebook',
@@ -80,7 +80,7 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
     'https://www.facebook.com/niletronix',
     '#1877f2',
     '#1877f2',
-    185
+    150
   ),
   makeItem(
     'linkedin',
@@ -90,7 +90,7 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
     'https://www.linkedin.com/company/niletronix',
     '#0a66c2',
     '#0a66c2',
-    230
+    180
   ),
 ];
 
@@ -167,7 +167,7 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
       z-index: 155;
       width: 38px;
       height: 38px;
-      --arc-radius: 68px;
+      --arc-radius: 96px;
       --arc-dir: 1;
     }
 
@@ -307,23 +307,32 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
     /* Mobile: Anchor in opposite bottom corner (bottom-left in LTR, bottom-right in RTL) so it never overlaps Back-to-Top */
     @media (max-width: 767px) {
       .social-fab-wrap {
-        inset-block-end: 0.85rem;
+        inset-block-end: calc(1.15rem + env(safe-area-inset-bottom, 0px));
         inset-inline-start: 0.85rem;
         inset-inline-end: auto;
-        width: 40px;
-        height: 40px;
-        --arc-radius: 62px;
+        width: 44px;
+        height: 44px;
+        --arc-radius: 96px;
         --arc-dir: -1;
+        transition:
+          opacity 200ms var(--nt-ease),
+          transform 200ms var(--nt-ease);
       }
 
       :host-context([dir='rtl']) .social-fab-wrap {
         --arc-dir: 1;
       }
 
+      :host-context(body.nt-scroll-locked) .social-fab-wrap {
+        opacity: 0;
+        transform: translateY(10px) scale(0.9);
+        pointer-events: none;
+      }
+
       .fab-trigger,
       .arc-btn {
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
       }
     }
 
@@ -359,10 +368,16 @@ export class SocialFabComponent implements OnInit, OnDestroy {
   protected readonly activeIconIndex = signal(0);
 
   private cycleTimer: ReturnType<typeof setInterval> | null = null;
+  private readonly boundScrollClose = () => {
+    if (this.isOpen()) {
+      this.ngZone.run(() => this.close());
+    }
+  };
 
   ngOnInit(): void {
     if (!this.isBrowser) return;
     this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('scroll', this.boundScrollClose, { passive: true });
       this.cycleTimer = setInterval(() => {
         if (!this.isOpen() && typeof document !== 'undefined' && !document.hidden) {
           this.ngZone.run(() => {
@@ -374,6 +389,9 @@ export class SocialFabComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (this.isBrowser) {
+      window.removeEventListener('scroll', this.boundScrollClose);
+    }
     if (this.cycleTimer !== null) {
       clearInterval(this.cycleTimer);
       this.cycleTimer = null;

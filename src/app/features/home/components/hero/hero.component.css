@@ -168,6 +168,8 @@
   display: none;
   margin: 0;
   width: 100%;
+  overflow: hidden;
+  border-radius: var(--nt-radius-md);
 }
 
 .hero-image-inline {
@@ -178,6 +180,7 @@
   object-position: 45% center;
   border-radius: var(--nt-radius-md);
   border: 1px solid var(--nt-border-on-dark);
+  will-change: transform;
 }
 
 .hero-indicators {
@@ -356,7 +359,7 @@
 @keyframes ntHeroRise {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
@@ -364,26 +367,64 @@
   }
 }
 
+@keyframes ntHeroHeadlineReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+@keyframes ntHeroMediaUnveil {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 .hero-eyebrow {
   animation: ntHeroRise 420ms var(--nt-ease) 40ms both;
 }
 
+.hero-headline-row:first-child {
+  animation: ntHeroHeadlineReveal 560ms var(--nt-ease) 70ms both;
+}
+
+.hero-headline-row:last-child {
+  animation: ntHeroHeadlineReveal 580ms var(--nt-ease) 140ms both;
+}
+
 .hero-description {
-  animation: ntHeroRise 440ms var(--nt-ease) 120ms both;
+  animation: ntHeroRise 440ms var(--nt-ease) 180ms both;
 }
 
 .hero-actions {
-  animation: ntHeroRise 420ms var(--nt-ease) 180ms both;
+  animation: ntHeroRise 420ms var(--nt-ease) 240ms both;
+}
+
+.hero-media-mobile .hero-image-inline {
+  animation: ntHeroMediaUnveil 620ms var(--nt-ease) 280ms both;
 }
 
 .indicator-item {
-  animation: ntHeroRise 400ms var(--nt-ease) calc(220ms + var(--stagger-index, 0) * 60ms) both;
+  animation: ntHeroRise 400ms var(--nt-ease) calc(320ms + var(--stagger-index, 0) * 70ms) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-eyebrow,
+  .hero-headline-row,
   .hero-description,
   .hero-actions,
+  .hero-media-mobile .hero-image-inline,
   .indicator-item {
     animation: none;
   }

@@ -56,29 +56,55 @@
                   <app-nt-icon name="arrow-right" class="nt-dir-icon link-arrow" [size]="15" />
                 </a>
 
-                <!-- Mobile / Tablet Inline Visual -->
+                <!-- Mobile / Tablet Inline Visual (Curtain-Wipe Enabled + Swipeable) -->
                 <div class="chapter-mobile-stage">
-                  <figure
+                  <div
                     class="chapter-mobile-media"
                     (touchstart)="onTouchStart($event)"
                     (touchend)="onTouchEnd($event)"
                   >
-                    <img
-                      class="chapter-mobile-img"
-                      [src]="isActive ? activeShot().src : item.screenshots[0].src"
-                      [alt]="t(isActive ? activeShot().alt : item.screenshots[0].alt)"
-                      [width]="isActive ? activeShot().width : item.screenshots[0].width"
-                      [height]="isActive ? activeShot().height : item.screenshots[0].height"
-                      [attr.loading]="idx === 0 ? 'eager' : 'lazy'"
-                      decoding="async"
-                    />
-                  </figure>
+                    @if (isActive && outgoingShot(); as prev) {
+                      <figure class="mobile-visual-layer visual-under" aria-hidden="true">
+                        <img
+                          class="chapter-mobile-img"
+                          [src]="prev.src"
+                          alt=""
+                          [width]="prev.width"
+                          [height]="prev.height"
+                          decoding="async"
+                        />
+                      </figure>
+                    }
+
+                    <figure class="mobile-visual-layer visual-active" [attr.data-mobile-active-slide]="isActive ? 'true' : null">
+                      <img
+                        class="chapter-mobile-img"
+                        [attr.data-mobile-active-img]="isActive ? 'true' : null"
+                        [src]="isActive ? activeShot().src : item.screenshots[0].src"
+                        [alt]="t(isActive ? activeShot().alt : item.screenshots[0].alt)"
+                        [width]="isActive ? activeShot().width : item.screenshots[0].width"
+                        [height]="isActive ? activeShot().height : item.screenshots[0].height"
+                        [attr.loading]="idx === 0 ? 'eager' : 'lazy'"
+                        decoding="async"
+                      />
+                    </figure>
+                  </div>
 
                   @if (isActive && item.screenshots.length > 1) {
                     <div class="mobile-screen-bar">
-                      <span class="mobile-screen-title">
-                        {{ screenTitle(activeShot().caption) }}
-                      </span>
+                      <div class="mobile-screen-meta">
+                        <span class="mobile-screen-title">
+                          {{ screenTitle(activeShot().caption) }}
+                        </span>
+                        <div class="mobile-screen-dashes" aria-hidden="true">
+                          @for (shot of item.screenshots; track shot.id; let sIdx = $index) {
+                            <span
+                              class="mobile-screen-dash"
+                              [class.is-active]="sIdx === activeShotIndex()"
+                            ></span>
+                          }
+                        </div>
+                      </div>
                       <div class="screen-arrows">
                         <button
                           type="button"

@@ -56,6 +56,17 @@ const LEGAL_META = {
   },
 } as const;
 
+const NOT_FOUND_META = {
+  en: {
+    title: 'Page Not Found — Niletronix',
+    description: 'The requested page is unavailable or has moved on Niletronix.',
+  },
+  ar: {
+    title: 'الصفحة غير موجودة — نايلترونيكس',
+    description: 'الرابط المطلوب غير متاح أو تم نقله على موقع نايلترونيكس.',
+  },
+} as const;
+
 export type SupportedLang = 'en' | 'ar';
 
 export interface SolutionMenuItem {
@@ -270,6 +281,8 @@ const CONTENT_AR: SiteContent = {
   },
 };
 
+const VALID_SOLUTION_PATHS = new Set(CONTENT_EN.nav.solutionsList.map((item) => item.route));
+
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   private readonly document = inject(DOCUMENT);
@@ -318,12 +331,28 @@ export class LanguageService {
       }
 
       const basePath = LanguageService.stripLangPrefix(activeUrl);
+      const isKnownRoute =
+        basePath === '/' ||
+        HOME_SECTION_ALIASES.has(basePath) ||
+        basePath === '/privacy' ||
+        basePath === '/terms' ||
+        VALID_SOLUTION_PATHS.has(basePath);
+
+      if (!isKnownRoute) {
+        this.clearHeadLinks();
+        this.meta.updateTag({ name: 'robots', content: 'noindex, follow' });
+        const notFound = NOT_FOUND_META[currentLang];
+        this.setPageMeta(notFound.title, notFound.description);
+        return;
+      }
+
+      this.meta.updateTag({ name: 'robots', content: 'index, follow' });
       this.syncHeadLinks(basePath, currentLang);
 
       if (basePath === '/privacy' || basePath === '/terms') {
         const legal = LEGAL_META[basePath][currentLang];
         this.setPageMeta(legal.title, legal.description);
-      } else if (!basePath.startsWith('/solutions/')) {
+      } else if (!VALID_SOLUTION_PATHS.has(basePath)) {
         const home = HOME_META[currentLang];
         this.setPageMeta(home.title, home.description);
       }
@@ -416,6 +445,16 @@ export class LanguageService {
       hreflang: 'x-default',
       href: enUrl,
     });
+  }
+
+  private clearHeadLinks(): void {
+    const head = this.document.head;
+    if (!head) return;
+
+    head
+      .querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang]')
+      .forEach((el) => el.remove());
+    this.meta.removeTag('property="og:url"');
   }
 
   private upsertHeadLink(

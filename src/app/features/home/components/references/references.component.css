@@ -135,6 +135,7 @@
 }
 
 .marquee-row:hover .marquee-track,
+.marquee-shell.is-touch-paused .marquee-track,
 :host.is-offscreen .marquee-track {
   animation-play-state: paused;
 }

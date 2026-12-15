@@ -121,12 +121,14 @@ export class SiteProductsComponent implements AfterViewInit, OnDestroy {
     if (this.activeCategory() !== category) {
       this.activeCategory.set(category);
       this.activeModelIndex.set(0);
+      this.centerCategoryTabOnMobile(category);
     }
   }
 
   protected selectModel(index: number): void {
     if (index >= 0 && index < this.categoryProducts().length && index !== this.activeModelIndex()) {
       this.activeModelIndex.set(index);
+      this.scrollStudioIntoViewOnMobile();
     }
   }
 
@@ -134,12 +136,45 @@ export class SiteProductsComponent implements AfterViewInit, OnDestroy {
     const total = this.categoryProducts().length;
     if (total <= 1) return;
     this.activeModelIndex.update((i) => (i + 1) % total);
+    this.scrollStudioIntoViewOnMobile();
   }
 
   protected prevModel(): void {
     const total = this.categoryProducts().length;
     if (total <= 1) return;
     this.activeModelIndex.update((i) => (i - 1 + total) % total);
+    this.scrollStudioIntoViewOnMobile();
+  }
+
+  private centerCategoryTabOnMobile(category: ProductCategoryId): void {
+    if (!this.isBrowser || typeof window === 'undefined' || window.innerWidth >= 1024) return;
+    const tabEl = document.getElementById(`hardware-cat-${category}`);
+    if (!tabEl) return;
+    const reducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tabEl.scrollIntoView({
+      behavior: reducedMotion ? 'auto' : 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
+  }
+
+  private scrollStudioIntoViewOnMobile(): void {
+    if (!this.isBrowser || typeof window === 'undefined' || window.innerWidth >= 1024) return;
+    const studioEl = this.studioColRef?.nativeElement;
+    if (!studioEl) return;
+    const rect = studioEl.getBoundingClientRect();
+    // Only scroll back up to 3D viewer if it scrolled mostly out of view
+    if (rect.top < 72 || rect.bottom < 200) {
+      const reducedMotion =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: Math.max(0, rect.top + window.scrollY - 82),
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      });
+    }
   }
 
   private playSectionEntrance(gsap: typeof GsapType): void {

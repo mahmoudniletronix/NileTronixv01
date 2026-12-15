@@ -30,6 +30,7 @@
             type="button"
             role="tab"
             class="cat-tab"
+            [id]="'hardware-cat-' + cat.id"
             [class.is-active]="cat.id === activeCategory()"
             [attr.aria-selected]="cat.id === activeCategory()"
             (click)="selectCategory(cat.id)"

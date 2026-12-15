@@ -11,6 +11,9 @@ const loadSolutionDetailComponent = () =>
 const loadLegalPageComponent = () =>
   import('./features/legal/legal-page.component').then((m) => m.LegalPageComponent);
 
+const loadNotFoundComponent = () =>
+  import('./features/not-found/not-found.component').then((m) => m.NotFoundComponent);
+
 export const routes: Routes = [
   {
     path: '',
@@ -73,6 +76,12 @@ export const routes: Routes = [
     title: 'Terms of Service — Niletronix',
   },
   {
+    path: '404',
+    loadComponent: loadNotFoundComponent,
+    data: { lang: 'en' },
+    title: 'Page Not Found — Niletronix',
+  },
+  {
     path: 'ar',
     data: { lang: 'ar' },
     children: [
@@ -132,8 +141,7 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    loadComponent: () =>
-      import('./features/not-found/not-found.component').then((m) => m.NotFoundComponent),
+    loadComponent: loadNotFoundComponent,
     title: 'Page Not Found — Niletronix',
   },
 ];

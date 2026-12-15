@@ -62,7 +62,15 @@
 
     <!-- Calm Architectural Dual-Track Logo Stream (Proximity-Preloaded, Normalized Weight) -->
     @if (viewMode() === 'marquee') {
-      <div class="marquee-shell" dir="ltr">
+      <div
+        #marqueeShell
+        class="marquee-shell"
+        [class.is-touch-paused]="touchPaused()"
+        dir="ltr"
+        (touchstart)="setTouchPaused(true)"
+        (touchend)="setTouchPaused(false)"
+        (touchcancel)="setTouchPaused(false)"
+      >
         <!-- Track 1: Leftward -->
         <div class="marquee-row">
           <div class="marquee-track track-forward">

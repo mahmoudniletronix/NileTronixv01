@@ -47,6 +47,7 @@ export class ReferencesComponent implements AfterViewInit, OnDestroy {
   private readonly isBrowser = isPlatformBrowser(this.platformId);
 
   @ViewChild('gridContainer') private gridRef?: ElementRef<HTMLElement>;
+  @ViewChild('marqueeShell') private marqueeRef?: ElementRef<HTMLElement>;
 
   protected readonly lang = this.langService.lang;
   protected readonly allLogos = ALL_LOGOS;
@@ -54,19 +55,24 @@ export class ReferencesComponent implements AfterViewInit, OnDestroy {
   protected readonly rowTwo = ALL_LOGOS.slice(10);
 
   protected readonly viewMode = signal<'marquee' | 'grid'>('marquee');
+  protected readonly touchPaused = signal<boolean>(false);
   protected readonly logosReady = signal<boolean>(
     !this.isBrowser || typeof IntersectionObserver === 'undefined'
   );
   private visibilityObserver: IntersectionObserver | null = null;
   private preloadObserver: IntersectionObserver | null = null;
   private gsapRef: typeof GsapType | null = null;
+  private hasToggledView = false;
   private destroyed = false;
 
   constructor() {
     effect(() => {
       const mode = this.viewMode();
-      if (mode === 'grid' && this.isBrowser) {
+      if (!this.isBrowser) return;
+      if (mode === 'grid') {
         queueMicrotask(() => void this.animateGridReveal());
+      } else if (this.hasToggledView) {
+        queueMicrotask(() => void this.animateMarqueeReveal());
       }
     });
   }
@@ -110,8 +116,33 @@ export class ReferencesComponent implements AfterViewInit, OnDestroy {
   }
 
   protected toggleViewMode(): void {
+    this.hasToggledView = true;
+    this.touchPaused.set(false);
     this.logosReady.set(true);
     this.viewMode.update((m) => (m === 'marquee' ? 'grid' : 'marquee'));
+  }
+
+  protected setTouchPaused(paused: boolean): void {
+    this.touchPaused.set(paused);
+  }
+
+  private async animateMarqueeReveal(): Promise<void> {
+    if (!this.marqueeRef?.nativeElement) return;
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+
+    const gsap = await loadGsap();
+    if (this.destroyed || !this.marqueeRef?.nativeElement) return;
+    this.gsapRef = gsap;
+
+    gsap.fromTo(
+      this.marqueeRef.nativeElement,
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.36, ease: 'power2.out', clearProps: 'transform,opacity' }
+    );
   }
 
   private async animateGridReveal(): Promise<void> {

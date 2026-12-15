@@ -8,6 +8,7 @@ import {
   OnDestroy,
   OnInit,
   PLATFORM_ID,
+  ViewChild,
   computed,
   effect,
   inject,
@@ -41,6 +42,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
   protected readonly lang = inject(LanguageService);
   protected readonly content = this.lang.content;
 
+  @ViewChild('scrollProgressBar') private scrollProgressBarRef?: ElementRef<HTMLElement>;
+  @ViewChild('mobileDrawerEl') private mobileDrawerRef?: ElementRef<HTMLElement>;
+
   private static readonly HOME_PATHS = new Set([
     '',
     '/',
@@ -55,6 +59,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   protected readonly solutionsOpen = signal(false);
   protected readonly mobileDrawerOpen = signal(false);
   protected readonly mobileSolutionsOpen = signal(false);
+  protected readonly isDrawerDragging = signal(false);
   protected readonly activeSection = signal<NavSectionId>('home');
   protected readonly isScrolled = signal(false);
   protected readonly isHomeRoute = signal(true);
@@ -75,6 +80,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private scrollRafId: number | null = null;
   private routerSub: Subscription | null = null;
   private cachedViewportHeight = 800;
+  private drawerTouchStartX: number | null = null;
+  private drawerTouchStartY: number | null = null;
+  private drawerDragOffset = 0;
+  private drawerDraggingAxis: 'x' | 'y' | null = null;
 
   private readonly boundPassiveScroll = () => {
     if (this.scrollRafId !== null) return;
@@ -149,6 +158,17 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private syncScrollState(): void {
     const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
     const nextScrolled = scrollY >= this.cachedViewportHeight * 0.1;
+
+    // Direct DOM update for mobile reading progress bar (zero Angular CD cost)
+    const barEl = this.scrollProgressBarRef?.nativeElement;
+    if (barEl) {
+      const maxScroll = Math.max(
+        1,
+        this.document.documentElement.scrollHeight - this.cachedViewportHeight
+      );
+      const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+      barEl.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
 
     const currentUrl = LanguageService.stripLangPrefix(this.router.url);
     let nextSection: NavSectionId = 'home';
@@ -245,12 +265,78 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   protected toggleMobileDrawer(): void {
+    this.resetDrawerDragStyle();
     this.mobileDrawerOpen.update((open) => !open);
   }
 
   protected closeMobileDrawer(): void {
+    this.resetDrawerDragStyle();
     this.mobileDrawerOpen.set(false);
     this.mobileSolutionsOpen.set(false);
+  }
+
+  protected onDrawerTouchStart(event: TouchEvent): void {
+    if (!this.mobileDrawerOpen() || event.touches.length !== 1) return;
+    this.drawerTouchStartX = event.touches[0].clientX;
+    this.drawerTouchStartY = event.touches[0].clientY;
+    this.drawerDragOffset = 0;
+    this.drawerDraggingAxis = null;
+  }
+
+  protected onDrawerTouchMove(event: TouchEvent): void {
+    if (
+      !this.mobileDrawerOpen() ||
+      this.drawerTouchStartX === null ||
+      this.drawerTouchStartY === null ||
+      event.touches.length !== 1
+    ) {
+      return;
+    }
+
+    const dx = event.touches[0].clientX - this.drawerTouchStartX;
+    const dy = event.touches[0].clientY - this.drawerTouchStartY;
+
+    if (!this.drawerDraggingAxis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      this.drawerDraggingAxis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+      if (this.drawerDraggingAxis === 'x') {
+        this.isDrawerDragging.set(true);
+      }
+    }
+
+    if (this.drawerDraggingAxis !== 'x') return;
+
+    const isRtl = this.lang.isRtl();
+    // LTR drawer sits on right edge -> swipe right (dx > 0) closes; RTL sits on left edge -> swipe left (dx < 0) closes
+    const closingDelta = isRtl ? Math.min(0, dx) : Math.max(0, dx);
+    this.drawerDragOffset = closingDelta;
+
+    const drawer = this.mobileDrawerRef?.nativeElement;
+    if (drawer) {
+      drawer.style.transform = `translate3d(${closingDelta}px, 0, 0)`;
+    }
+  }
+
+  protected onDrawerTouchEnd(): void {
+    if (this.drawerTouchStartX === null) return;
+    const dragged = Math.abs(this.drawerDragOffset);
+    this.drawerTouchStartX = null;
+    this.drawerTouchStartY = null;
+    this.drawerDraggingAxis = null;
+    this.drawerDragOffset = 0;
+    this.isDrawerDragging.set(false);
+    this.resetDrawerDragStyle();
+
+    if (dragged >= 72) {
+      this.closeMobileDrawer();
+    }
+  }
+
+  private resetDrawerDragStyle(): void {
+    const drawer = this.mobileDrawerRef?.nativeElement;
+    if (drawer) {
+      drawer.style.transform = '';
+    }
   }
 
   protected toggleMobileSolutions(): void {

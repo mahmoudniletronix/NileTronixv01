@@ -244,6 +244,7 @@
 }
 
 .chapter-mobile-media {
+  position: relative;
   margin: 0;
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -251,6 +252,17 @@
   border: 1px solid var(--nt-border);
   background-color: var(--nt-bg-main);
   box-shadow: var(--nt-shadow-sm);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.mobile-visual-layer {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--nt-bg-main);
   overflow: hidden;
 }
 
@@ -260,6 +272,9 @@
   object-fit: contain;
   object-position: center;
   background-color: var(--nt-bg-main);
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
 }
 
 .mobile-screen-bar {
@@ -267,13 +282,22 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-block-start: 0.75rem;
+  margin-block-start: 0.85rem;
+}
+
+.mobile-screen-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1;
 }
 
 .mobile-screen-title {
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--nt-text-primary);
+  line-height: 1.35;
 }
 
 /* Right Column: Curtain Stage (Pinned Together with Chapters Below Header) */
@@ -368,13 +392,15 @@
   flex-shrink: 0;
 }
 
-.screen-dashes {
+.screen-dashes,
+.mobile-screen-dashes {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
 }
 
-.screen-dash {
+.screen-dash,
+.mobile-screen-dash {
   display: block;
   width: 12px;
   height: 2px;
@@ -384,7 +410,8 @@
     background-color 240ms var(--nt-ease);
 }
 
-.screen-dash.is-active {
+.screen-dash.is-active,
+.mobile-screen-dash.is-active {
   width: 24px;
   background-color: var(--nt-navy);
 }
@@ -480,6 +507,11 @@
   .story-chapter.is-active {
     padding-block: 1.35rem;
   }
+
+  .screen-arrow {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -489,6 +521,7 @@
   .chapter-link::after,
   .chapter-link .link-arrow,
   .screen-dash,
+  .mobile-screen-dash,
   .screen-arrow {
     transition: none;
     transform: none;

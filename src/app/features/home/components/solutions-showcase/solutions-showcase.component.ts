@@ -116,6 +116,23 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
     if (index < 0 || index >= this.solutions.length || index === this.activeIndex()) return;
     const direction: WipeDirection = index > this.activeIndex() ? 'up' : 'down';
     this.transitionTo(index, 0, direction);
+
+    // On mobile/tablet accordion, keep the newly expanded chapter cleanly framed beneath the sticky header
+    if (this.isBrowser && typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setTimeout(() => {
+        if (this.destroyed) return;
+        const chapterEl = this.chapterRefs?.get(index)?.nativeElement;
+        if (!chapterEl) return;
+        const rect = chapterEl.getBoundingClientRect();
+        const topClearance = 84;
+        if (rect.top < topClearance || rect.top > window.innerHeight * 0.52) {
+          window.scrollTo({
+            top: Math.max(0, rect.top + window.scrollY - topClearance),
+            behavior: this.prefersReducedMotion() ? 'auto' : 'smooth',
+          });
+        }
+      }, 220);
+    }
   }
 
   protected nextShot(): void {
@@ -247,10 +264,21 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    const slideEl = this.activeSlideRef?.nativeElement;
-    const imgEl = this.activeImgRef?.nativeElement;
-    const captionEl = this.captionBlockRef?.nativeElement;
-    if (!slideEl || !imgEl) return;
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
+    const activeChapterEl = this.chapterRefs?.get(this.activeIndex())?.nativeElement;
+    const slideEl = isMobile
+      ? activeChapterEl?.querySelector<HTMLElement>('[data-mobile-active-slide="true"]')
+      : this.activeSlideRef?.nativeElement;
+    const imgEl = isMobile
+      ? activeChapterEl?.querySelector<HTMLElement>('[data-mobile-active-img="true"]')
+      : this.activeImgRef?.nativeElement;
+    const captionEl = isMobile
+      ? activeChapterEl?.querySelector<HTMLElement>('.mobile-screen-title')
+      : this.captionBlockRef?.nativeElement;
+    if (!slideEl || !imgEl) {
+      this.outgoingShot.set(null);
+      return;
+    }
 
     let gsap = this.gsapRef;
     if (!gsap) {

@@ -128,10 +128,16 @@ import { NtIconComponent } from '../../shared/ui/nt-icon.component';
 
     @media (max-width: 767px) {
       .back-to-top {
-        inset-block-end: 0.85rem;
+        inset-block-end: calc(1.15rem + env(safe-area-inset-bottom, 0px));
         inset-inline-end: 0.85rem;
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
+      }
+
+      :host-context(body.nt-scroll-locked) .back-to-top {
+        opacity: 0;
+        transform: translateY(10px) scale(0.9);
+        pointer-events: none;
       }
     }
   `,

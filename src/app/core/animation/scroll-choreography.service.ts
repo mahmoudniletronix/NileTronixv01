@@ -80,7 +80,7 @@ export class ScrollChoreographyService {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      // 0. Subtle Desktop Hero Photography Parallax on Scroll Exit
+      // 0a. Subtle Desktop Hero Photography Parallax on Scroll Exit
       mm.add('(min-width: 1024px)', () => {
         const heroSection = scopeEl.querySelector<HTMLElement>('app-hero .hero');
         const heroBg = scopeEl.querySelector<HTMLElement>('app-hero .hero-image-bg');
@@ -96,6 +96,29 @@ export class ScrollChoreographyService {
               scrub: 0.6,
             },
           });
+        }
+      });
+
+      // 0b. Subtle Mobile / Tablet Hero Visual Depth Parallax on Scroll
+      mm.add('(max-width: 1023px)', () => {
+        const heroMedia = scopeEl.querySelector<HTMLElement>('app-hero .hero-media-mobile');
+        const heroInline = scopeEl.querySelector<HTMLElement>('app-hero .hero-image-inline');
+        if (heroMedia && heroInline) {
+          gsap.fromTo(
+            heroInline,
+            { yPercent: 0, scale: 1 },
+            {
+              yPercent: -6,
+              scale: 1.045,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: heroMedia,
+                start: 'top 80%',
+                end: 'bottom top',
+                scrub: 0.5,
+              },
+            }
+          );
         }
       });
 

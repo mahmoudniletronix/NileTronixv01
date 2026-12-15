@@ -163,10 +163,11 @@
         <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="14" />
       </a>
 
-      <!-- Mobile Menu Trigger -->
+      <!-- Mobile Menu Trigger (Architectural Morphing Icon) -->
       <button
         type="button"
         class="mobile-toggle"
+        [class.is-open]="mobileDrawerOpen()"
         [attr.aria-label]="
           mobileDrawerOpen() ? content().nav.closeMenuLabel : content().nav.openMenuLabel
         "
@@ -174,13 +175,18 @@
         aria-controls="mobile-nav-drawer"
         (click)="toggleMobileDrawer()"
       >
-        @if (mobileDrawerOpen()) {
-          <app-nt-icon name="close" [size]="20" />
-        } @else {
-          <app-nt-icon name="menu" [size]="20" />
-        }
+        <span class="burger-lines" aria-hidden="true">
+          <span class="burger-line burger-line-top"></span>
+          <span class="burger-line burger-line-mid"></span>
+          <span class="burger-line burger-line-bot"></span>
+        </span>
       </button>
     </div>
+  </div>
+
+  <!-- Mobile Scroll Reading Progress Hairline -->
+  <div class="mobile-scroll-progress" aria-hidden="true">
+    <span #scrollProgressBar class="mobile-scroll-progress-fill"></span>
   </div>
 
   <!-- Desktop Solutions Mega Menu -->
@@ -226,150 +232,180 @@
   <div class="mega-backdrop" (click)="closeSolutionsMenu()" aria-hidden="true"></div>
 }
 
-<!-- Mobile Navigation Drawer -->
-@if (mobileDrawerOpen()) {
-  <div class="drawer-backdrop" (click)="closeMobileDrawer()" aria-hidden="true"></div>
-  <aside
-    id="mobile-nav-drawer"
-    class="mobile-drawer"
-    role="dialog"
-    aria-modal="true"
-    [attr.aria-label]="content().nav.mobileAriaLabel"
-  >
-    <div class="drawer-header">
-      <a
-        class="brand-link"
-        href="#top"
-        [attr.aria-label]="content().brand.homeAriaLabel"
-        (click)="navigateToSection('home', $event)"
-      >
-        <img
-          class="brand-logo"
-          src="images/niletronix-logo.png"
-          [alt]="content().brand.name"
-          width="776"
-          height="193"
-          loading="lazy"
-          decoding="async"
-        />
-      </a>
-      <button
-        type="button"
-        class="drawer-close"
-        [attr.aria-label]="content().nav.closeMenuLabel"
-        (click)="closeMobileDrawer()"
-      >
-        <app-nt-icon name="close" [size]="20" />
-      </button>
-    </div>
+<!-- Mobile Navigation Drawer (Always mounted for smooth slide-in/out & swipe-to-close) -->
+<div
+  class="drawer-backdrop"
+  [class.is-open]="mobileDrawerOpen()"
+  (click)="closeMobileDrawer()"
+  aria-hidden="true"
+></div>
+<aside
+  #mobileDrawerEl
+  id="mobile-nav-drawer"
+  class="mobile-drawer"
+  [class.is-open]="mobileDrawerOpen()"
+  [class.is-dragging]="isDrawerDragging()"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-hidden]="!mobileDrawerOpen()"
+  [attr.inert]="!mobileDrawerOpen() ? '' : null"
+  [attr.aria-label]="content().nav.mobileAriaLabel"
+  (touchstart)="onDrawerTouchStart($event)"
+  (touchmove)="onDrawerTouchMove($event)"
+  (touchend)="onDrawerTouchEnd()"
+  (touchcancel)="onDrawerTouchEnd()"
+>
+  <div class="drawer-header">
+    <a
+      class="brand-link"
+      href="#top"
+      [attr.aria-label]="content().brand.homeAriaLabel"
+      (click)="navigateToSection('home', $event)"
+    >
+      <img
+        class="brand-logo"
+        src="images/niletronix-logo.png"
+        [alt]="content().brand.name"
+        width="776"
+        height="193"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+    <button
+      type="button"
+      class="drawer-close"
+      [attr.aria-label]="content().nav.closeMenuLabel"
+      (click)="closeMobileDrawer()"
+    >
+      <app-nt-icon name="close" [size]="20" />
+    </button>
+  </div>
 
-    <nav class="drawer-nav" data-lenis-prevent [attr.aria-label]="content().nav.mobileAriaLabel">
-      <ul class="drawer-list">
-        <li>
-          <a
-            class="drawer-link"
-            href="#top"
-            [class.is-active]="activeSection() === 'home'"
-            (click)="navigateToSection('home', $event)"
-          >
-            {{ content().nav.home }}
-          </a>
-        </li>
+  <nav class="drawer-nav" data-lenis-prevent [attr.aria-label]="content().nav.mobileAriaLabel">
+    <ul class="drawer-list">
+      <li class="drawer-item" style="--item-idx: 0">
+        <a
+          class="drawer-link"
+          href="#top"
+          [class.is-active]="activeSection() === 'home'"
+          (click)="navigateToSection('home', $event)"
+        >
+          <span>{{ content().nav.home }}</span>
+          <span class="drawer-active-dot" aria-hidden="true"></span>
+        </a>
+      </li>
 
-        <li>
-          <button
-            type="button"
-            class="drawer-link drawer-accordion"
-            [attr.aria-expanded]="mobileSolutionsOpen()"
-            aria-controls="mobile-solutions-list"
-            (click)="toggleMobileSolutions()"
-          >
-            <span>{{ content().nav.solutions }}</span>
-            <app-nt-icon
-              name="chevron-down"
-              class="chevron-icon"
-              [class.is-rotated]="mobileSolutionsOpen()"
-              [size]="16"
-            />
-          </button>
+      <li class="drawer-item" style="--item-idx: 1">
+        <button
+          type="button"
+          class="drawer-link drawer-accordion"
+          [class.is-active]="activeSection() === 'solutions'"
+          [attr.aria-expanded]="mobileSolutionsOpen()"
+          aria-controls="mobile-solutions-list"
+          (click)="toggleMobileSolutions()"
+        >
+          <span>{{ content().nav.solutions }}</span>
+          <app-nt-icon
+            name="chevron-down"
+            class="chevron-icon"
+            [class.is-rotated]="mobileSolutionsOpen()"
+            [size]="16"
+          />
+        </button>
 
-          @if (mobileSolutionsOpen()) {
-            <ul id="mobile-solutions-list" class="drawer-sublist">
+        <div
+          id="mobile-solutions-list"
+          class="drawer-accordion-panel"
+          [class.is-open]="mobileSolutionsOpen()"
+          [attr.aria-hidden]="!mobileSolutionsOpen()"
+        >
+          <ul class="drawer-sublist">
+            <li>
+              <a
+                class="drawer-sublink drawer-sublink-all"
+                href="#solutions"
+                [attr.tabindex]="mobileSolutionsOpen() ? 0 : -1"
+                (click)="navigateToSection('solutions', $event)"
+              >
+                <span>{{ content().nav.viewAllSolutions }}</span>
+                <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="13" />
+              </a>
+            </li>
+            @for (item of content().nav.solutionsList; track item.id) {
               <li>
                 <a
                   class="drawer-sublink"
-                  href="#solutions"
-                  (click)="navigateToSection('solutions', $event)"
+                  [routerLink]="item.route"
+                  [attr.tabindex]="mobileSolutionsOpen() ? 0 : -1"
+                  (click)="onNavigate()"
                 >
-                  {{ content().nav.viewAllSolutions }}
+                  {{ item.title }}
                 </a>
               </li>
-              @for (item of content().nav.solutionsList; track item.id) {
-                <li>
-                  <a class="drawer-sublink" [routerLink]="item.route" (click)="onNavigate()">
-                    {{ item.title }}
-                  </a>
-                </li>
-              }
-            </ul>
-          }
-        </li>
+            }
+          </ul>
+        </div>
+      </li>
 
-        <li>
-          <a
-            class="drawer-link"
-            href="#industries"
-            [class.is-active]="activeSection() === 'industries'"
-            (click)="navigateToSection('industries', $event)"
-          >
-            {{ content().nav.industries }}
-          </a>
-        </li>
+      <li class="drawer-item" style="--item-idx: 2">
+        <a
+          class="drawer-link"
+          href="#industries"
+          [class.is-active]="activeSection() === 'industries'"
+          (click)="navigateToSection('industries', $event)"
+        >
+          <span>{{ content().nav.industries }}</span>
+          <span class="drawer-active-dot" aria-hidden="true"></span>
+        </a>
+      </li>
 
-        <li>
-          <a
-            class="drawer-link"
-            href="#hardware"
-            [class.is-active]="activeSection() === 'hardware'"
-            (click)="navigateToSection('hardware', $event)"
-          >
-            {{ content().nav.projects }}
-          </a>
-        </li>
+      <li class="drawer-item" style="--item-idx: 3">
+        <a
+          class="drawer-link"
+          href="#hardware"
+          [class.is-active]="activeSection() === 'hardware'"
+          (click)="navigateToSection('hardware', $event)"
+        >
+          <span>{{ content().nav.projects }}</span>
+          <span class="drawer-active-dot" aria-hidden="true"></span>
+        </a>
+      </li>
 
-        <li>
-          <a
-            class="drawer-link"
-            href="#references"
-            [class.is-active]="activeSection() === 'references'"
-            (click)="navigateToSection('references', $event)"
-          >
-            {{ content().nav.about }}
-          </a>
-        </li>
+      <li class="drawer-item" style="--item-idx: 4">
+        <a
+          class="drawer-link"
+          href="#references"
+          [class.is-active]="activeSection() === 'references'"
+          (click)="navigateToSection('references', $event)"
+        >
+          <span>{{ content().nav.about }}</span>
+          <span class="drawer-active-dot" aria-hidden="true"></span>
+        </a>
+      </li>
 
-        <li>
-          <a
-            class="drawer-link"
-            href="#contact"
-            [class.is-active]="activeSection() === 'contact'"
-            (click)="navigateToSection('contact', $event)"
-          >
-            {{ content().nav.contact }}
-          </a>
-        </li>
-      </ul>
-    </nav>
+      <li class="drawer-item" style="--item-idx: 5">
+        <a
+          class="drawer-link"
+          href="#contact"
+          [class.is-active]="activeSection() === 'contact'"
+          (click)="navigateToSection('contact', $event)"
+        >
+          <span>{{ content().nav.contact }}</span>
+          <span class="drawer-active-dot" aria-hidden="true"></span>
+        </a>
+      </li>
+    </ul>
+  </nav>
 
-    <div class="drawer-footer">
-      <a
-        class="header-cta drawer-cta"
-        href="#contact"
-        (click)="navigateToSection('contact', $event)"
-      >
-        <span>{{ content().nav.consultationCta }}</span>
-        <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="14" />
-      </a>
-    </div>
-  </aside>
-}
+  <div class="drawer-footer">
+    <a
+      class="header-cta drawer-cta"
+      href="#contact"
+      (click)="navigateToSection('contact', $event)"
+    >
+      <span>{{ content().nav.consultationCta }}</span>
+      <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="14" />
+    </a>
+  </div>
+</aside>

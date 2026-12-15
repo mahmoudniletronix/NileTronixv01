@@ -196,13 +196,38 @@
 
 /* Top Eyebrow Row */
 .stage-topbar {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   font-size: 0.78125rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--nt-silver-on-dark);
+}
+
+.stage-mobile-dashes {
+  display: none;
+  align-items: center;
+  gap: 0.28rem;
+  flex-shrink: 0;
+}
+
+.stage-dash {
+  display: block;
+  width: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.26);
+  transition:
+    width 280ms var(--nt-ease),
+    background-color 220ms var(--nt-ease);
+}
+
+.stage-dash.is-active {
+  width: 22px;
+  background-color: var(--nt-brand-red);
 }
 
 :host-context([dir='rtl']) .stage-topbar {
@@ -387,6 +412,11 @@
   .panels-deck {
     display: block;
     height: auto;
+    touch-action: pan-y;
+  }
+
+  .stage-mobile-dashes {
+    display: inline-flex;
   }
 
   .industry-panel:not(.is-active) {
@@ -431,6 +461,11 @@
 
   .stage-cta {
     flex: 1;
+  }
+
+  .stage-arrow {
+    width: 44px;
+    height: 44px;
   }
 }
 

@@ -104,6 +104,7 @@
 
   /* 11. Unified Motion */
   --nt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nt-ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
   --nt-dur-fast: 160ms;
   --nt-dur-base: 240ms;
   --nt-dur-slow: 420ms;
@@ -167,6 +168,24 @@ textarea {
 
 a {
   color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Tactile press feedback for touch devices (replaces desktop hover/magnetic cues) */
+@media (hover: none) and (pointer: coarse) {
+  button:not(:disabled):active,
+  a[class*='btn']:active,
+  a[class*='cta']:active,
+  a.drawer-link:active,
+  a.chapter-link:active {
+    transform: scale(0.97);
+    transition-duration: 90ms !important;
+  }
 }
 
 :focus-visible {
@@ -357,6 +376,275 @@ html[dir='rtl'] .nt-dir-icon {
 /* Lock body scroll when mobile drawer is open */
 body.nt-scroll-locked {
   overflow: hidden;
+}
+
+/* Mobile Header Morphing Burger, Reading Progress & Animated Drawer */
+.burger-lines {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 14px;
+}
+
+.burger-line {
+  position: absolute;
+  inset-inline: 0;
+  height: 1.75px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition:
+    transform 280ms var(--nt-ease),
+    opacity 180ms var(--nt-ease),
+    width 240ms var(--nt-ease);
+}
+
+.burger-line-top {
+  top: 0;
+}
+
+.burger-line-mid {
+  top: 6px;
+  width: 72%;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.burger-line-bot {
+  bottom: 0;
+}
+
+.mobile-toggle.is-open .burger-line-top {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.mobile-toggle.is-open .burger-line-mid {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.mobile-toggle.is-open .burger-line-bot {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.mobile-scroll-progress {
+  display: none;
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: 105;
+  opacity: 0;
+  transition: opacity 240ms var(--nt-ease);
+}
+
+.site-header.is-scrolled .mobile-scroll-progress {
+  opacity: 1;
+}
+
+.mobile-scroll-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--nt-brand-red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+html[dir='rtl'] .mobile-scroll-progress-fill {
+  transform-origin: right center;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background-color: rgba(10, 25, 36, 0.48);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 300ms var(--nt-ease), visibility 300ms var(--nt-ease);
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 200;
+  width: min(360px, 88vw);
+  background: var(--nt-bg-main);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 28px rgba(10, 25, 36, 0.16);
+  transform: translate3d(104%, 0, 0);
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  transition: transform 360ms var(--nt-ease), visibility 360ms var(--nt-ease);
+}
+
+html[dir='rtl'] .mobile-drawer {
+  transform: translate3d(-104%, 0, 0);
+  box-shadow: 8px 0 28px rgba(10, 25, 36, 0.16);
+}
+
+.mobile-drawer.is-open {
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mobile-drawer.is-dragging {
+  transition: none !important;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-block-end: 1px solid var(--nt-border);
+}
+
+.drawer-nav {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.75rem 1.25rem;
+}
+
+.drawer-list,
+.drawer-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.drawer-item {
+  opacity: 0;
+  transform: translate3d(14px, 0, 0);
+  transition: opacity 260ms var(--nt-ease), transform 320ms var(--nt-ease);
+}
+
+html[dir='rtl'] .drawer-item {
+  transform: translate3d(-14px, 0, 0);
+}
+
+.mobile-drawer.is-open .drawer-item {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(80ms + var(--item-idx, 0) * 38ms);
+}
+
+.drawer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 50px;
+  padding: 0.75rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--nt-text-primary);
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  border-block-end: 1px solid var(--nt-border);
+  cursor: pointer;
+  text-align: start;
+  transition: color var(--nt-dur-fast) var(--nt-ease);
+}
+
+.drawer-link.is-active {
+  color: var(--nt-brand-red-ink);
+}
+
+.drawer-active-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--nt-brand-red);
+  opacity: 0;
+  transform: scale(0.3);
+  transition: opacity 220ms var(--nt-ease), transform 260ms var(--nt-ease-spring);
+}
+
+.drawer-link.is-active .drawer-active-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.drawer-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 300ms var(--nt-ease), opacity 240ms var(--nt-ease);
+}
+
+.drawer-accordion-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.drawer-sublist {
+  overflow: hidden;
+  padding-inline-start: 0.85rem;
+}
+
+.drawer-accordion-panel.is-open .drawer-sublist {
+  padding-block: 0.35rem 0.75rem;
+  border-block-end: 1px solid var(--nt-border);
+}
+
+.drawer-sublink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  font-size: 0.925rem;
+  color: var(--nt-text-secondary);
+  text-decoration: none;
+  transition: color var(--nt-dur-fast) var(--nt-ease);
+}
+
+.drawer-sublink-all,
+.drawer-sublink:hover,
+.drawer-sublink:active {
+  color: var(--nt-navy);
+}
+
+.drawer-sublink-all {
+  font-weight: 600;
+}
+
+.drawer-footer {
+  padding: 1.25rem;
+  border-block-start: 1px solid var(--nt-border);
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 280ms var(--nt-ease), transform 320ms var(--nt-ease);
+}
+
+.mobile-drawer.is-open .drawer-footer {
+  opacity: 1;
+  transform: none;
+  transition-delay: 240ms;
+}
+
+.drawer-cta {
+  width: 100%;
+  min-height: 48px;
 }
 
 /* Shared Keyframes */
