@@ -194,7 +194,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
     screenshots: [
       {
         id: 'q-main-display',
-        src: 'solutions/queue-management/display.webp',
+        src: 'solutions/queue-management/display-v2.webp',
         width: 1440,
         height: 900,
         addressBar: 'q-control / display / main',
@@ -209,7 +209,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
       },
       {
         id: 'q-window-display',
-        src: 'solutions/queue-management/window-display.webp',
+        src: 'solutions/queue-management/window-display-v2.webp',
         width: 1440,
         height: 900,
         addressBar: 'q-control / display / window',

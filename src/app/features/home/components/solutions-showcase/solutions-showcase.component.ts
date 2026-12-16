@@ -70,11 +70,9 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
   protected readonly activeShotIndex = signal<number>(0);
   protected readonly outgoingShot = signal<SolutionScreenshot | null>(null);
 
-  // Mobile/Tablet Stacked Depth Deck interaction state
+  // Mobile/Tablet 3-Item Center-Focus Depth Stage interaction state
   protected readonly deckDragX = signal<number>(0);
   protected readonly isDeckDragging = signal<boolean>(false);
-  protected readonly exitingDeckIndex = signal<number | null>(null);
-  protected readonly exitingDeckDir = signal<-1 | 1>(-1);
 
   protected readonly activeSolution = computed<SolutionItem>(
     () => this.solutions[this.activeIndex()] ?? this.solutions[0],
@@ -104,7 +102,6 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
   private deckTouchStartX: number | null = null;
   private deckTouchStartY: number | null = null;
   private deckSwipeLock: 'horizontal' | 'vertical' | null = null;
-  private exitTimer: ReturnType<typeof setTimeout> | null = null;
   private destroyed = false;
 
   ngAfterViewInit(): void {
@@ -117,7 +114,6 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.destroyed = true;
-    this.clearExitTimer();
     this.resizeObserver?.disconnect();
     this.resizeObserver = null;
     this.wipeTimeline?.kill();
@@ -130,36 +126,45 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
     return this.lang() === 'ar' ? text.ar : text.en;
   }
 
-  protected deckOffset(idx: number): number {
+  protected deckSignedOffset(idx: number): number {
     const total = this.solutions.length;
-    return (idx - this.activeIndex() + total) % total;
+    if (total === 0) return 0;
+    const raw = (idx - this.activeIndex() + total) % total;
+    if (raw === 0) return 0;
+    if (raw === 1) return 1;
+    if (raw === total - 1) return -1;
+    return raw <= Math.floor(total / 2) ? 2 : -2;
   }
 
   protected deckPlateTransform(idx: number): string | null {
-    const offset = this.deckOffset(idx);
-    if (this.exitingDeckIndex() === idx) {
-      return null;
-    }
-
     const dragX = this.deckDragX();
+    if (!this.isDeckDragging() && dragX === 0) return null;
+
+    const offset = this.deckSignedOffset(idx);
     const progress = this.dragProgress();
+    const rtl = this.isRtl();
+    const dir = rtl ? -1 : 1;
 
     if (offset === 0) {
-      if (!this.isDeckDragging() && dragX === 0) return null;
-      const rot = Math.max(-5, Math.min(5, dragX * 0.028));
-      return `translate3d(${dragX}px, 0, 0) rotate(${rot}deg) scale(1)`;
+      const tx = dragX * 0.72;
+      const scale = 1 - progress * 0.04;
+      return `translate3d(${tx.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
     }
 
-    if (offset === 1 && progress > 0) {
-      const y = 14 - progress * 8;
-      const scale = 0.95 + progress * 0.032;
-      return `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+    const draggingTowardNext = (dragX < 0 && !rtl) || (dragX > 0 && rtl);
+    if (offset === 1 && draggingTowardNext && progress > 0) {
+      const factor = (1 - progress * 0.35).toFixed(3);
+      const y = (6 - progress * 4).toFixed(1);
+      const scale = (0.86 + progress * 0.06).toFixed(3);
+      return `translate3d(calc(var(--deck-side-x) * ${dir} * ${factor}), ${y}px, 0) scale(${scale})`;
     }
 
-    if (offset === 2 && progress > 0) {
-      const y = 26 - progress * 8;
-      const scale = 0.9 + progress * 0.032;
-      return `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+    const draggingTowardPrev = (dragX > 0 && !rtl) || (dragX < 0 && rtl);
+    if (offset === -1 && draggingTowardPrev && progress > 0) {
+      const factor = (1 - progress * 0.35).toFixed(3);
+      const y = (6 - progress * 4).toFixed(1);
+      const scale = (0.86 + progress * 0.06).toFixed(3);
+      return `translate3d(calc(var(--deck-side-x) * ${-dir} * ${factor}), ${y}px, 0) scale(${scale})`;
     }
 
     return null;
@@ -182,12 +187,6 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
     const prevIdx = this.activeIndex();
     const direction: WipeDirection = index > prevIdx ? 'up' : 'down';
 
-    if (this.isMobileViewport() && !this.prefersReducedMotion()) {
-      const visualDir: -1 | 1 =
-        index > prevIdx ? (this.isRtl() ? 1 : -1) : this.isRtl() ? -1 : 1;
-      this.triggerDeckExit(prevIdx, visualDir);
-    }
-
     this.transitionTo(index, 0, direction);
     this.scrollActiveDeckTabIntoView(index);
   }
@@ -195,12 +194,7 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
   protected nextSolution(): void {
     const total = this.solutions.length;
     if (total <= 1) return;
-    const prevIdx = this.activeIndex();
-    const nextIdx = (prevIdx + 1) % total;
-
-    if (!this.prefersReducedMotion()) {
-      this.triggerDeckExit(prevIdx, this.isRtl() ? 1 : -1);
-    }
+    const nextIdx = (this.activeIndex() + 1) % total;
 
     this.transitionTo(nextIdx, 0, 'up');
     this.scrollActiveDeckTabIntoView(nextIdx);
@@ -210,15 +204,17 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
     const total = this.solutions.length;
     if (total <= 1) return;
     const prevIdx = (this.activeIndex() - 1 + total) % total;
-    this.clearExitTimer();
-    this.exitingDeckIndex.set(null);
+
     this.transitionTo(prevIdx, 0, 'down');
     this.scrollActiveDeckTabIntoView(prevIdx);
   }
 
   protected onPeekingPlateClick(idx: number): void {
-    if (this.deckOffset(idx) === 1) {
+    const offset = this.deckSignedOffset(idx);
+    if (offset === 1) {
       this.nextSolution();
+    } else if (offset === -1) {
+      this.prevSolution();
     }
   }
 
@@ -366,25 +362,6 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
     this.deckSwipeLock = null;
     this.isDeckDragging.set(false);
     this.deckDragX.set(0);
-  }
-
-  private triggerDeckExit(idx: number, dir: -1 | 1): void {
-    this.clearExitTimer();
-    this.exitingDeckDir.set(dir);
-    this.exitingDeckIndex.set(idx);
-    this.exitTimer = setTimeout(() => {
-      if (!this.destroyed) {
-        this.exitingDeckIndex.set(null);
-      }
-      this.exitTimer = null;
-    }, 360);
-  }
-
-  private clearExitTimer(): void {
-    if (this.exitTimer !== null) {
-      clearTimeout(this.exitTimer);
-      this.exitTimer = null;
-    }
   }
 
   private scrollActiveDeckTabIntoView(index: number): void {

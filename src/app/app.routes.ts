@@ -88,7 +88,7 @@ export const routes: Routes = [
       {
         path: '',
         loadComponent: loadHomeComponent,
-        title: 'نايلترونيكس | أنظمة إدارة الطوابير والمواقف والأمن في مصر',
+        title: 'نايلترونيكس | أنظمة إدارة الطوابير واستدعاء العملاء والمرضى في مصر',
       },
       {
         path: 'solutions',
