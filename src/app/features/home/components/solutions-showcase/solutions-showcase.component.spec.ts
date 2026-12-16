@@ -66,4 +66,66 @@ describe('SolutionsShowcaseComponent', () => {
     lang.setLanguage('en');
     fixture.detectChanges();
   });
+
+  it('should render the mobile Stacked Depth Deck with stepped layers and navigate solutions cleanly', () => {
+    const fixture = TestBed.createComponent(SolutionsShowcaseComponent);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    const plates = el.querySelectorAll('.deck-plate') as NodeListOf<HTMLElement>;
+
+    expect(plates.length).toBe(5);
+    expect(plates[0].classList.contains('is-active')).toBe(true);
+    expect(plates[1].classList.contains('is-step-1')).toBe(true);
+    expect(plates[2].classList.contains('is-step-2')).toBe(true);
+    expect(el.querySelector('.deck-counter')?.textContent?.trim()).toBe('01 / 05');
+
+    // Advance via next solution button
+    const nextSolutionBtn = el.querySelector('.deck-nav-next') as HTMLButtonElement;
+    nextSolutionBtn.click();
+    fixture.detectChanges();
+
+    expect(plates[1].classList.contains('is-active')).toBe(true);
+    expect(plates[2].classList.contains('is-step-1')).toBe(true);
+    expect(el.querySelector('.deck-counter')?.textContent?.trim()).toBe('02 / 05');
+
+    // Clicking the peeking step-1 plate advances again
+    plates[2].click();
+    fixture.detectChanges();
+
+    expect(plates[2].classList.contains('is-active')).toBe(true);
+    expect(el.querySelector('.deck-counter')?.textContent?.trim()).toBe('03 / 05');
+
+    // Jumping directly via quick index tab
+    const tabs = el.querySelectorAll('.deck-tab') as NodeListOf<HTMLButtonElement>;
+    tabs[4].click();
+    fixture.detectChanges();
+
+    expect(plates[4].classList.contains('is-active')).toBe(true);
+    expect(el.querySelector('.deck-counter')?.textContent?.trim()).toBe('05 / 05');
+  });
+
+  it('should cycle screenshots inside the active deck plate without changing the active solution', () => {
+    const fixture = TestBed.createComponent(SolutionsShowcaseComponent);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    const activePlate = el.querySelector('.deck-plate.is-active') as HTMLElement;
+    expect(activePlate.querySelector('.deck-screen-title')?.textContent?.trim()).toBe(
+      'Hall Display',
+    );
+
+    const screenButtons = activePlate.querySelectorAll(
+      '.deck-screen-btn',
+    ) as NodeListOf<HTMLButtonElement>;
+    expect(screenButtons.length).toBe(2);
+
+    screenButtons[1].click();
+    fixture.detectChanges();
+
+    expect(el.querySelector('.deck-counter')?.textContent?.trim()).toBe('01 / 05');
+    expect(activePlate.querySelector('.deck-screen-title')?.textContent?.trim()).toBe(
+      'Window Display',
+    );
+  });
 });

@@ -55,77 +55,6 @@
                   <span class="link-text">{{ t(copy.exploreCta) }}</span>
                   <app-nt-icon name="arrow-right" class="nt-dir-icon link-arrow" [size]="15" />
                 </a>
-
-                <!-- Mobile / Tablet Inline Visual (Curtain-Wipe Enabled + Swipeable) -->
-                <div class="chapter-mobile-stage">
-                  <div
-                    class="chapter-mobile-media"
-                    (touchstart)="onTouchStart($event)"
-                    (touchend)="onTouchEnd($event)"
-                  >
-                    @if (isActive && outgoingShot(); as prev) {
-                      <figure class="mobile-visual-layer visual-under" aria-hidden="true">
-                        <img
-                          class="chapter-mobile-img"
-                          [src]="prev.src"
-                          alt=""
-                          [width]="prev.width"
-                          [height]="prev.height"
-                          decoding="async"
-                        />
-                      </figure>
-                    }
-
-                    <figure class="mobile-visual-layer visual-active" [attr.data-mobile-active-slide]="isActive ? 'true' : null">
-                      <img
-                        class="chapter-mobile-img"
-                        [attr.data-mobile-active-img]="isActive ? 'true' : null"
-                        [src]="isActive ? activeShot().src : item.screenshots[0].src"
-                        [alt]="t(isActive ? activeShot().alt : item.screenshots[0].alt)"
-                        [width]="isActive ? activeShot().width : item.screenshots[0].width"
-                        [height]="isActive ? activeShot().height : item.screenshots[0].height"
-                        [attr.loading]="idx === 0 ? 'eager' : 'lazy'"
-                        decoding="async"
-                      />
-                    </figure>
-                  </div>
-
-                  @if (isActive && item.screenshots.length > 1) {
-                    <div class="mobile-screen-bar">
-                      <div class="mobile-screen-meta">
-                        <span class="mobile-screen-title">
-                          {{ screenTitle(activeShot().caption) }}
-                        </span>
-                        <div class="mobile-screen-dashes" aria-hidden="true">
-                          @for (shot of item.screenshots; track shot.id; let sIdx = $index) {
-                            <span
-                              class="mobile-screen-dash"
-                              [class.is-active]="sIdx === activeShotIndex()"
-                            ></span>
-                          }
-                        </div>
-                      </div>
-                      <div class="screen-arrows">
-                        <button
-                          type="button"
-                          class="screen-arrow"
-                          [attr.aria-label]="t(copy.prevScreenshot)"
-                          (click)="prevShot(); $event.stopPropagation()"
-                        >
-                          <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="15" />
-                        </button>
-                        <button
-                          type="button"
-                          class="screen-arrow"
-                          [attr.aria-label]="t(copy.nextScreenshot)"
-                          (click)="nextShot(); $event.stopPropagation()"
-                        >
-                          <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
-                        </button>
-                      </div>
-                    </div>
-                  }
-                </div>
               </div>
             </div>
           </article>
@@ -213,6 +142,190 @@
         </div>
       </div>
     </div>
+
+        <!-- Mobile & Tablet (< 1024px): Compact Stacked Depth Deck -->
+        <div class="mobile-deck-shell">
+          <!-- Quick Index Strip + Counter -->
+          <div class="deck-index-bar">
+            <div class="deck-tabs" role="tablist" [attr.aria-label]="t(copy.tablistLabel)">
+              @for (item of solutions; track item.slug; let idx = $index) {
+                <button
+                  #deckTabEl
+                  type="button"
+                  role="tab"
+                  class="deck-tab"
+                  [class.is-active]="idx === activeIndex()"
+                  [attr.aria-selected]="idx === activeIndex() ? 'true' : 'false'"
+                  (click)="selectIndex(idx)"
+                >
+                  {{ t(item.productCode) }}
+                </button>
+              }
+            </div>
+            <span class="deck-counter" aria-live="polite">{{ formattedCounter() }}</span>
+          </div>
+
+          <!-- Layered Depth Stack (Front Active Plate + Stepped Plates Behind) -->
+          <div
+            class="deck-stage"
+            [class.is-deck-dragging]="isDeckDragging()"
+            (touchstart)="onDeckTouchStart($event)"
+            (touchmove)="onDeckTouchMove($event)"
+            (touchend)="onDeckTouchEnd($event)"
+            (touchcancel)="onDeckTouchCancel()"
+          >
+            @for (item of solutions; track item.slug; let idx = $index) {
+              @let offset = deckOffset(idx);
+              @let isActive = offset === 0;
+              @let isExiting = exitingDeckIndex() === idx;
+
+              <article
+                #deckPlateEl
+                class="deck-plate"
+                [class.is-active]="isActive"
+                [class.is-step-1]="offset === 1 && !isExiting"
+                [class.is-step-2]="offset === 2 && !isExiting"
+                [class.is-hidden-back]="offset >= 3 && !isExiting"
+                [class.is-dragging]="isActive && isDeckDragging()"
+                [class.is-exiting-left]="isExiting && exitingDeckDir() === -1"
+                [class.is-exiting-right]="isExiting && exitingDeckDir() === 1"
+                [style.transform]="deckPlateTransform(idx)"
+                [attr.aria-hidden]="isActive ? null : 'true'"
+                (click)="onPeekingPlateClick(idx)"
+              >
+                <!-- Full-bleed Top Media Stage (No Nested Box) -->
+                <div class="deck-media">
+                  @if (isActive && outgoingShot(); as prev) {
+                    <figure class="visual-layer visual-under" aria-hidden="true">
+                      <img
+                        class="deck-media-img"
+                        [src]="prev.src"
+                        alt=""
+                        [width]="prev.width"
+                        [height]="prev.height"
+                        decoding="async"
+                      />
+                    </figure>
+                  }
+
+                  <figure
+                    class="visual-layer visual-active"
+                    [attr.data-mobile-active-slide]="isActive ? 'true' : null"
+                  >
+                    <img
+                      class="deck-media-img"
+                      [attr.data-mobile-active-img]="isActive ? 'true' : null"
+                      [src]="isActive ? activeShot().src : item.screenshots[0].src"
+                      [alt]="t(isActive ? activeShot().alt : item.screenshots[0].alt)"
+                      [width]="isActive ? activeShot().width : item.screenshots[0].width"
+                      [height]="isActive ? activeShot().height : item.screenshots[0].height"
+                      [attr.loading]="idx <= 1 ? 'eager' : 'lazy'"
+                      decoding="async"
+                    />
+                  </figure>
+                </div>
+
+                <!-- Internal Screenshot Switcher (Separated from Solution Swipe) -->
+                @if (item.screenshots.length > 1) {
+                  <div
+                    class="deck-screen-strip"
+                    role="group"
+                    [attr.aria-label]="t(deckLabels.screenSwitcher)"
+                  >
+                    <div class="deck-screen-meta">
+                      <span class="deck-screen-title">
+                        {{ screenTitle(isActive ? activeShot().caption : item.screenshots[0].caption) }}
+                      </span>
+                      <div class="screen-dashes" aria-hidden="true">
+                        @for (shot of item.screenshots; track shot.id; let sIdx = $index) {
+                          <span
+                            class="deck-screen-dash"
+                            [class.is-active]="isActive ? sIdx === activeShotIndex() : sIdx === 0"
+                          ></span>
+                        }
+                      </div>
+                    </div>
+
+                    <div class="screen-arrows">
+                      <button
+                        type="button"
+                        class="screen-arrow deck-screen-btn"
+                        [attr.aria-label]="t(copy.prevScreenshot)"
+                        [attr.tabindex]="isActive ? null : -1"
+                        (click)="prevShot(); $event.stopPropagation()"
+                      >
+                        <app-nt-icon name="chevron-left" class="nt-dir-icon" [size]="15" />
+                      </button>
+                      <button
+                        type="button"
+                        class="screen-arrow deck-screen-btn"
+                        [attr.aria-label]="t(copy.nextScreenshot)"
+                        [attr.tabindex]="isActive ? null : -1"
+                        (click)="nextShot(); $event.stopPropagation()"
+                      >
+                        <app-nt-icon name="chevron-right" class="nt-dir-icon" [size]="15" />
+                      </button>
+                    </div>
+                  </div>
+                }
+
+                <!-- Editorial Solution Summary -->
+                <div class="deck-body">
+                  <span class="deck-cat">{{ t(item.navLabel) }}</span>
+                  <h3 class="deck-title">{{ t(item.productCode) }}</h3>
+                  <p class="deck-desc">{{ t(item.valueStatement) }}</p>
+
+                  <a
+                    class="chapter-link deck-cta"
+                    [routerLink]="route(item.route)"
+                    [attr.tabindex]="isActive ? null : -1"
+                    (click)="$event.stopPropagation()"
+                  >
+                    <span class="link-text">{{ t(copy.exploreCta) }}</span>
+                    <app-nt-icon name="arrow-right" class="nt-dir-icon link-arrow" [size]="15" />
+                  </a>
+                </div>
+              </article>
+            }
+          </div>
+
+          <!-- Dedicated Solution Deck Navigation -->
+          <div class="deck-footer-controls">
+            <div class="deck-progress" role="group" [attr.aria-label]="t(copy.tablistLabel)">
+              @for (item of solutions; track item.slug; let idx = $index) {
+                <button
+                  type="button"
+                  class="deck-dot-btn"
+                  [class.is-active]="idx === activeIndex()"
+                  [attr.aria-label]="t(deckLabels.selectSolutionPrefix) + ' ' + t(item.productCode)"
+                  [attr.aria-current]="idx === activeIndex() ? 'true' : null"
+                  (click)="selectIndex(idx)"
+                >
+                  <span class="deck-dot-bar" aria-hidden="true"></span>
+                </button>
+              }
+            </div>
+
+            <div class="deck-nav-arrows">
+              <button
+                type="button"
+                class="screen-arrow deck-nav-prev"
+                [attr.aria-label]="t(deckLabels.prevSolution)"
+                (click)="prevSolution()"
+              >
+                <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="16" />
+              </button>
+              <button
+                type="button"
+                class="screen-arrow deck-nav-next"
+                [attr.aria-label]="t(deckLabels.nextSolution)"
+                (click)="nextSolution()"
+              >
+                <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="16" />
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SmoothScrollService } from '../../../../core/animation/smooth-scroll.service';
-import { LanguageService } from '../../../../core/i18n/language.service';
+import { HeroIndicatorItem, LanguageService } from '../../../../core/i18n/language.service';
 import { NtMagneticDirective } from '../../../../shared/directives/nt-magnetic.directive';
 import { NtIconComponent } from '../../../../shared/ui/nt-icon.component';
 
@@ -47,9 +47,24 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
     }
   };
 
+  protected indicatorTarget(id: HeroIndicatorItem['id']): string {
+    switch (id) {
+      case 'software':
+        return 'solutions';
+      case 'hardware':
+        return 'hardware';
+      case 'integration':
+        return 'industries';
+    }
+  }
+
   protected scrollToSection(sectionId: string, event: Event): void {
     event.preventDefault();
-    this.smoothScroll.scrollToElement(sectionId, { offset: -76, duration: 1.05 });
+    const isMobile = this.isBrowser && window.innerWidth < 1024;
+    this.smoothScroll.scrollToElement(sectionId, {
+      offset: isMobile ? -76 : -76,
+      duration: 1.0,
+    });
   }
 
   ngAfterViewInit(): void {

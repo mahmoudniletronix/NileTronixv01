@@ -99,21 +99,21 @@ export class ScrollChoreographyService {
         }
       });
 
-      // 0b. Subtle Mobile / Tablet Hero Visual Depth Parallax on Scroll
+      // 0b. Subtle Mobile / Tablet Full-Bleed Hero Visual Depth Parallax on Scroll
       mm.add('(max-width: 1023px)', () => {
         const heroMedia = scopeEl.querySelector<HTMLElement>('app-hero .hero-media-mobile');
         const heroInline = scopeEl.querySelector<HTMLElement>('app-hero .hero-image-inline');
         if (heroMedia && heroInline) {
           gsap.fromTo(
             heroInline,
-            { yPercent: 0, scale: 1 },
+            { yPercent: 0, scale: 1.02 },
             {
-              yPercent: -6,
-              scale: 1.045,
+              yPercent: -5,
+              scale: 1.07,
               ease: 'none',
               scrollTrigger: {
                 trigger: heroMedia,
-                start: 'top 80%',
+                start: 'top 75%',
                 end: 'bottom top',
                 scrub: 0.5,
               },

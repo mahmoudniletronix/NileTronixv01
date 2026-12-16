@@ -69,7 +69,7 @@ export class Product3DViewerComponent implements AfterViewInit, OnDestroy {
   protected readonly hotspotsVisible = signal<boolean>(true);
   protected readonly selectedHotspotId = signal<string | null>(null);
   protected readonly projectedHotspots = signal<readonly ProjectedHotspot[]>([]);
-  protected readonly viewMode = signal<'3d' | 'photo'>('3d');
+  protected readonly viewMode = signal<'3d' | 'photo'>('photo');
   protected readonly hasInteracted = signal<boolean>(false);
 
   protected readonly activeHotspot = computed<ProductHotspot | null>(() => {
@@ -120,7 +120,11 @@ export class Product3DViewerComponent implements AfterViewInit, OnDestroy {
       this.selectedHotspotId.set(null);
       this.activePreset.set('perspective');
 
-      if (this.sceneInitialized && current.id !== this.renderedProductId) {
+      if (
+        this.sceneInitialized &&
+        this.viewMode() === '3d' &&
+        current.id !== this.renderedProductId
+      ) {
         void this.loadActiveProduct(current, true);
       }
     });
@@ -141,16 +145,16 @@ export class Product3DViewerComponent implements AfterViewInit, OnDestroy {
           const entry = entries[0];
           if (!entry) return;
           const inView = entry.isIntersecting;
-          if (inView && !this.sceneInitialized && !this.sceneInitializing) {
+          if (this.sceneInitialized) {
+            this.sceneService.setViewportVisibility(inView && this.viewMode() === '3d');
+          } else if (inView && this.viewMode() === '3d' && !this.sceneInitializing) {
             void this.initializeScene();
-          } else if (this.sceneInitialized) {
-            this.sceneService.setViewportVisibility(inView);
           }
         },
         { rootMargin: '100px 0px' }
       );
       this.intersectionObserver.observe(this.viewerShellRef.nativeElement);
-    } else {
+    } else if (this.viewMode() === '3d') {
       void this.initializeScene();
     }
   }
@@ -170,11 +174,22 @@ export class Product3DViewerComponent implements AfterViewInit, OnDestroy {
   protected setViewMode(mode: '3d' | 'photo'): void {
     this.viewMode.set(mode);
     if (mode === '3d') {
-      this.sceneService.setViewportVisibility(true);
-      this.sceneService.requestRender();
+      if (!this.sceneInitialized && !this.sceneInitializing) {
+        void this.initializeScene();
+        return;
+      }
+      if (this.sceneInitialized) {
+        if (this.product().id !== this.renderedProductId) {
+          void this.loadActiveProduct(this.product(), false);
+        }
+        this.sceneService.setViewportVisibility(true);
+        this.sceneService.requestRender();
+      }
     } else {
       this.selectedHotspotId.set(null);
-      this.sceneService.setViewportVisibility(false);
+      if (this.sceneInitialized) {
+        this.sceneService.setViewportVisibility(false);
+      }
     }
   }
 
@@ -334,6 +349,9 @@ export class Product3DViewerComponent implements AfterViewInit, OnDestroy {
 
     this.sceneInitialized = true;
     await this.loadActiveProduct(this.product(), false);
+    if (this.viewMode() === 'photo') {
+      this.sceneService.setViewportVisibility(false);
+    }
   }
 
   private async loadActiveProduct(product: HardwareProductItem, animateSwap: boolean): Promise<void> {

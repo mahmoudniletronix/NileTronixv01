@@ -47,6 +47,8 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
   @ViewChild('activeImg') private activeImgRef?: ElementRef<HTMLElement>;
   @ViewChild('captionBlock') private captionBlockRef?: ElementRef<HTMLElement>;
   @ViewChildren('chapterEl') private chapterRefs!: QueryList<ElementRef<HTMLElement>>;
+  @ViewChildren('deckPlateEl') private deckPlateRefs!: QueryList<ElementRef<HTMLElement>>;
+  @ViewChildren('deckTabEl') private deckTabRefs!: QueryList<ElementRef<HTMLElement>>;
 
   protected readonly lang = this.langService.lang;
   protected readonly isRtl = this.langService.isRtl;
@@ -57,9 +59,22 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
   protected readonly copy = SOLUTIONS_SECTION_COPY;
   protected readonly solutions = SOLUTIONS_CATALOG;
 
+  protected readonly deckLabels = {
+    prevSolution: { en: 'Previous solution', ar: 'الحل السابق' },
+    nextSolution: { en: 'Next solution', ar: 'الحل التالي' },
+    selectSolutionPrefix: { en: 'View', ar: 'عرض' },
+    screenSwitcher: { en: 'Solution screens', ar: 'شاشات النظام' },
+  } as const;
+
   protected readonly activeIndex = signal<number>(0);
   protected readonly activeShotIndex = signal<number>(0);
   protected readonly outgoingShot = signal<SolutionScreenshot | null>(null);
+
+  // Mobile/Tablet Stacked Depth Deck interaction state
+  protected readonly deckDragX = signal<number>(0);
+  protected readonly isDeckDragging = signal<boolean>(false);
+  protected readonly exitingDeckIndex = signal<number | null>(null);
+  protected readonly exitingDeckDir = signal<-1 | 1>(-1);
 
   protected readonly activeSolution = computed<SolutionItem>(
     () => this.solutions[this.activeIndex()] ?? this.solutions[0],
@@ -70,12 +85,26 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
     return shots[this.activeShotIndex()] ?? shots[0];
   });
 
+  protected readonly formattedCounter = computed<string>(() => {
+    const current = String(this.activeIndex() + 1).padStart(2, '0');
+    const total = String(this.solutions.length).padStart(2, '0');
+    return `${current} / ${total}`;
+  });
+
+  protected readonly dragProgress = computed<number>(() =>
+    Math.min(1, Math.abs(this.deckDragX()) / 130),
+  );
+
   private resizeObserver: ResizeObserver | null = null;
   private wipeTimeline: ReturnType<typeof GsapType.timeline> | null = null;
   private railTween: ReturnType<typeof GsapType.to> | null = null;
   private gsapRef: typeof GsapType | null = null;
   private touchStartX: number | null = null;
   private touchStartY: number | null = null;
+  private deckTouchStartX: number | null = null;
+  private deckTouchStartY: number | null = null;
+  private deckSwipeLock: 'horizontal' | 'vertical' | null = null;
+  private exitTimer: ReturnType<typeof setTimeout> | null = null;
   private destroyed = false;
 
   ngAfterViewInit(): void {
@@ -88,6 +117,7 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.destroyed = true;
+    this.clearExitTimer();
     this.resizeObserver?.disconnect();
     this.resizeObserver = null;
     this.wipeTimeline?.kill();
@@ -98,6 +128,41 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
 
   protected t(text: LocalizedText): string {
     return this.lang() === 'ar' ? text.ar : text.en;
+  }
+
+  protected deckOffset(idx: number): number {
+    const total = this.solutions.length;
+    return (idx - this.activeIndex() + total) % total;
+  }
+
+  protected deckPlateTransform(idx: number): string | null {
+    const offset = this.deckOffset(idx);
+    if (this.exitingDeckIndex() === idx) {
+      return null;
+    }
+
+    const dragX = this.deckDragX();
+    const progress = this.dragProgress();
+
+    if (offset === 0) {
+      if (!this.isDeckDragging() && dragX === 0) return null;
+      const rot = Math.max(-5, Math.min(5, dragX * 0.028));
+      return `translate3d(${dragX}px, 0, 0) rotate(${rot}deg) scale(1)`;
+    }
+
+    if (offset === 1 && progress > 0) {
+      const y = 14 - progress * 8;
+      const scale = 0.95 + progress * 0.032;
+      return `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+    }
+
+    if (offset === 2 && progress > 0) {
+      const y = 26 - progress * 8;
+      const scale = 0.9 + progress * 0.032;
+      return `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+    }
+
+    return null;
   }
 
   protected screenTitle(caption: LocalizedText): string {
@@ -114,25 +179,54 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
 
   protected selectIndex(index: number): void {
     if (index < 0 || index >= this.solutions.length || index === this.activeIndex()) return;
-    const direction: WipeDirection = index > this.activeIndex() ? 'up' : 'down';
-    this.transitionTo(index, 0, direction);
+    const prevIdx = this.activeIndex();
+    const direction: WipeDirection = index > prevIdx ? 'up' : 'down';
 
-    // On mobile/tablet accordion, keep the newly expanded chapter cleanly framed beneath the sticky header
-    if (this.isBrowser && typeof window !== 'undefined' && window.innerWidth < 1024) {
-      setTimeout(() => {
-        if (this.destroyed) return;
-        const chapterEl = this.chapterRefs?.get(index)?.nativeElement;
-        if (!chapterEl) return;
-        const rect = chapterEl.getBoundingClientRect();
-        const topClearance = 84;
-        if (rect.top < topClearance || rect.top > window.innerHeight * 0.52) {
-          window.scrollTo({
-            top: Math.max(0, rect.top + window.scrollY - topClearance),
-            behavior: this.prefersReducedMotion() ? 'auto' : 'smooth',
-          });
-        }
-      }, 220);
+    if (this.isMobileViewport() && !this.prefersReducedMotion()) {
+      const visualDir: -1 | 1 =
+        index > prevIdx ? (this.isRtl() ? 1 : -1) : this.isRtl() ? -1 : 1;
+      this.triggerDeckExit(prevIdx, visualDir);
     }
+
+    this.transitionTo(index, 0, direction);
+    this.scrollActiveDeckTabIntoView(index);
+  }
+
+  protected nextSolution(): void {
+    const total = this.solutions.length;
+    if (total <= 1) return;
+    const prevIdx = this.activeIndex();
+    const nextIdx = (prevIdx + 1) % total;
+
+    if (!this.prefersReducedMotion()) {
+      this.triggerDeckExit(prevIdx, this.isRtl() ? 1 : -1);
+    }
+
+    this.transitionTo(nextIdx, 0, 'up');
+    this.scrollActiveDeckTabIntoView(nextIdx);
+  }
+
+  protected prevSolution(): void {
+    const total = this.solutions.length;
+    if (total <= 1) return;
+    const prevIdx = (this.activeIndex() - 1 + total) % total;
+    this.clearExitTimer();
+    this.exitingDeckIndex.set(null);
+    this.transitionTo(prevIdx, 0, 'down');
+    this.scrollActiveDeckTabIntoView(prevIdx);
+  }
+
+  protected onPeekingPlateClick(idx: number): void {
+    if (this.deckOffset(idx) === 1) {
+      this.nextSolution();
+    }
+  }
+
+  protected selectShot(shotIdx: number): void {
+    const total = this.activeSolution().screenshots.length;
+    if (shotIdx < 0 || shotIdx >= total || shotIdx === this.activeShotIndex()) return;
+    const direction: WipeDirection = shotIdx > this.activeShotIndex() ? 'next' : 'prev';
+    this.transitionTo(this.activeIndex(), shotIdx, direction);
   }
 
   protected nextShot(): void {
@@ -150,6 +244,17 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
   }
 
   protected onKeydown(event: KeyboardEvent): void {
+    if (this.isMobileViewport()) {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        this.isRtl() ? this.prevSolution() : this.nextSolution();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        this.isRtl() ? this.nextSolution() : this.prevSolution();
+      }
+      return;
+    }
+
     if (this.activeSolution().screenshots.length <= 1) return;
     if (event.key === 'ArrowRight') {
       event.preventDefault();
@@ -158,6 +263,72 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
       event.preventDefault();
       this.isRtl() ? this.nextShot() : this.prevShot();
     }
+  }
+
+  protected onDeckTouchStart(event: TouchEvent): void {
+    if (event.touches.length !== 1) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('button, a')) return;
+
+    this.deckTouchStartX = event.touches[0].clientX;
+    this.deckTouchStartY = event.touches[0].clientY;
+    this.deckSwipeLock = null;
+    this.isDeckDragging.set(false);
+    this.deckDragX.set(0);
+  }
+
+  protected onDeckTouchMove(event: TouchEvent): void {
+    if (
+      this.deckTouchStartX === null ||
+      this.deckTouchStartY === null ||
+      event.touches.length !== 1
+    ) {
+      return;
+    }
+
+    const dx = event.touches[0].clientX - this.deckTouchStartX;
+    const dy = event.touches[0].clientY - this.deckTouchStartY;
+
+    if (this.deckSwipeLock === null) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      this.deckSwipeLock = Math.abs(dx) > Math.abs(dy) ? 'horizontal' : 'vertical';
+    }
+
+    if (this.deckSwipeLock !== 'horizontal') return;
+
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+
+    this.isDeckDragging.set(true);
+    const clamped = Math.max(-170, Math.min(170, dx));
+    this.deckDragX.set(clamped);
+  }
+
+  protected onDeckTouchEnd(event: TouchEvent): void {
+    if (this.deckTouchStartX === null || this.deckTouchStartY === null) {
+      this.resetDeckDrag();
+      return;
+    }
+
+    const wasHorizontal = this.deckSwipeLock === 'horizontal';
+    const touch = event.changedTouches[0];
+    const dx = touch ? touch.clientX - this.deckTouchStartX : this.deckDragX();
+
+    this.resetDeckDrag();
+
+    if (!wasHorizontal || Math.abs(dx) < 46) return;
+
+    const rtl = this.isRtl();
+    if ((dx < 0 && !rtl) || (dx > 0 && rtl)) {
+      this.nextSolution();
+    } else {
+      this.prevSolution();
+    }
+  }
+
+  protected onDeckTouchCancel(): void {
+    this.resetDeckDrag();
   }
 
   protected onTouchStart(event: TouchEvent): void {
@@ -189,11 +360,56 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  private resetDeckDrag(): void {
+    this.deckTouchStartX = null;
+    this.deckTouchStartY = null;
+    this.deckSwipeLock = null;
+    this.isDeckDragging.set(false);
+    this.deckDragX.set(0);
+  }
+
+  private triggerDeckExit(idx: number, dir: -1 | 1): void {
+    this.clearExitTimer();
+    this.exitingDeckDir.set(dir);
+    this.exitingDeckIndex.set(idx);
+    this.exitTimer = setTimeout(() => {
+      if (!this.destroyed) {
+        this.exitingDeckIndex.set(null);
+      }
+      this.exitTimer = null;
+    }, 360);
+  }
+
+  private clearExitTimer(): void {
+    if (this.exitTimer !== null) {
+      clearTimeout(this.exitTimer);
+      this.exitTimer = null;
+    }
+  }
+
+  private scrollActiveDeckTabIntoView(index: number): void {
+    if (!this.isBrowser || !this.isMobileViewport()) return;
+    queueMicrotask(() => {
+      if (this.destroyed) return;
+      const tabEl = this.deckTabRefs?.get(index)?.nativeElement;
+      tabEl?.scrollIntoView?.({
+        behavior: this.prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'nearest',
+        inline: 'center',
+      });
+    });
+  }
+
+  private isMobileViewport(): boolean {
+    return this.isBrowser && typeof window !== 'undefined' && window.innerWidth < 1024;
+  }
+
   private transitionTo(solutionIdx: number, shotIdx: number, direction: WipeDirection): void {
     const outgoing = this.activeShot();
     const solutionChanged = solutionIdx !== this.activeIndex();
+    const mobile = this.isMobileViewport();
 
-    this.outgoingShot.set(outgoing);
+    this.outgoingShot.set(mobile && solutionChanged ? null : outgoing);
     this.activeIndex.set(solutionIdx);
     this.activeShotIndex.set(shotIdx);
 
@@ -202,7 +418,7 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
       queueMicrotask(() => this.syncRail(false));
     }
 
-    if (this.isBrowser) {
+    if (this.isBrowser && (!mobile || !solutionChanged)) {
       queueMicrotask(() => void this.playCurtainWipe(direction));
     }
   }
@@ -264,16 +480,16 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
-    const activeChapterEl = this.chapterRefs?.get(this.activeIndex())?.nativeElement;
+    const isMobile = this.isMobileViewport();
+    const activePlateEl = this.deckPlateRefs?.get(this.activeIndex())?.nativeElement;
     const slideEl = isMobile
-      ? activeChapterEl?.querySelector<HTMLElement>('[data-mobile-active-slide="true"]')
+      ? activePlateEl?.querySelector<HTMLElement>('[data-mobile-active-slide="true"]')
       : this.activeSlideRef?.nativeElement;
     const imgEl = isMobile
-      ? activeChapterEl?.querySelector<HTMLElement>('[data-mobile-active-img="true"]')
+      ? activePlateEl?.querySelector<HTMLElement>('[data-mobile-active-img="true"]')
       : this.activeImgRef?.nativeElement;
     const captionEl = isMobile
-      ? activeChapterEl?.querySelector<HTMLElement>('.mobile-screen-title')
+      ? activePlateEl?.querySelector<HTMLElement>('.deck-screen-title')
       : this.captionBlockRef?.nativeElement;
     if (!slideEl || !imgEl) {
       this.outgoingShot.set(null);

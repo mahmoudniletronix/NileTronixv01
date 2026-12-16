@@ -22,25 +22,27 @@
       }
     </div>
 
-    @if (viewerState() === 'ready') {
+    @if (viewerState() !== 'webgl-unavailable') {
       <div class="mode-switch" role="group" [attr.aria-label]="t(copy.badge360)">
         <button
           type="button"
           class="mode-btn"
-          [class.is-active]="viewMode() === '3d'"
-          (click)="setViewMode('3d')"
-        >
-          <app-nt-icon name="cube" [size]="14" />
-          <span>{{ t(copy.interactiveModeLabel) }}</span>
-        </button>
-        <button
-          type="button"
-          class="mode-btn"
           [class.is-active]="viewMode() === 'photo'"
+          [attr.aria-pressed]="viewMode() === 'photo'"
           (click)="setViewMode('photo')"
         >
           <app-nt-icon name="image" [size]="14" />
           <span>{{ t(copy.posterModeLabel) }}</span>
+        </button>
+        <button
+          type="button"
+          class="mode-btn"
+          [class.is-active]="viewMode() === '3d'"
+          [attr.aria-pressed]="viewMode() === '3d'"
+          (click)="setViewMode('3d')"
+        >
+          <app-nt-icon name="cube" [size]="14" />
+          <span>{{ t(copy.interactiveModeLabel) }}</span>
         </button>
       </div>
     }

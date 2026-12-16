@@ -24,12 +24,12 @@ const HOME_META = {
   en: {
     title: 'Niletronix | Queue, Parking & Security Systems in Egypt',
     description:
-      'Queue management systems, ticket kiosks, NPark parking management, AI security and low current solutions for hospitals, banks and facilities in Egypt.',
+      'Queue management and customer calling systems, patient calling, nurse call systems, ticket kiosks, NPark parking and low current solutions for hospitals and banks in Egypt.',
   },
   ar: {
-    title: 'نايلترونيكس | أنظمة إدارة الطوابير والمواقف والأمن في مصر',
+    title: 'نايلترونيكس | أنظمة إدارة الطوابير واستدعاء العملاء والمرضى في مصر',
     description:
-      'أنظمة إدارة الطوابير واستدعاء العملاء، وكيوسك إصدار التذاكر، وإدارة المواقف NPark، والأمن بالذكاء الاصطناعي والتيار الخفيف للمستشفيات والبنوك في مصر.',
+      'أنظمة إدارة الطوابير واستدعاء العملاء واستدعاء المرضى، ونظام استدعاء التمريض، وكيوسك إصدار التذاكر وشاشات الاستدعاء، وإدارة المواقف NPark والتيار الخفيف للمستشفيات والبنوك في مصر.',
   },
 } as const;
 
@@ -184,12 +184,12 @@ const CONTENT_EN: SiteContent = {
   },
   hero: {
     regionLabel: 'Niletronix Enterprise Technology Overview',
-    eyebrow: 'QUEUE MANAGEMENT · SMART PARKING · SECURITY & LOW CURRENT',
+    eyebrow: 'QUEUE MANAGEMENT · CUSTOMER & PATIENT CALLING · NURSE CALL · SMART PARKING',
     headlineLine1: 'Queue Management &',
     headlineAccent: 'Smart Parking',
     headlineLine2End: 'Systems.',
     description:
-      'Queue management systems, self-service ticket kiosks, smart parking and AI security — integrated software and hardware engineered in Egypt for hospitals, banks and high-traffic facilities.',
+      'Queue management and customer calling systems, patient calling and nurse call systems, self-service ticket kiosks, smart parking and AI security — integrated software and hardware engineered in Egypt for hospitals, banks and high-traffic facilities.',
     primaryCta: 'Explore Solutions',
     secondaryCta: 'Explore Hardware',
     imageAlt:
@@ -262,12 +262,12 @@ const CONTENT_AR: SiteContent = {
   },
   hero: {
     regionLabel: 'نبذة عن حلول نايلترونيكس المؤسسية',
-    eyebrow: 'أنظمة إدارة الطوابير · المواقف الذكية · الأمن والتيار الخفيف',
+    eyebrow: 'أنظمة إدارة الطوابير · استدعاء العملاء والمرضى · استدعاء التمريض · المواقف الذكية',
     headlineLine1: 'أنظمة إدارة الطوابير',
     headlineAccent: 'والمواقف الذكية',
     headlineLine2End: 'والأمن.',
     description:
-      'أنظمة إدارة الطوابير واستدعاء العملاء، وكيوسك الخدمة الذاتية لإصدار التذاكر، والمواقف الذكية، والأمن بالذكاء الاصطناعي — برمجيات وأجهزة متكاملة من مصر للمستشفيات والبنوك والمنشآت عالية الكثافة.',
+      'أنظمة إدارة الطوابير واستدعاء العملاء واستدعاء المرضى، ونظام استدعاء التمريض، وكيوسك الخدمة الذاتية لإصدار التذاكر، والمواقف الذكية، والأمن بالذكاء الاصطناعي — برمجيات وأجهزة متكاملة من مصر للمستشفيات والبنوك والمنشآت عالية الكثافة.',
     primaryCta: 'استكشف الحلول',
     secondaryCta: 'استعرض الأجهزة',
     imageAlt:

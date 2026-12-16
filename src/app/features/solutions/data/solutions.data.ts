@@ -65,12 +65,12 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
       ar: 'إدارة الانتظار',
     },
     title: {
-      en: 'Q-Control Queue Management System',
-      ar: 'نظام إدارة الانتظار Q-Control',
+      en: 'Q-Control Queue Management & Customer Calling System',
+      ar: 'نظام إدارة الانتظار واستدعاء العملاء Q-Control',
     },
     valueStatement: {
-      en: 'Centralized patient and visitor flow orchestration connecting service counters, calling displays, and multi-branch administration.',
-      ar: 'إدارة مركزية لتدفق المرضى والزوار تربط بين شبابيك الخدمة، وشاشات النداء الرقمية، وإدارة الفروع.',
+      en: 'Queue management and customer & patient calling system for hospitals and banks in Egypt: ticket kiosks, calling displays with voice announcements, multi-branch control and HIS integration.',
+      ar: 'نظام إدارة الانتظار واستدعاء العملاء واستدعاء المرضى للمستشفيات والبنوك في مصر: كيوسك تذاكر، وشاشات استدعاء ونداء صوتي لكل شباك أو عيادة، وإدارة مركزية للفروع وتكامل مع HIS.',
     },
     capabilities: [
       {

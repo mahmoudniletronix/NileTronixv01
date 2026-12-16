@@ -1,5 +1,5 @@
 <section class="hero" [attr.aria-label]="content().hero.regionLabel">
-  <!-- Desktop / Tablet Seamless Background Visual Layer -->
+  <!-- Desktop Seamless Background Visual Layer -->
   @if (isDesktop()) {
     <div class="hero-media-desktop" aria-hidden="true">
       <img
@@ -43,7 +43,7 @@
           (click)="scrollToSection('solutions', $event)"
         >
           <span>{{ content().hero.primaryCta }}</span>
-          <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
+          <app-nt-icon name="arrow-right" class="nt-dir-icon hero-cta-arrow" [size]="15" />
         </a>
 
         <a
@@ -53,34 +53,25 @@
           (click)="scrollToSection('hardware', $event)"
         >
           <span>{{ content().hero.secondaryCta }}</span>
-          <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
+          <app-nt-icon name="arrow-right" class="nt-dir-icon hero-cta-arrow" [size]="15" />
         </a>
       </div>
 
-      <!-- Mobile / Tablet Dedicated Full-Width Visual -->
-      @if (!isDesktop()) {
-        <figure class="hero-media-mobile">
-          <img
-            class="hero-image-inline"
-            src="images/hero-smart-operations.webp"
-            [alt]="content().hero.imageAlt"
-            width="1024"
-            height="576"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </figure>
-      }
-
-      <!-- Solution Indicators -->
+      <!-- Clean Minimalist Capability Quick-Jump Indicators (Same Desktop Style) -->
       <ul class="hero-indicators" [attr.aria-label]="content().hero.indicatorsLabel">
         @for (item of content().hero.indicators; track item.id; let idx = $index) {
           <li class="indicator-item" [style.--stagger-index]="idx">
-            <span class="indicator-label">
-              <span>{{ item.line1 }}</span>
-              <span>{{ item.line2 }}</span>
-            </span>
+            <a
+              class="indicator-link"
+              [routerLink]="route('/')"
+              [fragment]="indicatorTarget(item.id)"
+              (click)="scrollToSection(indicatorTarget(item.id), $event)"
+            >
+              <span class="indicator-label">
+                <span>{{ item.line1 }}</span>
+                <span>{{ item.line2 }}</span>
+              </span>
+            </a>
           </li>
         }
       </ul>
@@ -89,4 +80,21 @@
     <!-- Accessible image description for desktop background composition -->
     <span class="nt-sr-only hero-desktop-alt">{{ content().hero.imageAlt }}</span>
   </div>
+
+  <!-- Mobile / Tablet Full-Bleed Seamless Visual Layer (Vertical counterpart to Desktop's right-side blend) -->
+  @if (!isDesktop()) {
+    <figure class="hero-media-mobile">
+      <img
+        class="hero-image-inline"
+        src="images/hero-lobby-desktop.webp"
+        [alt]="content().hero.imageAlt"
+        width="1024"
+        height="576"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="hero-mobile-scrim" aria-hidden="true"></div>
+    </figure>
+  }
 </section>

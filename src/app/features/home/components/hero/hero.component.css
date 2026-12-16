@@ -164,23 +164,53 @@
   border-color: rgba(255, 255, 255, 0.58);
 }
 
+.hero-cta-arrow {
+  transition: transform var(--nt-dur-fast) var(--nt-ease);
+}
+
+.hero-btn-primary:hover .hero-cta-arrow,
+.hero-btn-secondary:hover .hero-cta-arrow {
+  transform: translateX(3px);
+}
+
+:host-context([dir='rtl']) .hero-btn-primary:hover .hero-cta-arrow,
+:host-context([dir='rtl']) .hero-btn-secondary:hover .hero-cta-arrow {
+  transform: scaleX(-1) translateX(3px);
+}
+
 .hero-media-mobile {
   display: none;
+  position: relative;
   margin: 0;
   width: 100%;
   overflow: hidden;
-  border-radius: var(--nt-radius-md);
+  background-color: var(--nt-navy);
 }
 
 .hero-image-inline {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   object-fit: cover;
-  object-position: 45% center;
-  border-radius: var(--nt-radius-md);
-  border: 1px solid var(--nt-border-on-dark);
+  object-position: 50% 35%;
   will-change: transform;
+}
+
+.hero-mobile-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #0a1924 0%,
+    rgba(10, 25, 36, 0.88) 12%,
+    rgba(10, 25, 36, 0.36) 28%,
+    rgba(10, 25, 36, 0.06) 48%,
+    transparent 66%
+  );
+  pointer-events: none;
+  z-index: 1;
 }
 
 .hero-indicators {
@@ -208,6 +238,13 @@
   padding-inline-end: 0;
 }
 
+.indicator-link {
+  display: inline-flex;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity var(--nt-dur-fast) var(--nt-ease);
+}
+
 .indicator-label {
   display: flex;
   flex-direction: column;
@@ -215,6 +252,11 @@
   font-weight: 500;
   line-height: 1.32;
   color: rgba(255, 255, 255, 0.9);
+  transition: color var(--nt-dur-fast) var(--nt-ease);
+}
+
+.indicator-link:hover .indicator-label {
+  color: #ffffff;
 }
 
 @media (max-width: 1279px) and (min-width: 1024px) {
@@ -243,7 +285,8 @@
 
 @media (max-width: 1023px) {
   .hero {
-    min-height: auto;
+    min-height: 100svh;
+    justify-content: flex-start;
     background-color: var(--nt-navy);
   }
 
@@ -253,7 +296,8 @@
   }
 
   .hero-grid {
-    padding-block: calc(68px + 2rem) 3.25rem;
+    flex: 0 0 auto;
+    padding-block: calc(68px + 1.75rem) 1.5rem;
   }
 
   .hero-content {
@@ -261,90 +305,127 @@
     max-width: 100%;
   }
 
+  .hero-eyebrow {
+    text-wrap: balance;
+  }
+
   .hero-actions {
-    margin-block-end: 2rem;
+    margin-block-end: 1.75rem;
+  }
+
+  .hero-indicators {
+    padding-block-start: 1.15rem;
+    justify-content: space-between;
   }
 
   .hero-media-mobile {
     display: block;
-    margin-block-end: 2rem;
-  }
-
-  .hero-indicators {
-    padding-block-start: 1.5rem;
-    justify-content: space-between;
+    flex: 1 0 auto;
+    min-height: clamp(270px, 40svh, 400px);
+    width: 100%;
+    margin-block-start: -0.5rem;
   }
 }
 
 @media (max-width: 767px) {
   .hero-grid {
-    padding-block: calc(68px + 1.5rem) 2.75rem;
+    padding-block: calc(68px + 1.15rem) 1.25rem;
   }
 
   .hero-eyebrow {
-    font-size: 0.72rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.1em;
-    margin-block-end: 0.9rem;
+    line-height: 1.48;
+    margin-block-end: 0.75rem;
+  }
+
+  :host-context([dir='rtl']) .hero-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.01em;
   }
 
   .hero-headline {
-    font-size: clamp(1.7rem, 7vw, 2.25rem);
-    margin-block-end: 1rem;
+    font-size: clamp(1.75rem, 7.2vw, 2.25rem);
+    line-height: 1.1;
+    margin-block-end: 0.8rem;
+  }
+
+  :host-context([dir='rtl']) .hero-headline {
+    font-size: clamp(1.68rem, 6.9vw, 2.1rem);
+    line-height: 1.24;
   }
 
   .hero-description {
-    font-size: 0.9375rem;
-    margin-block-end: 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.56;
+    margin-block-end: 1.3rem;
   }
 
+  /* Same Desktop Button Pair, Side-by-Side cleanly on Mobile */
   .hero-actions {
     width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.75rem;
-    margin-block-end: 1.75rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-block-end: 1.35rem;
   }
 
   .hero-btn-primary,
   .hero-btn-secondary {
     width: 100%;
-    min-height: 48px;
-  }
-
-  .hero-media-mobile {
-    margin-block-end: 1.5rem;
-  }
-
-  .hero-image-inline {
-    object-position: 42% center;
+    min-height: 46px;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.84375rem;
+    gap: 0.38rem;
   }
 
   .hero-indicators {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.65rem;
-    padding-block-start: 1.25rem;
+    gap: 0;
+    padding-block-start: 1rem;
   }
 
   .indicator-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.45rem;
-    padding-inline: 0;
+    align-items: center;
+    padding-inline-end: 0.6rem;
   }
 
   .indicator-item + .indicator-item {
     padding-inline-start: 0.75rem;
   }
 
+  .indicator-link {
+    width: 100%;
+    min-height: 40px;
+    align-items: center;
+  }
+
   .indicator-label {
-    font-size: 0.75rem;
+    font-size: 0.76rem;
+    line-height: 1.3;
+  }
+
+  .hero-media-mobile {
+    min-height: clamp(250px, 38svh, 360px);
+    margin-block-start: -0.35rem;
+  }
+
+  .hero-image-inline {
+    object-position: 48% 28%;
   }
 }
 
 @media (max-width: 399px) {
-  .hero-indicators {
-    gap: 0.45rem;
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    padding: 0.62rem 0.55rem;
+    font-size: 0.78125rem;
+    gap: 0.3rem;
+  }
+
+  .indicator-item {
+    padding-inline-end: 0.4rem;
   }
 
   .indicator-item + .indicator-item {
@@ -353,6 +434,12 @@
 
   .indicator-label {
     font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 339px) {
+  .hero-actions {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -382,12 +469,12 @@
 
 @keyframes ntHeroMediaUnveil {
   from {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(1.035);
+    opacity: 0.78;
+    transform: scale(1.06);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: scale(1.02);
   }
 }
 
@@ -412,7 +499,7 @@
 }
 
 .hero-media-mobile .hero-image-inline {
-  animation: ntHeroMediaUnveil 620ms var(--nt-ease) 280ms both;
+  animation: ntHeroMediaUnveil 700ms var(--nt-ease) 0ms backwards;
 }
 
 .indicator-item {
