@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.niletronix.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/" />
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/" />
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/solutions/queue-management</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/solutions/queue-management" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/solutions/queue-management" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/solutions/queue-management" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/ar/solutions/queue-management</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/solutions/queue-management" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/solutions/queue-management" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/solutions/queue-management" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/solutions/parking-management</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/solutions/parking-management" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/solutions/parking-management" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/solutions/parking-management" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/ar/solutions/parking-management</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/solutions/parking-management" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/solutions/parking-management" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/solutions/parking-management" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/solutions/customer-feedback</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/solutions/customer-feedback" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/solutions/customer-feedback" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/solutions/customer-feedback" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/ar/solutions/customer-feedback</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/solutions/customer-feedback" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/solutions/customer-feedback" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/solutions/customer-feedback" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/solutions/traffic-management</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/solutions/traffic-management" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/solutions/traffic-management" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/solutions/traffic-management" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/ar/solutions/traffic-management</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/solutions/traffic-management" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/solutions/traffic-management" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/solutions/traffic-management" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/solutions/security-low-current</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/solutions/security-low-current" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/solutions/security-low-current" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/solutions/security-low-current" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/ar/solutions/security-low-current</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/solutions/security-low-current" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/solutions/security-low-current" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/solutions/security-low-current" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/privacy</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/ar/privacy</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/terms</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/ar/terms</loc>
+    <priority>0.3</priority>
+  </url>
+</urlset>

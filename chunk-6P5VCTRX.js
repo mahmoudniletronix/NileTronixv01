@@ -1,0 +1,1 @@
+var e=null,o=null;function l(){return e||(e=import("./chunk-DXG4QQQM.js").then(r=>r.default)),e}function i(){return o||(o=Promise.all([l(),import("./chunk-YBOPEXKC.js")]).then(([r,{ScrollTrigger:p}])=>(r.registerPlugin(p),{gsap:r,ScrollTrigger:p}))),o}export{l as a,i as b};
