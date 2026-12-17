@@ -245,14 +245,34 @@
           >
             <div class="form-head">
               <h3 class="form-title">
-                {{ lang() === 'ar' ? 'اطلب استشارة فنية' : 'Request a Consultation' }}
+                @if (isDemoMode()) {
+                  {{ lang() === 'ar' ? 'اطلب عرضاً تجريبياً (Demo)' : 'Request a Live Demo' }}
+                } @else {
+                  {{ lang() === 'ar' ? 'اطلب استشارة فنية' : 'Request a Consultation' }}
+                }
               </h3>
               <p class="form-subtitle">
-                {{
-                  lang() === 'ar'
-                    ? 'اختر الحل المطلوب وشاركنا تفاصيل مشروعك.'
-                    : 'Select your solution of interest and share your project requirements.'
-                }}
+                @if (isDemoMode() && demoProductName(); as product) {
+                  {{
+                    lang() === 'ar'
+                      ? 'احجز عرضاً عملياً لنظام ' + product + ' مع فريق مهندسي الحلول في نايلترونيكس.'
+                      : 'Schedule a tailored walkthrough of ' +
+                        product +
+                        ' with our solutions engineering team.'
+                  }}
+                } @else if (isDemoMode()) {
+                  {{
+                    lang() === 'ar'
+                      ? 'اختر النظام المطلوب وسيتواصل معك فريقنا لتحديد موعد العرض التجريبي.'
+                      : 'Select your target system and our engineers will schedule your live demo.'
+                  }}
+                } @else {
+                  {{
+                    lang() === 'ar'
+                      ? 'اختر الحل المطلوب وشاركنا تفاصيل مشروعك.'
+                      : 'Select your solution of interest and share your project requirements.'
+                  }}
+                }
               </p>
             </div>
 
@@ -388,12 +408,31 @@
               <span>
                 @if (sending()) {
                   {{ lang() === 'ar' ? 'جارٍ الإرسال…' : 'Sending…' }}
+                } @else if (isDemoMode()) {
+                  {{ lang() === 'ar' ? 'إرسال طلب العرض التجريبي' : 'Request Product Demo' }}
                 } @else {
                   {{ lang() === 'ar' ? 'إرسال طلب الاستشارة' : 'Send Consultation Request' }}
                 }
               </span>
               <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
             </button>
+
+            <a
+              class="wa-direct-btn"
+              [href]="formWhatsAppHref()"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <app-nt-icon name="whatsapp" [size]="17" />
+              <span>
+                {{
+                  lang() === 'ar'
+                    ? 'أو تواصل مباشرة عبر واتساب'
+                    : 'Or chat directly on WhatsApp'
+                }}
+              </span>
+              <app-nt-icon name="arrow-up-right" class="nt-dir-icon" [size]="14" />
+            </a>
 
             <p class="form-footnote">
               <span>

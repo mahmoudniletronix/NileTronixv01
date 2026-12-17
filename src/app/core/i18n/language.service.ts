@@ -22,14 +22,14 @@ const HOME_SECTION_ALIASES = new Set([
 
 const HOME_META = {
   en: {
-    title: 'Niletronix | Queue, Parking & Security Systems in Egypt',
+    title: 'Niletronix | Queue Management, Nurse Call & Intelligent Parking Systems In Egypt',
     description:
-      'Queue management and customer calling systems, patient calling, nurse call systems, ticket kiosks, NPark parking and low current solutions for hospitals and banks in Egypt.',
+      'Niletronix delivers integrated technology solutions for hospitals and banks in Egypt, including QControl queue management, patient calling, NCare nurse call, self-service kiosks, NPark parking guidance and low current systems.',
   },
   ar: {
-    title: 'نايلترونيكس | أنظمة إدارة الطوابير واستدعاء العملاء والمرضى في مصر',
+    title: 'نايلترونيكس | أنظمة الطوابير واستدعاء المرضى والتمريض والمواقف الذكية في مصر',
     description:
-      'أنظمة إدارة الطوابير واستدعاء العملاء واستدعاء المرضى، ونظام استدعاء التمريض، وكيوسك إصدار التذاكر وشاشات الاستدعاء، وإدارة المواقف NPark والتيار الخفيف للمستشفيات والبنوك في مصر.',
+      'تقدم نايلترونيكس حلولًا تكنولوجية متكاملة للمستشفيات والبنوك في مصر، تشمل نظام QControl لإدارة الطوابير، واستدعاء المرضى، ونظام NCare لاستدعاء التمريض، وأجهزة كيوسك الخدمة الذاتية، ونظام NPark لتوجيه السيارات في المواقف، وأنظمة التيار الخفيف.',
   },
 } as const;
 
@@ -184,12 +184,12 @@ const CONTENT_EN: SiteContent = {
   },
   hero: {
     regionLabel: 'Niletronix Enterprise Technology Overview',
-    eyebrow: 'QUEUE MANAGEMENT · CUSTOMER & PATIENT CALLING · NURSE CALL · SMART PARKING',
-    headlineLine1: 'Queue Management &',
-    headlineAccent: 'Smart Parking',
-    headlineLine2End: 'Systems.',
+    eyebrow: 'Niletronix',
+    headlineLine1: 'Integrated Smart Systems for',
+    headlineAccent: 'Hospitals, Banks & Enterprises',
+    headlineLine2End: '',
     description:
-      'Queue management and customer calling systems, patient calling and nurse call systems, self-service ticket kiosks, smart parking and AI security — integrated software and hardware engineered in Egypt for hospitals, banks and high-traffic facilities.',
+      'Queue Management\u00A0· Nurse Call\u00A0· Smart Parking\u00A0· Self-Service Kiosks\u00A0· Intelligent Security',
     primaryCta: 'Explore Solutions',
     secondaryCta: 'Explore Hardware',
     imageAlt:
@@ -262,12 +262,12 @@ const CONTENT_AR: SiteContent = {
   },
   hero: {
     regionLabel: 'نبذة عن حلول نايلترونيكس المؤسسية',
-    eyebrow: 'أنظمة إدارة الطوابير · استدعاء العملاء والمرضى · استدعاء التمريض · المواقف الذكية',
-    headlineLine1: 'أنظمة إدارة الطوابير',
-    headlineAccent: 'والمواقف الذكية',
-    headlineLine2End: 'والأمن.',
+    eyebrow: 'نايلترونيكس',
+    headlineLine1: 'أنظمة ذكية متكاملة',
+    headlineAccent: 'للمستشفيات والبنوك والمؤسسات',
+    headlineLine2End: '',
     description:
-      'أنظمة إدارة الطوابير واستدعاء العملاء واستدعاء المرضى، ونظام استدعاء التمريض، وكيوسك الخدمة الذاتية لإصدار التذاكر، والمواقف الذكية، والأمن بالذكاء الاصطناعي — برمجيات وأجهزة متكاملة من مصر للمستشفيات والبنوك والمنشآت عالية الكثافة.',
+      'إدارة الطوابير\u00A0· استدعاء التمريض\u00A0· المواقف الذكية\u00A0· أجهزة الخدمة الذاتية\u00A0· الأمن الذكي',
     primaryCta: 'استكشف الحلول',
     secondaryCta: 'استعرض الأجهزة',
     imageAlt:

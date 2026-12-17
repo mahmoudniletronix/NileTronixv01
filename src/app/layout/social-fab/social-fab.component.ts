@@ -304,10 +304,10 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
       }
     }
 
-    /* Mobile: Anchor in opposite bottom corner (bottom-left in LTR, bottom-right in RTL) so it never overlaps Back-to-Top */
+    /* Mobile: Stack cleanly above the direct WhatsApp button so it never overlaps WhatsApp or Back-to-Top */
     @media (max-width: 767px) {
       .social-fab-wrap {
-        inset-block-end: calc(1.15rem + env(safe-area-inset-bottom, 0px));
+        inset-block-end: calc(4.65rem + env(safe-area-inset-bottom, 0px));
         inset-inline-start: 0.85rem;
         inset-inline-end: auto;
         width: 44px;

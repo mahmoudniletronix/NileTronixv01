@@ -56,15 +56,22 @@ export class HeaderComponent implements OnInit, OnDestroy {
     '/consultation',
   ]);
 
+  private static readonly DARK_HERO_PATHS = new Set([
+    ...HeaderComponent.HOME_PATHS,
+    '/privacy',
+    '/terms',
+  ]);
+
   protected readonly solutionsOpen = signal(false);
   protected readonly mobileDrawerOpen = signal(false);
   protected readonly mobileSolutionsOpen = signal(false);
   protected readonly isDrawerDragging = signal(false);
-  protected readonly activeSection = signal<NavSectionId>('home');
+  protected readonly activeSection = signal<NavSectionId | null>('home');
   protected readonly isScrolled = signal(false);
   protected readonly isHomeRoute = signal(true);
+  protected readonly hasDarkHeroRoute = signal(true);
   protected readonly isOverDarkHero = computed(
-    () => this.isHomeRoute() && !this.isScrolled() && !this.solutionsOpen()
+    () => this.hasDarkHeroRoute() && !this.isScrolled() && !this.solutionsOpen()
   );
 
   private static readonly SECTION_ORDER: readonly Exclude<NavSectionId, 'home'>[] = [
@@ -150,8 +157,15 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private syncRouteState(url: string): void {
     const cleanPath = LanguageService.stripLangPrefix(url);
     const isHome = HeaderComponent.HOME_PATHS.has(cleanPath);
+    const hasDarkHero = HeaderComponent.DARK_HERO_PATHS.has(cleanPath);
     if (isHome !== this.isHomeRoute()) {
       this.isHomeRoute.set(isHome);
+    }
+    if (hasDarkHero !== this.hasDarkHeroRoute()) {
+      this.hasDarkHeroRoute.set(hasDarkHero);
+    }
+    if (!isHome && !cleanPath.startsWith('/solutions/') && this.activeSection() !== null) {
+      this.activeSection.set(null);
     }
   }
 
@@ -171,11 +185,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
 
     const currentUrl = LanguageService.stripLangPrefix(this.router.url);
-    let nextSection: NavSectionId = 'home';
+    let nextSection: NavSectionId | null = null;
 
     if (currentUrl.startsWith('/solutions/')) {
       nextSection = 'solutions';
     } else if (this.isHomeRoute()) {
+      nextSection = 'home';
       const activationLine = 190;
       for (const id of HeaderComponent.SECTION_ORDER) {
         const el = this.document.getElementById(id);

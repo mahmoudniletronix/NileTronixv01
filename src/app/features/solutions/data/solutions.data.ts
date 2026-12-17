@@ -191,6 +191,48 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
       { en: 'Government Service Centers', ar: 'مراكز الخدمات الحكومية' },
       { en: 'Telecom & Customer Hubs', ar: 'مراكز الاتصالات وخدمة العملاء' },
     ],
+    faq: [
+      {
+        question: {
+          en: 'What is the Niletronix QSYS queue system?',
+          ar: 'ما هو نظام الكيو QSYS من نايلترونيكس؟',
+        },
+        answer: {
+          en: 'QSYS is the Q-Control queue system by Niletronix, a complete queue system in Egypt that combines a self-service ticket kiosk, calling display screens with voice announcements and counter terminals, all managed from one central dashboard.',
+          ar: 'نظام الكيو QSYS هو نظام Q-Control من نايلترونيكس، وهو نظام انتظار متكامل في مصر يجمع بين كيوسك حجز تذاكر للخدمة الذاتية، وشاشات استدعاء بالصوت، وجهاز طابور عند كل شباك، مع إدارة مركزية من لوحة تحكم واحدة.',
+        },
+      },
+      {
+        question: {
+          en: 'Do you provide a hospital queue system and a patient calling system for clinics?',
+          ar: 'هل يوجد نظام انتظار للمستشفيات ونظام استدعاء للعيادات؟',
+        },
+        answer: {
+          en: 'Yes. Q-Control runs as a hospital queue system and a patient calling system for clinics, with doctor and clinic routing, integration with the hospital information system (HIS) and an optional link to the NCare nurse call system.',
+          ar: 'نعم، يعمل Q-Control كنظام انتظار للمستشفيات ونظام استدعاء للعيادات، مع توجيه المريض للطبيب والعيادة المناسبة، والربط مع نظام معلومات المستشفى HIS، وإمكانية الربط مع نظام استدعاء التمريض NCare.',
+        },
+      },
+      {
+        question: {
+          en: 'Is there a queue management system for banks?',
+          ar: 'هل يوجد نظام طوابير للبنوك؟',
+        },
+        answer: {
+          en: 'Yes. Banks use Q-Control as a queue management system for branches: customers take a ticket from the queue kiosk, wait for their number on the calling display screens and are served by service type, with multi-branch reports for management.',
+          ar: 'نعم، تستخدم البنوك Q-Control كنظام طوابير للفروع: العميل يسحب تذكرة من الكيوسك، وينتظر رقمه على شاشات الاستدعاء، ويُخدم حسب نوع الخدمة، مع تقارير لكل الفروع للإدارة.',
+        },
+      },
+      {
+        question: {
+          en: 'What is the difference between a numbering system and a full queue (Q) system?',
+          ar: 'ما الفرق بين نظام الدور العادي ونظام الكيو؟',
+        },
+        answer: {
+          en: 'A basic numbering system only prints a number. A full queue system adds the kiosk, smart routing between services, voice calling, waiting-time statistics and customer feedback, so the whole waiting area is managed and measured.',
+          ar: 'نظام الدور العادي يطبع رقمًا فقط، أما نظام الكيو الكامل فيضيف الكيوسك، والتوجيه الذكي بين الخدمات، والاستدعاء الصوتي، وإحصائيات وقت الانتظار، وقياس رضا العملاء، فتتم إدارة صالة الانتظار كلها وقياس أدائها.',
+        },
+      },
+    ],
     screenshots: [
       {
         id: 'q-main-display',
@@ -374,6 +416,28 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
       { en: 'Business Parks & Corporate Towers', ar: 'الأبراج الإدارية ومجمعات الأعمال' },
       { en: 'Airports & Public Garages', ar: 'المطارات والجراجات العامة' },
     ],
+    faq: [
+      {
+        question: {
+          en: 'What does the NPark smart parking system include?',
+          ar: 'ماذا يشمل نظام الجراج الذكي NPark؟',
+        },
+        answer: {
+          en: 'NPark is a smart parking system for hospitals, malls and commercial buildings: parking barrier gates at entry and exit, ticket dispensers and pay stations, license plate recognition, subscriber cards and real-time occupancy reports.',
+          ar: 'NPark هو نظام جراج ذكي للمستشفيات والمولات والمباني التجارية، ويشمل بوابات مواقف عند الدخول والخروج، وماكينات إصدار التذاكر والدفع، والتعرف على لوحات السيارات، وكروت المشتركين، وتقارير الإشغال لحظة بلحظة.',
+        },
+      },
+      {
+        question: {
+          en: 'Can NPark work with existing parking barrier gates?',
+          ar: 'هل يمكن تشغيل NPark مع بوابات المواقف الموجودة؟',
+        },
+        answer: {
+          en: 'In most sites, yes. Our team surveys the existing parking barrier gates and loop detectors and connects them to NPark, or supplies new gates where needed.',
+          ar: 'في أغلب المواقع نعم، يقوم فريقنا بمعاينة بوابات المواقف والحساسات الموجودة وربطها بنظام NPark، أو توريد بوابات جديدة عند الحاجة.',
+        },
+      },
+    ],
     screenshots: [
       {
         id: 'npark-portal',
@@ -515,6 +579,28 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
       { en: 'Retail Banking & Insurance', ar: 'البنوك وشركات التأمين' },
       { en: 'Hospitality & Service Chains', ar: 'الفنادق وسلاسل الخدمات' },
       { en: 'Public Sector Citizen Centers', ar: 'مراكز خدمات المواطنين' },
+    ],
+    faq: [
+      {
+        question: {
+          en: 'What is NSurvey?',
+          ar: 'ما هو نظام NSurvey؟',
+        },
+        answer: {
+          en: 'NSurvey is the Niletronix customer satisfaction survey system. Customers rate the service on a tablet or kiosk at the counter, and management sees satisfaction results per branch, service and employee.',
+          ar: 'NSurvey هو نظام قياس رضا العملاء من نايلترونيكس، حيث يقيّم العميل الخدمة على تابلت أو كيوسك عند الشباك، وتتابع الإدارة نتائج الرضا لكل فرع وخدمة وموظف.',
+        },
+      },
+      {
+        question: {
+          en: 'Can the survey system connect to the queue system?',
+          ar: 'هل يمكن ربط نظام قياس رضا العملاء بنظام الكيو؟',
+        },
+        answer: {
+          en: 'Yes. When NSurvey is linked to the Q-Control queue system, each rating is tied to the ticket, the counter and the waiting time, so you can see how waiting affects customer satisfaction.',
+          ar: 'نعم، عند ربط NSurvey بنظام الكيو Q-Control يرتبط كل تقييم بالتذكرة والشباك ووقت الانتظار، فتعرف تأثير الانتظار على رضا العملاء.',
+        },
+      },
     ],
     screenshots: [
       {
@@ -901,6 +987,18 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
       { en: 'Shopping Malls & Retail Venues', ar: 'المولات والمراكز التجارية' },
       { en: 'Hospitals & Restricted Clinical Zones', ar: 'المستشفيات والمناطق الطبية الحساسة' },
       { en: 'Industrial Plants & Warehouses', ar: 'المصانع والمستودعات اللوجستية' },
+    ],
+    faq: [
+      {
+        question: {
+          en: 'Do you install CCTV surveillance cameras?',
+          ar: 'هل تقومون بتركيب كاميرات المراقبة؟',
+        },
+        answer: {
+          en: 'Yes. Niletronix designs and installs CCTV surveillance cameras with AI video analytics, alongside access control, fire alarm and other low current systems for hospitals, banks and commercial buildings.',
+          ar: 'نعم، تقوم نايلترونيكس بتصميم وتركيب كاميرات المراقبة مع التحليل الذكي للفيديو، بالإضافة إلى أنظمة التحكم في الدخول وإنذار الحريق وباقي أنظمة التيار الخفيف للمستشفيات والبنوك والمباني التجارية.',
+        },
+      },
     ],
     screenshots: [
       {

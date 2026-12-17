@@ -67,9 +67,6 @@
   --nt-header-height: 76px;
 
   /* 6. Engineering Alignment System Tokens */
-  --nt-grid-line-light: rgba(16, 36, 50, 0.03);
-  --nt-grid-line-dark: rgba(255, 255, 255, 0.032);
-  --nt-grid-size: 40px;
   --nt-corner-mark-light: rgba(16, 36, 50, 0.22);
   --nt-corner-mark-dark: rgba(255, 255, 255, 0.22);
 
@@ -302,21 +299,6 @@ html[dir='rtl'] .nt-section-title {
   width: 48px;
   height: 2px;
   background-color: var(--nt-brand-red);
-}
-
-/* Subtle Engineering Grid Background Utilities (Low Visual Intensity) */
-.nt-grid-surface-light {
-  background-image:
-    linear-gradient(to right, var(--nt-grid-line-light) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--nt-grid-line-light) 1px, transparent 1px);
-  background-size: var(--nt-grid-size) var(--nt-grid-size);
-}
-
-.nt-grid-surface-dark {
-  background-image:
-    linear-gradient(to right, var(--nt-grid-line-dark) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--nt-grid-line-dark) 1px, transparent 1px);
-  background-size: var(--nt-grid-size) var(--nt-grid-size);
 }
 
 /* Screen-reader only utility */

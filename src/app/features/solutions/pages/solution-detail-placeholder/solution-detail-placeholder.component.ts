@@ -12,6 +12,11 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
+import {
+  SOLUTION_SLUG_TO_TOPIC,
+  buildWhatsAppUrl,
+} from '../../../../core/contact/company-contact';
+import { ContactIntentService } from '../../../../core/contact/contact-intent.service';
 import { LanguageService } from '../../../../core/i18n/language.service';
 import { NtIconComponent } from '../../../../shared/ui/nt-icon.component';
 import { SOLUTIONS_CATALOG, SOLUTIONS_SECTION_COPY } from '../../data/solutions.data';
@@ -57,9 +62,33 @@ import { LocalizedText } from '../../models/solution.model';
             <p class="hero-value">{{ t(solution().valueStatement) }}</p>
 
             <div class="hero-actions">
-              <a class="primary-cta" [routerLink]="routePath('/')" fragment="contact">
-                <span>{{ lang() === 'ar' ? 'اطلب استشارة فنية' : 'Request a Consultation' }}</span>
+              <a
+                class="primary-cta"
+                [routerLink]="routePath('/')"
+                fragment="contact"
+                [queryParams]="{
+                  intent: 'demo',
+                  topic: contactTopicId(),
+                  product: solution().productCode.en,
+                }"
+                (click)="onRequestDemo()"
+              >
+                <span>{{
+                  lang() === 'ar'
+                    ? 'اطلب عرضاً تجريبياً لـ ' + t(solution().productCode)
+                    : 'Request a ' + t(solution().productCode) + ' Demo'
+                }}</span>
                 <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
+              </a>
+
+              <a
+                class="wa-cta"
+                [href]="productWhatsAppHref()"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <app-nt-icon name="whatsapp" [size]="16" />
+                <span>{{ lang() === 'ar' ? 'واتساب المبيعات' : 'WhatsApp Sales' }}</span>
               </a>
 
               <a class="secondary-cta" [routerLink]="routePath('/')" fragment="hardware">
@@ -251,6 +280,23 @@ import { LocalizedText } from '../../models/solution.model';
       </section>
 
       <!-- Dark Navy Architectural Consultation Band -->
+      @if (solution().faq?.length) {
+        <section class="faq-band" [attr.aria-label]="lang() === 'ar' ? 'الأسئلة الشائعة' : 'Frequently asked questions'">
+          <div class="nt-container faq-inner">
+            <p class="section-eyebrow">{{ lang() === 'ar' ? 'أسئلة شائعة' : 'FAQ' }}</p>
+            <h2 class="section-title">{{ lang() === 'ar' ? 'الأسئلة الشائعة' : 'Frequently Asked Questions' }}</h2>
+            <div class="faq-list">
+              @for (item of solution().faq; track item.question.en) {
+                <details class="faq-item">
+                  <summary class="faq-q">{{ t(item.question) }}</summary>
+                  <p class="faq-a">{{ t(item.answer) }}</p>
+                </details>
+              }
+            </div>
+          </div>
+        </section>
+      }
+
       <section class="closing-cta">
         <div class="nt-container closing-inner">
           <div class="closing-copy">
@@ -273,10 +319,32 @@ import { LocalizedText } from '../../models/solution.model';
             </p>
           </div>
 
-          <a class="closing-btn" [routerLink]="routePath('/')" fragment="contact">
-            <span>{{ lang() === 'ar' ? 'اطلب استشارة فنية' : 'Request a Consultation' }}</span>
-            <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
-          </a>
+          <div class="closing-actions">
+            <a
+              class="closing-btn"
+              [routerLink]="routePath('/')"
+              fragment="contact"
+              [queryParams]="{
+                intent: 'demo',
+                topic: contactTopicId(),
+                product: solution().productCode.en,
+              }"
+              (click)="onRequestDemo()"
+            >
+              <span>{{ lang() === 'ar' ? 'اطلب عرضاً تجريبياً' : 'Request a Demo' }}</span>
+              <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
+            </a>
+
+            <a
+              class="wa-cta"
+              [href]="productWhatsAppHref()"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <app-nt-icon name="whatsapp" [size]="16" />
+              <span>{{ lang() === 'ar' ? 'واتساب مباشر' : 'Chat on WhatsApp' }}</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -391,8 +459,12 @@ import { LocalizedText } from '../../models/solution.model';
     :host-context([dir='rtl']) .hero-title { letter-spacing: 0; line-height: 1.24; }
     .hero-value { margin: 0 0 1.75rem; font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.68; color: var(--nt-text-secondary); max-width: 58ch; }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
-    .primary-cta { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 46px; padding: 0.65rem 1.45rem; background: var(--nt-navy); color: var(--nt-text-on-dark); font-size: 0.90625rem; font-weight: 600; text-decoration: none; border-radius: var(--nt-radius-sm); transition: background-color var(--nt-dur-fast) var(--nt-ease); }
+    .primary-cta, .wa-cta { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 46px; padding: 0.65rem 1.35rem; color: var(--nt-text-on-dark); font-size: 0.90625rem; font-weight: 600; text-decoration: none; border-radius: var(--nt-radius-sm); transition: background-color var(--nt-dur-fast) var(--nt-ease); }
+    .primary-cta { background: var(--nt-navy); }
     .primary-cta:hover { background: var(--nt-brand-red); }
+    .wa-cta { background: #15803d; }
+    .wa-cta:hover { background: #116631; }
+    .closing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; flex-shrink: 0; }
     .secondary-cta, .inline-link { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; font-size: 0.90625rem; font-weight: 600; color: var(--nt-text-primary); text-decoration: none; border-block-end: 1px solid var(--nt-border-strong); padding-block-end: 0.15rem; transition: color var(--nt-dur-fast) var(--nt-ease); }
     .secondary-cta:hover, .inline-link:hover { color: var(--nt-brand-red-ink); }
 
@@ -443,6 +515,11 @@ import { LocalizedText } from '../../models/solution.model';
     .sectors-label { font-size: 0.8125rem; font-weight: 700; color: var(--nt-text-secondary); flex-shrink: 0; }
     .sectors-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 1.5rem; list-style: none; margin: 0; padding: 0; font-size: 0.90625rem; font-weight: 600; color: var(--nt-navy); }
 
+    .faq-band { padding-block: clamp(2.5rem, 5vw, 4rem); border-block-start: 1px solid var(--nt-border, rgba(13, 27, 62, 0.1)); }
+    .faq-list { display: grid; gap: 0.75rem; margin-block-start: 1.5rem; max-width: 56rem; }
+    .faq-item { border: 1px solid var(--nt-border, rgba(13, 27, 62, 0.12)); border-radius: 12px; padding: 1rem 1.25rem; background: #fff; }
+    .faq-q { cursor: pointer; font-weight: 700; font-size: 1rem; color: var(--nt-navy); list-style-position: inside; }
+    .faq-a { margin: 0.75rem 0 0; line-height: 1.7; color: var(--nt-text-secondary); font-size: 0.95rem; }
     .closing-cta { background: var(--nt-navy); color: var(--nt-text-on-dark); padding-block: clamp(3rem, 5vw, 4.5rem); }
     .closing-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
     .closing-copy { max-width: 60ch; }
@@ -496,6 +573,7 @@ export class SolutionDetailPlaceholderComponent {
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly langService = inject(LanguageService);
+  private readonly contactIntent = inject(ContactIntentService);
   protected readonly lang = this.langService.lang;
 
   protected routePath(path: string): string {
@@ -518,6 +596,23 @@ export class SolutionDetailPlaceholderComponent {
   });
 
   protected readonly solution = computed(() => SOLUTIONS_CATALOG[this.solutionIndex()]);
+
+  protected readonly contactTopicId = computed(
+    () => SOLUTION_SLUG_TO_TOPIC[this.solution().slug] ?? 'queue',
+  );
+
+  protected readonly productWhatsAppHref = computed(() => {
+    const product = this.t(this.solution().productCode);
+    return buildWhatsAppUrl(
+      this.lang() === 'ar'
+        ? `مرحباً نايلترونيكس، أرغب في طلب عرض تجريبي لنظام ${product}.`
+        : `Hello Niletronix, I would like to request a demo for ${product}.`,
+    );
+  });
+
+  protected onRequestDemo(): void {
+    this.contactIntent.requestDemo(this.contactTopicId(), this.t(this.solution().productCode));
+  }
 
   protected readonly prevSolution = computed(() => {
     const idx = this.solutionIndex();

@@ -23,10 +23,12 @@
       </p>
 
       <h1 class="hero-headline hero-anim hero-anim-2">
-        <span class="hero-headline-row">{{ content().hero.headlineLine1 }}</span>
-        <span class="hero-headline-row">
+        <span class="hero-headline-row">{{ content().hero.headlineLine1 }}</span
+        >{{ ' ' }}<span class="hero-headline-row">
           <span class="hero-headline-accent">{{ content().hero.headlineAccent }}</span>
-          {{ content().hero.headlineLine2End }}
+          @if (content().hero.headlineLine2End) {
+            {{ ' ' }}{{ content().hero.headlineLine2End }}
+          }
         </span>
       </h1>
 

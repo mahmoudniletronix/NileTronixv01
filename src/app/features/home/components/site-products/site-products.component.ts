@@ -16,6 +16,8 @@ import { RouterLink } from '@angular/router';
 import type GsapType from 'gsap';
 import type { ScrollTrigger as ScrollTriggerType } from 'gsap/ScrollTrigger';
 import { loadGsap, loadGsapWithScrollTrigger } from '../../../../core/animation/gsap-loader';
+import { SmoothScrollService } from '../../../../core/animation/smooth-scroll.service';
+import { ContactIntentService } from '../../../../core/contact/contact-intent.service';
 import { LanguageService } from '../../../../core/i18n/language.service';
 import { NtMagneticDirective } from '../../../../shared/directives/nt-magnetic.directive';
 import { NtIconComponent } from '../../../../shared/ui/nt-icon.component';
@@ -38,6 +40,8 @@ import { LocalizedText } from '../../../solutions/models/solution.model';
 })
 export class SiteProductsComponent implements AfterViewInit, OnDestroy {
   private readonly langService = inject(LanguageService);
+  private readonly contactIntent = inject(ContactIntentService);
+  private readonly smoothScroll = inject(SmoothScrollService);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
 
@@ -53,6 +57,13 @@ export class SiteProductsComponent implements AfterViewInit, OnDestroy {
 
   protected route(path: string): string {
     return this.langService.localizePath(path);
+  }
+
+  protected requestHardwareDemo(event: Event): void {
+    event.preventDefault();
+    const product = this.activeProduct();
+    this.contactIntent.requestDemo('hardware', `${product.modelCode} — ${this.t(product.name)}`);
+    this.smoothScroll.scrollToElement('contact', { offset: -76, duration: 1.0 });
   }
   protected readonly copy = SITE_PRODUCTS_COPY;
   protected readonly categories = PRODUCT_CATEGORIES;

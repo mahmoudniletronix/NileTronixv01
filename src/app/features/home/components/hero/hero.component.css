@@ -67,22 +67,23 @@
 }
 
 .hero-eyebrow {
-  margin: 0 0 1.35rem;
+  margin: 0 0 0.95rem;
   font-size: var(--nt-eyebrow-size);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--nt-silver-on-dark);
 }
 
 :host-context([dir='rtl']) .hero-eyebrow {
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   text-transform: none;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .hero-headline {
-  margin: 0 0 1.35rem;
+  margin: 0 0 1.2rem;
   max-width: 100%;
   font-size: clamp(2.15rem, 3.2vw, 3.1rem);
   font-weight: 800;
@@ -107,11 +108,13 @@
 }
 
 .hero-description {
-  margin: 0 0 2.25rem;
-  max-width: 50ch;
-  font-size: var(--nt-lead-size);
-  line-height: 1.65;
+  margin: 0 0 2.15rem;
+  max-width: 58ch;
+  font-size: clamp(0.96875rem, 1.08vw, 1.0625rem);
+  font-weight: 500;
+  line-height: 1.72;
   color: var(--nt-text-on-dark-muted);
+  text-wrap: balance;
 }
 
 .hero-actions {

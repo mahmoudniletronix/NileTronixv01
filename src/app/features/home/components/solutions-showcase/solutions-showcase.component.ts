@@ -17,6 +17,9 @@ import {
 import { RouterLink } from '@angular/router';
 import type GsapType from 'gsap';
 import { loadGsap } from '../../../../core/animation/gsap-loader';
+import { SmoothScrollService } from '../../../../core/animation/smooth-scroll.service';
+import { SOLUTION_SLUG_TO_TOPIC } from '../../../../core/contact/company-contact';
+import { ContactIntentService } from '../../../../core/contact/contact-intent.service';
 import { LanguageService } from '../../../../core/i18n/language.service';
 import { NtIconComponent } from '../../../../shared/ui/nt-icon.component';
 import { SOLUTIONS_CATALOG, SOLUTIONS_SECTION_COPY } from '../../../solutions/data/solutions.data';
@@ -37,6 +40,8 @@ type WipeDirection = 'up' | 'down' | 'next' | 'prev';
 })
 export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
   private readonly langService = inject(LanguageService);
+  private readonly contactIntent = inject(ContactIntentService);
+  private readonly smoothScroll = inject(SmoothScrollService);
   private readonly ngZone = inject(NgZone);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
@@ -55,6 +60,17 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
 
   protected route(path: string): string {
     return this.langService.localizePath(path);
+  }
+
+  protected topicFor(slug: SolutionItem['slug']): string {
+    return SOLUTION_SLUG_TO_TOPIC[slug] ?? 'queue';
+  }
+
+  protected requestDemo(item: SolutionItem, event: Event): void {
+    event.stopPropagation();
+    event.preventDefault();
+    this.contactIntent.requestDemo(this.topicFor(item.slug), this.t(item.productCode));
+    this.smoothScroll.scrollToElement('contact', { offset: -76, duration: 1.0 });
   }
   protected readonly copy = SOLUTIONS_SECTION_COPY;
   protected readonly solutions = SOLUTIONS_CATALOG;

@@ -17,3 +17,20 @@ export const COMPANY_PHONES: readonly CompanyPhone[] = [
   { display: '0102 969 6777', tel: '+201029696777', whatsapp: 'https://wa.me/201029696777' },
   { display: '0106 090 4382', tel: '+201060904382', whatsapp: 'https://wa.me/201060904382' },
 ];
+
+export const PRIMARY_WHATSAPP = COMPANY_PHONES[0].whatsapp;
+
+export function buildWhatsAppUrl(message?: string): string {
+  if (!message?.trim()) {
+    return PRIMARY_WHATSAPP;
+  }
+  return `${PRIMARY_WHATSAPP}?text=${encodeURIComponent(message.trim())}`;
+}
+
+export const SOLUTION_SLUG_TO_TOPIC: Readonly<Record<string, string>> = {
+  'queue-management': 'queue',
+  'parking-management': 'parking',
+  'customer-feedback': 'feedback',
+  'traffic-management': 'traffic',
+  'security-low-current': 'security',
+};

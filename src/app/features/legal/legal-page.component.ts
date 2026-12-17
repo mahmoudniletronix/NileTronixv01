@@ -1,127 +1,218 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  NgZone,
+  OnDestroy,
+  PLATFORM_ID,
+  ViewChild,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
+import { SmoothScrollService } from '../../core/animation/smooth-scroll.service';
+import { COMPANY_EMAIL } from '../../core/contact/company-contact';
 import { LanguageService } from '../../core/i18n/language.service';
 import { NtIconComponent } from '../../shared/ui/nt-icon.component';
+import {
+  LEGAL_DOCUMENTS,
+  LegalDocType,
+  LegalDocumentData,
+  LocalizedText,
+} from './legal-content.data';
 
 @Component({
   selector: 'app-legal-page',
   imports: [RouterLink, NtIconComponent],
-  template: `
-    <section class="legal-page">
-      <div class="nt-container legal-inner">
-        <a class="back-link" [routerLink]="langService.localizePath('/')">
-          <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="15" />
-          <span>{{ lang() === 'ar' ? 'العودة إلى الرئيسية' : 'Back to Home' }}</span>
-        </a>
-
-        @if (docType() === 'privacy') {
-          <h1 class="legal-title">
-            {{ lang() === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy' }}
-          </h1>
-          <div class="legal-body">
-            @if (lang() === 'ar') {
-              <p>
-                تحترم نايلترونيكس للحلول المتقدمة خصوصية بيانات العملاء والمؤسسات التي تتواصل معنا عبر الموقع. تُستخدم البيانات المقدمة في نموذج الاستشارة الفنية فقط للرد على طلبكم وإعداد التوصيات والعروض الفنية.
-              </p>
-              <p>
-                لا نبيع أو نشارك بيانات التواصل مع أي أطراف خارجية لأغراض تسويقية. لطلب تعديل أو حذف بيانات التواصل الخاصة بمؤسستكم، يرجى مراسلتنا عبر البريد الإلكتروني Info&#64;niletronix.com.
-              </p>
-            } @else {
-              <p>
-                Niletronix For Advanced Solutions respects the privacy of visitors and organizations that contact us through this website. Information submitted through the technical consultation form is used solely to review your request and prepare engineering recommendations.
-              </p>
-              <p>
-                We do not sell or share your contact details with third parties for marketing purposes. To update or remove any inquiry information, contact our team at Info&#64;niletronix.com.
-              </p>
-            }
-          </div>
-        } @else {
-          <h1 class="legal-title">
-            {{ lang() === 'ar' ? 'الشروط والأحكام' : 'Terms of Service' }}
-          </h1>
-          <div class="legal-body">
-            @if (lang() === 'ar') {
-              <p>
-                يوفر هذا الموقع نبذة تعريفية عن الأنظمة البرمجية والأجهزة الميدانية التي تقدمها نايلترونيكس للحلول المتقدمة. تخضع جميع المواصفات الفنية ومواعيد التوريد والضمان واتفاقيات مستوى الخدمة للعقود الفنية الموقعة مع كل جهة.
-              </p>
-              <p>
-                جميع العلامات التجارية وواجهات الأنظمة والصور المعروضة على هذا الموقع مملوكة لنايلترونيكس أو لشركائها المعنيين ولا يجوز إعادة استخدامها دون إذن كتابي مسبق.
-              </p>
-            } @else {
-              <p>
-                This website presents an overview of software platforms, field hardware, and integration services delivered by Niletronix For Advanced Solutions. Final technical specifications, delivery schedules, warranties, and maintenance terms are governed by signed project agreements.
-              </p>
-              <p>
-                All product interfaces, brand marks, and materials displayed on this website remain the property of Niletronix For Advanced Solutions or their respective organizations and may not be reproduced without written permission.
-              </p>
-            }
-          </div>
-        }
-      </div>
-    </section>
-  `,
-  styles: `
-    .legal-page {
-      padding-block: calc(var(--nt-header-height) + clamp(2.5rem, 4.5vw, 4rem)) clamp(3.5rem, 6vw, 5.5rem);
-      background-color: var(--nt-white);
-      color: var(--nt-ink);
-      min-height: 65vh;
-    }
-
-    .legal-inner {
-      max-width: 780px;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .back-link {
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--nt-slate-ink);
-      text-decoration: none;
-    }
-
-    .legal-title {
-      margin: 0;
-      font-size: var(--nt-h2-size);
-      font-weight: 800;
-      color: var(--nt-dark-navy);
-    }
-
-    .legal-body {
-      padding: 2rem;
-      background-color: var(--nt-light-bg);
-      border: 1px solid var(--nt-border-subtle);
-      border-radius: var(--nt-radius-lg);
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      color: var(--nt-ink-muted);
-      line-height: 1.75;
-    }
-
-    .legal-body p {
-      margin: 0;
-    }
-  `,
+  templateUrl: './legal-page.component.html',
+  styleUrl: './legal-page.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LegalPageComponent {
+export class LegalPageComponent implements AfterViewInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly isBrowser = isPlatformBrowser(this.platformId);
+  private readonly document = inject(DOCUMENT);
+  private readonly ngZone = inject(NgZone);
+  private readonly smoothScroll = inject(SmoothScrollService);
   protected readonly langService = inject(LanguageService);
   protected readonly lang = this.langService.lang;
 
+  @ViewChild('pageRoot', { static: true }) private pageRootRef!: ElementRef<HTMLElement>;
+
+  protected readonly companyEmail = COMPANY_EMAIL;
+
   private readonly routeDoc = toSignal(
-    this.route.data.pipe(map((d) => (d['doc'] as 'privacy' | 'terms') ?? 'privacy')),
-    { initialValue: 'privacy' as const }
+    this.route.data.pipe(map((d) => (d['doc'] as LegalDocType) ?? 'privacy')),
+    { initialValue: 'privacy' as LegalDocType },
   );
 
-  protected readonly docType = computed(() => this.routeDoc());
+  protected readonly docType = computed<LegalDocType>(() => this.routeDoc());
+  protected readonly doc = computed<LegalDocumentData>(() => LEGAL_DOCUMENTS[this.docType()]);
+  protected readonly activeClauseId = signal<string>('');
+  protected readonly copiedClauseId = signal<string | null>(null);
+
+  private observer: IntersectionObserver | null = null;
+  private copyResetTimer: ReturnType<typeof setTimeout> | null = null;
+  private viewReady = false;
+
+  constructor() {
+    effect(() => {
+      const firstId = this.doc().clauses[0]?.id ?? '';
+      this.activeClauseId.set(firstId);
+      this.copiedClauseId.set(null);
+    });
+
+    effect(() => {
+      this.docType();
+      this.lang();
+      if (this.viewReady && this.isBrowser) {
+        this.scrollToHashOrTop();
+        queueMicrotask(() => {
+          this.setupClauseObserver();
+        });
+      }
+    });
+  }
+
+  ngAfterViewInit(): void {
+    this.viewReady = true;
+    if (!this.isBrowser) return;
+
+    this.scrollToHashOrTop();
+    this.setupClauseObserver();
+  }
+
+  ngOnDestroy(): void {
+    this.observer?.disconnect();
+    this.observer = null;
+
+    if (this.copyResetTimer !== null) {
+      clearTimeout(this.copyResetTimer);
+      this.copyResetTimer = null;
+    }
+  }
+
+  protected routePath(path: string): string {
+    return this.langService.localizePath(path);
+  }
+
+  protected t(text: LocalizedText): string {
+    return this.lang() === 'ar' ? text.ar : text.en;
+  }
+
+  protected scrollToClause(clauseId: string, event: Event): void {
+    event.preventDefault();
+    this.activeClauseId.set(clauseId);
+    if (!this.isBrowser) return;
+
+    this.smoothScroll.scrollToElement(clauseId, { offset: -108 });
+    if (typeof window.history?.replaceState === 'function') {
+      window.history.replaceState(null, '', `${window.location.pathname}#${clauseId}`);
+    }
+  }
+
+  protected scrollToAnchor(targetId: string, event: Event): void {
+    event.preventDefault();
+    if (!this.isBrowser) return;
+
+    this.smoothScroll.scrollToElement(targetId, { offset: -100 });
+  }
+
+  protected copyClauseLink(clauseId: string): void {
+    if (!this.isBrowser) return;
+
+    const url = `${window.location.origin}${window.location.pathname}#${clauseId}`;
+    const finish = (): void => {
+      this.copiedClauseId.set(clauseId);
+      if (this.copyResetTimer !== null) {
+        clearTimeout(this.copyResetTimer);
+      }
+      this.copyResetTimer = setTimeout(() => {
+        this.copiedClauseId.set(null);
+      }, 2000);
+    };
+
+    if (navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(url).then(finish, () => {
+        this.fallbackCopy(url);
+        finish();
+      });
+    } else {
+      this.fallbackCopy(url);
+      finish();
+    }
+  }
+
+  protected printDocument(): void {
+    if (!this.isBrowser) return;
+    window.print();
+  }
+
+  private scrollToHashOrTop(): void {
+    const hash = window.location.hash.replace(/^#/, '');
+    if (hash && this.doc().clauses.some((clause) => clause.id === hash)) {
+      this.activeClauseId.set(hash);
+      queueMicrotask(() => {
+        this.smoothScroll.scrollToElement(hash, { offset: -108, immediate: true });
+      });
+      return;
+    }
+
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  private setupClauseObserver(): void {
+    this.observer?.disconnect();
+    this.observer = null;
+
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const root = this.pageRootRef.nativeElement;
+    const blocks = root.querySelectorAll<HTMLElement>('.clause-block[data-clause-id]');
+    if (!blocks.length) return;
+
+    this.ngZone.runOutsideAngular(() => {
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+          const topVisible = visible[0];
+          const clauseId = topVisible?.target.getAttribute('data-clause-id');
+          if (clauseId && clauseId !== this.activeClauseId()) {
+            this.ngZone.run(() => this.activeClauseId.set(clauseId));
+          }
+        },
+        {
+          rootMargin: '-20% 0px -60% 0px',
+          threshold: 0,
+        },
+      );
+
+      blocks.forEach((block) => this.observer?.observe(block));
+    });
+  }
+
+  private fallbackCopy(text: string): void {
+    const input = this.document.createElement('textarea');
+    input.value = text;
+    input.setAttribute('readonly', '');
+    input.style.position = 'fixed';
+    input.style.opacity = '0';
+    this.document.body.appendChild(input);
+    input.select();
+    try {
+      this.document.execCommand('copy');
+    } finally {
+      this.document.body.removeChild(input);
+    }
+  }
 }

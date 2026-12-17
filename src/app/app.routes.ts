@@ -19,7 +19,7 @@ export const routes: Routes = [
     path: '',
     loadComponent: loadHomeComponent,
     data: { lang: 'en' },
-    title: 'Niletronix | Queue, Parking & Security Systems in Egypt',
+    title: 'Niletronix | Queue Management, Nurse Call & Intelligent Parking Systems In Egypt',
   },
   {
     path: 'solutions',
@@ -88,7 +88,7 @@ export const routes: Routes = [
       {
         path: '',
         loadComponent: loadHomeComponent,
-        title: 'نايلترونيكس | أنظمة إدارة الطوابير واستدعاء العملاء والمرضى في مصر',
+        title: 'نايلترونيكس | أنظمة الطوابير واستدعاء المرضى والتمريض والمواقف الذكية في مصر',
       },
       {
         path: 'solutions',

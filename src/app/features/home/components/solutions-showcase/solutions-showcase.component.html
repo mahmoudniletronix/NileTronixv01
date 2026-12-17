@@ -47,14 +47,31 @@
               <div class="chapter-body">
                 <p class="chapter-desc">{{ t(item.valueStatement) }}</p>
 
-                <a
-                  class="chapter-link"
-                  [routerLink]="route(item.route)"
-                  (click)="$event.stopPropagation()"
-                >
-                  <span class="link-text">{{ t(copy.exploreCta) }}</span>
-                  <app-nt-icon name="arrow-right" class="nt-dir-icon link-arrow" [size]="15" />
-                </a>
+                <div class="chapter-actions">
+                  <a
+                    class="chapter-link"
+                    [routerLink]="route(item.route)"
+                    (click)="$event.stopPropagation()"
+                  >
+                    <span class="link-text">{{ t(copy.exploreCta) }}</span>
+                    <app-nt-icon name="arrow-right" class="nt-dir-icon link-arrow" [size]="15" />
+                  </a>
+
+                  <a
+                    class="chapter-demo-link"
+                    [routerLink]="route('/')"
+                    fragment="contact"
+                    [queryParams]="{
+                      intent: 'demo',
+                      topic: topicFor(item.slug),
+                      product: item.productCode.en,
+                    }"
+                    (click)="requestDemo(item, $event)"
+                  >
+                    <span>{{ lang() === 'ar' ? 'اطلب عرضاً تجريبياً' : 'Request a Demo' }}</span>
+                    <app-nt-icon name="arrow-up-right" class="nt-dir-icon" [size]="14" />
+                  </a>
+                </div>
               </div>
             </div>
           </article>
@@ -259,15 +276,33 @@
                   <h3 class="deck-title">{{ t(item.productCode) }}</h3>
                   <p class="deck-desc">{{ t(item.valueStatement) }}</p>
 
-                  <a
-                    class="chapter-link deck-cta"
-                    [routerLink]="route(item.route)"
-                    [attr.tabindex]="isActive ? null : -1"
-                    (click)="$event.stopPropagation()"
-                  >
-                    <span class="link-text">{{ t(copy.exploreCta) }}</span>
-                    <app-nt-icon name="arrow-right" class="nt-dir-icon link-arrow" [size]="15" />
-                  </a>
+                  <div class="chapter-actions deck-actions">
+                    <a
+                      class="chapter-link deck-cta"
+                      [routerLink]="route(item.route)"
+                      [attr.tabindex]="isActive ? null : -1"
+                      (click)="$event.stopPropagation()"
+                    >
+                      <span class="link-text">{{ t(copy.exploreCta) }}</span>
+                      <app-nt-icon name="arrow-right" class="nt-dir-icon link-arrow" [size]="15" />
+                    </a>
+
+                    <a
+                      class="chapter-demo-link"
+                      [routerLink]="route('/')"
+                      fragment="contact"
+                      [queryParams]="{
+                        intent: 'demo',
+                        topic: topicFor(item.slug),
+                        product: item.productCode.en,
+                      }"
+                      [attr.tabindex]="isActive ? null : -1"
+                      (click)="requestDemo(item, $event)"
+                    >
+                      <span>{{ lang() === 'ar' ? 'اطلب عرضاً تجريبياً' : 'Request a Demo' }}</span>
+                      <app-nt-icon name="arrow-up-right" class="nt-dir-icon" [size]="14" />
+                    </a>
+                  </div>
                 </div>
               </article>
             }

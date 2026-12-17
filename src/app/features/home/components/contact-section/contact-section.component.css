@@ -557,6 +557,33 @@
   background-color: var(--nt-brand-red);
 }
 
+.wa-direct-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  background-color: #15803d;
+  color: #ffffff;
+  border: 0;
+  border-radius: var(--nt-radius-sm);
+  font-size: 0.90625rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--nt-dur-fast) var(--nt-ease);
+}
+
+.wa-direct-btn:hover {
+  background-color: #116631;
+}
+
+.wa-direct-btn:focus-visible {
+  outline: 2px solid var(--nt-focus-ring);
+  outline-offset: 2px;
+}
+
 .form-footnote {
   margin: -0.25rem 0 0;
   font-size: 0.8125rem;

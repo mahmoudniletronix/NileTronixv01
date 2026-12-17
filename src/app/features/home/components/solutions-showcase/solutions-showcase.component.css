@@ -194,6 +194,29 @@
 }
 
 /* Sleek Editorial CTA Link (No Heavy Box) */
+.chapter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.35rem;
+}
+
+.chapter-demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-block: 0.25rem 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--nt-brand-red-ink);
+  text-decoration: none;
+  transition: color var(--nt-dur-fast) var(--nt-ease), opacity var(--nt-dur-fast) var(--nt-ease);
+}
+
+.chapter-demo-link:hover {
+  color: var(--nt-navy);
+}
+
 .chapter-link {
   position: relative;
   display: inline-flex;

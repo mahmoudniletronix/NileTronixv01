@@ -106,8 +106,19 @@
 
         <!-- Bottom Action & Device Stepper -->
         <div class="dossier-footer">
-          <a class="dossier-cta" appNtMagnetic [routerLink]="route('/')" fragment="contact">
-            <span>{{ t(copy.requestQuoteCta) }}</span>
+          <a
+            class="dossier-cta"
+            appNtMagnetic
+            [routerLink]="route('/')"
+            fragment="contact"
+            [queryParams]="{
+              intent: 'demo',
+              topic: 'hardware',
+              product: activeProduct().modelCode,
+            }"
+            (click)="requestHardwareDemo($event)"
+          >
+            <span>{{ lang() === 'ar' ? 'اطلب عرضاً تجريبياً للجهاز' : 'Request a Product Demo' }}</span>
             <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
           </a>
 

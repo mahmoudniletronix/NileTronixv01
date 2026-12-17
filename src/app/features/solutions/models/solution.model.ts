@@ -37,6 +37,11 @@ export interface SolutionHardwareLink {
   readonly role: LocalizedText;
 }
 
+export interface SolutionFaqItem {
+  readonly question: LocalizedText;
+  readonly answer: LocalizedText;
+}
+
 export interface SolutionItem {
   readonly slug: SolutionSlug;
   readonly route: string;
@@ -50,6 +55,7 @@ export interface SolutionItem {
   readonly hardwareEcosystem: readonly SolutionHardwareLink[];
   readonly sectors: readonly LocalizedText[];
   readonly screenshots: readonly SolutionScreenshot[];
+  readonly faq?: readonly SolutionFaqItem[];
 }
 
 export interface SolutionsSectionCopy {

@@ -13,6 +13,8 @@ export type NtIconName =
   | 'check'
   | 'check-circle'
   | 'copy'
+  | 'link'
+  | 'printer'
   | 'grid'
   | 'rows'
   | 'zoom-in'
@@ -96,6 +98,15 @@ export type NtIconName =
         @case ('copy') {
           <rect x="9" y="9" width="11" height="11" rx="2" />
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        }
+        @case ('link') {
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        }
+        @case ('printer') {
+          <path d="M6 9V3.5h12V9" />
+          <path d="M6 18H4.5A2.5 2.5 0 0 1 2 15.5v-4A2.5 2.5 0 0 1 4.5 9h15a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5 2.5H18" />
+          <rect x="6" y="14" width="12" height="7" rx="1" />
         }
         @case ('grid') {
           <rect x="3.5" y="3.5" width="7" height="7" rx="1" />

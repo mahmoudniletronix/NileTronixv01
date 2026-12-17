@@ -1,0 +1,290 @@
+<article #pageRoot class="legal-page">
+  <!-- 1. Dark Navy Architectural Hero (Matches Global Niletronix Identity & Over-Dark Header) -->
+  <header class="dossier-hero">
+    <div class="nt-container hero-inner">
+      <div class="hero-utility">
+        <a class="back-link" [routerLink]="routePath('/')">
+          <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="15" />
+          <span>{{ lang() === 'ar' ? 'العودة إلى الرئيسية' : 'Back to Home' }}</span>
+        </a>
+
+        <nav
+          class="doc-switcher"
+          [attr.aria-label]="lang() === 'ar' ? 'الوثائق القانونية' : 'Legal Documents'"
+        >
+          <a
+            class="doc-switch-link"
+            [routerLink]="routePath('/privacy')"
+            [class.is-active]="docType() === 'privacy'"
+            [attr.aria-current]="docType() === 'privacy' ? 'page' : null"
+          >
+            {{ lang() === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy' }}
+          </a>
+          <a
+            class="doc-switch-link"
+            [routerLink]="routePath('/terms')"
+            [class.is-active]="docType() === 'terms'"
+            [attr.aria-current]="docType() === 'terms' ? 'page' : null"
+          >
+            {{ lang() === 'ar' ? 'الشروط والأحكام' : 'Terms of Service' }}
+          </a>
+        </nav>
+      </div>
+
+      <div class="hero-split">
+        <div class="hero-primary">
+          <p class="hero-eyebrow">
+            <span>{{ t(doc().eyebrow) }}</span>
+            <span class="hero-eyebrow-sep" aria-hidden="true">/</span>
+            <span class="hero-doc-code" dir="ltr">{{ doc().docCode }}</span>
+          </p>
+
+          <h1 class="hero-title">{{ t(doc().title) }}</h1>
+          <p class="hero-lead">{{ t(doc().lead) }}</p>
+
+          <div class="hero-actions">
+            <a
+              class="hero-action-link"
+              [routerLink]="[]"
+              fragment="document-clauses"
+              (click)="scrollToAnchor('document-clauses', $event)"
+            >
+              <span>{{ lang() === 'ar' ? 'استعرض البنود' : 'Browse Clauses' }}</span>
+              <app-nt-icon name="chevron-down" [size]="15" />
+            </a>
+
+            <button type="button" class="hero-action-btn" (click)="printDocument()">
+              <app-nt-icon name="printer" [size]="15" />
+              <span>{{ lang() === 'ar' ? 'طباعة أو حفظ PDF' : 'Print / Save PDF' }}</span>
+            </button>
+          </div>
+        </div>
+
+        <aside
+          class="spec-ledger-wrap"
+          [attr.aria-label]="lang() === 'ar' ? 'بيانات الوثيقة' : 'Document Specification'"
+        >
+          <p class="spec-ledger-heading">
+            {{ lang() === 'ar' ? 'بيانات الوثيقة المرجعية' : 'Document Specification' }}
+          </p>
+          <dl class="spec-ledger">
+            @for (fact of doc().facts; track fact.label.en) {
+              <div class="spec-row">
+                <dt class="spec-key">{{ t(fact.label) }}</dt>
+                <dd class="spec-val">
+                  @if (fact.isEmail) {
+                    <a class="spec-email" [href]="'mailto:' + companyEmail" dir="ltr">
+                      {{ t(fact.value) }}
+                    </a>
+                  } @else {
+                    {{ t(fact.value) }}
+                  }
+                </dd>
+              </div>
+            }
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Executive Commitments Band (3 Open Hairline-Separated Pillars, Zero Cards) -->
+  <section
+    class="commitments-band"
+    [attr.aria-label]="t(doc().commitmentsTitle)"
+  >
+    <div class="nt-container">
+      <div class="band-intro">
+        <p class="band-eyebrow">
+          {{ lang() === 'ar' ? 'الخلاصة التنفيذية' : 'In Plain Language' }}
+        </p>
+        <div class="band-intro-row">
+          <h2 class="band-title">{{ t(doc().commitmentsTitle) }}</h2>
+          <p class="band-lead">{{ t(doc().commitmentsLead) }}</p>
+        </div>
+      </div>
+
+      <ol class="commitments-grid">
+        @for (item of doc().commitments; track item.number) {
+          <li class="commitment-col">
+            <span class="commitment-num" aria-hidden="true">{{ item.number }}</span>
+            <h3 class="commitment-title">{{ t(item.title) }}</h3>
+            <p class="commitment-summary">{{ t(item.summary) }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. Full-Width Swiss Architectural Clauses (Zero Dead Whitespace, Zero Header Collision) -->
+  <section
+    id="document-clauses"
+    class="clauses-band"
+    [attr.aria-label]="lang() === 'ar' ? 'بنود الوثيقة' : 'Document Clauses'"
+  >
+    <div class="nt-container">
+      <nav
+        class="clause-index-bar"
+        [attr.aria-label]="lang() === 'ar' ? 'فهرس البنود' : 'Clause Index'"
+      >
+        <span class="index-bar-label">
+          {{ lang() === 'ar' ? 'فهرس البنود' : 'Index' }}
+        </span>
+        <ol class="index-list">
+          @for (clause of doc().clauses; track clause.id) {
+            <li class="index-item">
+              <a
+                class="index-link"
+                [routerLink]="[]"
+                [fragment]="clause.id"
+                [class.is-active]="activeClauseId() === clause.id"
+                [attr.aria-current]="activeClauseId() === clause.id ? 'location' : null"
+                (click)="scrollToClause(clause.id, $event)"
+              >
+                <span class="index-num">{{ clause.number }}</span>
+                <span class="index-title">{{ t(clause.title) }}</span>
+              </a>
+            </li>
+          }
+        </ol>
+      </nav>
+
+      <div class="clauses-list">
+        @for (clause of doc().clauses; track clause.id) {
+          <section class="clause-block" [id]="clause.id" [attr.data-clause-id]="clause.id">
+            <div class="clause-meta-col">
+              <span class="clause-num" aria-hidden="true">{{ clause.number }}</span>
+              <h2 class="clause-heading">{{ t(clause.title) }}</h2>
+              <button
+                type="button"
+                class="copy-link-btn"
+                [class.is-copied]="copiedClauseId() === clause.id"
+                [attr.aria-label]="
+                  (lang() === 'ar' ? 'نسخ رابط البند: ' : 'Copy link to section: ') +
+                  t(clause.title)
+                "
+                (click)="copyClauseLink(clause.id)"
+              >
+                <app-nt-icon
+                  [name]="copiedClauseId() === clause.id ? 'check' : 'link'"
+                  [size]="14"
+                  [strokeWidth]="2"
+                />
+                <span>
+                  @if (copiedClauseId() === clause.id) {
+                    {{ lang() === 'ar' ? 'تم نسخ الرابط' : 'Link copied' }}
+                  } @else {
+                    {{ lang() === 'ar' ? 'نسخ رابط البند' : 'Copy section link' }}
+                  }
+                </span>
+              </button>
+            </div>
+
+            <div class="clause-content-col">
+              @for (para of clause.paragraphs; track para.en) {
+                <p class="clause-paragraph">{{ t(para) }}</p>
+              }
+
+              @if (clause.points?.length) {
+                <ul class="clause-points">
+                  @for (point of clause.points; track point.en) {
+                    <li class="clause-point">
+                      <span class="point-marker" aria-hidden="true"></span>
+                      <span class="point-text">{{ t(point) }}</span>
+                    </li>
+                  }
+                </ul>
+              }
+            </div>
+          </section>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Governance & Scope Reference Matrix (Open Semantic Table, Zero Cards) -->
+  <section
+    id="governance-matrix"
+    class="matrix-band"
+    [attr.aria-label]="t(doc().matrix.title)"
+  >
+    <div class="nt-container">
+      <div class="band-intro">
+        <p class="band-eyebrow">{{ t(doc().matrix.eyebrow) }}</p>
+        <div class="band-intro-row">
+          <h2 class="band-title">{{ t(doc().matrix.title) }}</h2>
+          <p class="band-lead">{{ t(doc().matrix.lead) }}</p>
+        </div>
+      </div>
+
+      <div class="matrix-table-wrap">
+        <table class="governance-table">
+          <thead>
+            <tr>
+              @for (col of doc().matrix.columns; track col.key) {
+                <th scope="col">{{ t(col.label) }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of doc().matrix.rows; track row.id) {
+              <tr>
+                @for (cell of row.cells; track $index) {
+                  @if ($index === 0) {
+                    <th scope="row" [attr.data-label]="t(doc().matrix.columns[$index].label)">
+                      {{ t(cell) }}
+                    </th>
+                  } @else {
+                    <td [attr.data-label]="t(doc().matrix.columns[$index].label)">
+                      {{ t(cell) }}
+                    </td>
+                  }
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Clean White Closing Band (Transitions Naturally into Global Deep Navy Footer) -->
+  <section
+    class="closing-band"
+    [attr.aria-label]="lang() === 'ar' ? 'الخطوة التالية والتواصل' : 'Next Steps and Contact'"
+  >
+    <div class="nt-container closing-grid">
+      <div class="closing-contact">
+        <p class="band-eyebrow">{{ t(doc().closing.eyebrow) }}</p>
+        <h2 class="closing-title">{{ t(doc().closing.title) }}</h2>
+        <p class="closing-desc">{{ t(doc().closing.description) }}</p>
+        <div class="closing-actions">
+          <a class="closing-btn" [routerLink]="routePath('/')" fragment="contact">
+            <span>{{ t(doc().closing.primaryCta) }}</span>
+            <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
+          </a>
+
+          <a class="closing-email" [href]="'mailto:' + companyEmail" dir="ltr">
+            <span>{{ companyEmail }}</span>
+            <app-nt-icon name="arrow-up-right" class="nt-dir-icon" [size]="14" />
+          </a>
+        </div>
+      </div>
+
+      <a class="companion-link" [routerLink]="routePath(doc().companionRoute)">
+        <span class="companion-dir">
+          <span>{{ lang() === 'ar' ? 'الوثيقة التالية' : 'Next Document' }}</span>
+          <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="14" />
+        </span>
+        <span class="companion-name">{{ t(doc().companionLabel) }}</span>
+        <span class="companion-sub">{{ t(doc().companionSubtitle) }}</span>
+      </a>
+    </div>
+  </section>
+
+  <span class="nt-sr-only" aria-live="polite">
+    @if (copiedClauseId()) {
+      {{ lang() === 'ar' ? 'تم نسخ رابط البند إلى الحافظة.' : 'Section link copied to clipboard.' }}
+    }
+  </span>
+</article>

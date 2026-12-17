@@ -7,16 +7,22 @@ import {
   NgZone,
   OnDestroy,
   PLATFORM_ID,
+  computed,
+  effect,
   inject,
   signal,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs';
 import {
   COMPANY_EMAIL,
   COMPANY_PHONES,
   CONTACT_FORM_ENDPOINT,
+  buildWhatsAppUrl,
 } from '../../../../core/contact/company-contact';
+import { ContactIntentService } from '../../../../core/contact/contact-intent.service';
 import { LanguageService } from '../../../../core/i18n/language.service';
 import { NtMagneticDirective } from '../../../../shared/directives/nt-magnetic.directive';
 import { NtSpotlightDirective } from '../../../../shared/directives/nt-spotlight.directive';
@@ -48,6 +54,8 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
   private readonly fb = inject(FormBuilder);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly langService = inject(LanguageService);
+  private readonly contactIntent = inject(ContactIntentService);
+  private readonly route = inject(ActivatedRoute, { optional: true });
   private readonly hostEl = inject(ElementRef<HTMLElement>);
   private readonly ngZone = inject(NgZone);
   private readonly platformId = inject(PLATFORM_ID);
@@ -63,6 +71,8 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
   );
 
   protected readonly selectedTopic = signal<string>('queue');
+  protected readonly isDemoMode = signal<boolean>(false);
+  protected readonly demoProductName = signal<string | null>(null);
   protected readonly submitted = signal<boolean>(false);
   protected readonly submittedMailtoHref = signal<string>(`mailto:${COMPANY_EMAIL}`);
   protected readonly sending = signal<boolean>(false);
@@ -72,6 +82,53 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
   protected readonly emailCopied = signal<boolean>(false);
   private copyTimer: ReturnType<typeof setTimeout> | null = null;
   private mapObserver: IntersectionObserver | null = null;
+  private querySub: Subscription | null = null;
+
+  protected readonly formWhatsAppHref = computed(() => {
+    const topic = this.topics.find((item) => item.id === this.selectedTopic());
+    const isAr = this.lang() === 'ar';
+    const targetName = this.demoProductName() ?? (topic ? (isAr ? topic.label.ar : topic.label.en) : '');
+
+    if (this.isDemoMode()) {
+      return buildWhatsAppUrl(
+        isAr
+          ? `مرحباً نايلترونيكس، أرغب في طلب عرض تجريبي لـ ${targetName}.`
+          : `Hello Niletronix, I would like to request a live demo for ${targetName}.`,
+      );
+    }
+
+    return buildWhatsAppUrl(
+      isAr
+        ? `مرحباً نايلترونيكس، أرغب في استشارة فنية بخصوص ${targetName}.`
+        : `Hello Niletronix, I would like a technical consultation regarding ${targetName}.`,
+    );
+  });
+
+  constructor() {
+    effect(() => {
+      const intent = this.contactIntent.intent();
+      if (!intent) return;
+      if (this.topics.some((item) => item.id === intent.topicId)) {
+        this.selectedTopic.set(intent.topicId);
+      }
+      this.isDemoMode.set(intent.mode === 'demo');
+      this.demoProductName.set(intent.productName ?? null);
+    });
+
+    this.querySub =
+      this.route?.queryParamMap.subscribe((params) => {
+        const topic = params.get('topic');
+        const intent = params.get('intent');
+        const product = params.get('product');
+        if (topic && this.topics.some((item) => item.id === topic)) {
+          this.selectedTopic.set(topic);
+        }
+        if (intent === 'demo') {
+          this.isDemoMode.set(true);
+          this.demoProductName.set(product);
+        }
+      }) ?? null;
+  }
 
   ngAfterViewInit(): void {
     if (!this.isBrowser) return;
@@ -98,6 +155,8 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     this.mapObserver?.disconnect();
     this.mapObserver = null;
+    this.querySub?.unsubscribe();
+    this.querySub = null;
     if (this.copyTimer) {
       clearTimeout(this.copyTimer);
       this.copyTimer = null;
@@ -118,6 +177,7 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
 
   protected selectTopic(id: string): void {
     this.selectedTopic.set(id);
+    this.demoProductName.set(null);
   }
 
   protected activateMap(): void {
@@ -148,9 +208,12 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
     const { fullName, organization, email, phone, message } = this.contactForm.getRawValue();
     const topic = this.topics.find((item) => item.id === this.selectedTopic());
     const topicLabel = topic ? topic.label.en : this.selectedTopic();
-    const subjectText = `Niletronix Consultation — ${topicLabel} (${organization})`;
+    const productSuffix = this.demoProductName() ? ` / ${this.demoProductName()}` : '';
+    const requestType = this.isDemoMode() ? 'Demo Request' : 'Consultation';
+    const subjectText = `Niletronix ${requestType} — ${topicLabel}${productSuffix} (${organization})`;
     const bodyText =
-      `Solution of Interest: ${topicLabel}\n` +
+      `Request Type: ${requestType}\n` +
+      `Solution of Interest: ${topicLabel}${productSuffix}\n` +
       `Full Name: ${fullName}\n` +
       `Company / Facility: ${organization}\n` +
       `Work Email: ${email}\n` +
@@ -170,7 +233,8 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
           _subject: subjectText,
           _template: 'table',
           _replyto: email,
-          'Solution of Interest': topicLabel,
+          'Request Type': requestType,
+          'Solution of Interest': `${topicLabel}${productSuffix}`,
           'Full Name': fullName,
           'Company / Facility': organization,
           'Work Email': email,
@@ -196,6 +260,9 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
     this.contactForm.reset();
     this.submitted.set(false);
     this.sendFailed.set(false);
+    this.isDemoMode.set(false);
+    this.demoProductName.set(null);
+    this.contactIntent.clear();
   }
 
   private focusFirstInvalidField(): void {
