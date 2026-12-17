@@ -13,6 +13,7 @@ import { LanguageService } from '../../core/i18n/language.service';
 import { ContactSectionComponent } from './components/contact-section/contact-section.component';
 import { EditorialStatementComponent } from './components/editorial-statement/editorial-statement.component';
 import { HeroComponent } from './components/hero/hero.component';
+import { HomeFaqComponent } from './components/home-faq/home-faq.component';
 import { IndustriesServeComponent } from './components/industries-serve/industries-serve.component';
 import { ReferencesComponent } from './components/references/references.component';
 import { SiteProductsComponent } from './components/site-products/site-products.component';
@@ -27,6 +28,7 @@ import { SolutionsShowcaseComponent } from './components/solutions-showcase/solu
     IndustriesServeComponent,
     SiteProductsComponent,
     ReferencesComponent,
+    HomeFaqComponent,
     ContactSectionComponent,
   ],
   template: `
@@ -48,6 +50,7 @@ import { SolutionsShowcaseComponent } from './components/solutions-showcase/solu
     } @placeholder {
       <section id="references" style="min-height: 460px" aria-hidden="true"></section>
     }
+    <app-home-faq id="faq" />
     @defer (hydrate on viewport) {
       <app-contact-section id="contact" />
     } @placeholder {

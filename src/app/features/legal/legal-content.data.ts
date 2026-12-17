@@ -133,8 +133,8 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
           ar: 'البيانات المقدمة طوعاً فقط',
         },
         summary: {
-          en: 'We only collect contact and project details you voluntarily submit when reaching out to our team.',
-          ar: 'نستلم فقط بيانات التواصل وتفاصيل المشروع التي ترسلها إلينا طوعاً عند التواصل معنا.',
+          en: 'We only collect personal contact and project details you voluntarily submit; website visits use aggregated performance analytics only.',
+          ar: 'نستلم فقط بيانات التواصل وتفاصيل المشروع التي ترسلها طوعاً، بينما تقتصر زيارات الموقع على تحليلات أداء مجمّعة فقط.',
         },
       },
       {
@@ -247,13 +247,17 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
         id: 'policy-updates',
         number: '05',
         title: {
-          en: 'External Links & Policy Revisions',
-          ar: 'الروابط الخارجية وتحديثات السياسة',
+          en: 'Website Analytics, External Links & Revisions',
+          ar: 'تحليلات الموقع والروابط الخارجية والتحديثات',
         },
         paragraphs: [
           {
-            en: 'This website may link to external services such as Google Maps or WhatsApp for your convenience. Any interaction on those platforms is governed by their own privacy policies.',
-            ar: 'قد يتضمن الموقع روابط مباشرة لخدمات خارجية مثل خرائط جوجل أو واتساب لتسهيل التواصل، ويخضع استخدام تلك المنصات لسياسات الخصوصية الخاصة بها.',
+            en: 'This website uses Google Tag Manager and Google Analytics to measure aggregated visitor traffic and page performance so we can improve site reliability and user experience. Analytics data is never sold for advertising, and you can restrict or disable cookies at any time through your browser settings.',
+            ar: 'يستخدم هذا الموقع أداتي Google Tag Manager وGoogle Analytics لقياس حركة الزيارات وأداء الصفحات بشكل مجمّع بهدف تحسين كفاءة الموقع وتجربة المستخدم. لا تُباع بيانات التحليلات لأغراض إعلانية، ويمكنك تقييد أو تعطيل ملفات تعريف الارتباط (Cookies) في أي وقت من خلال إعدادات المتصفح.',
+          },
+          {
+            en: 'This website may also link to external services such as Google Maps or WhatsApp for your convenience. Any interaction on those platforms is governed by their own privacy policies.',
+            ar: 'قد يتضمن الموقع أيضاً روابط مباشرة لخدمات خارجية مثل خرائط جوجل أو واتساب لتسهيل التواصل، ويخضع استخدام تلك المنصات لسياسات الخصوصية الخاصة بها.',
           },
           {
             en: 'Niletronix may periodically update this policy to reflect operational or regulatory changes. The current version is always published openly on this page in both English and Arabic.',
@@ -336,6 +340,24 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
             {
               en: 'On-premise data isolation governed by signed contract',
               ar: 'عزل كامل للبيانات داخل مقر العميل وفق العقد الموقع',
+            },
+          ],
+        },
+        {
+          id: 'analytics',
+          cells: [
+            { en: 'Website Analytics (GTM / Google Analytics)', ar: 'تحليلات الموقع (GTM / Google Analytics)' },
+            {
+              en: 'Aggregated traffic measurement and page performance insights',
+              ar: 'قياس حركة الزيارات وأداء الصفحات بشكل مجمّع',
+            },
+            {
+              en: 'Processed via Google Tag Manager & Analytics — never sold',
+              ar: 'تُعالج عبر Google Tag Manager وAnalytics ولا تُباع أبداً',
+            },
+            {
+              en: 'Controlled or disabled anytime via browser cookie settings',
+              ar: 'يمكن تقييدها أو تعطيلها في أي وقت من إعدادات المتصفح',
             },
           ],
         },

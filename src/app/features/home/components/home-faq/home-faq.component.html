@@ -1,0 +1,31 @@
+<section class="faq-section" [attr.aria-labelledby]="'home-faq-heading'">
+  <div class="site-container faq-grid">
+    <header class="faq-intro">
+      <p class="nt-eyebrow">{{ t(copy.eyebrow) }}</p>
+      <h2 id="home-faq-heading" class="nt-section-title">{{ t(copy.title) }}</h2>
+      <p class="nt-section-lead faq-lead">{{ t(copy.lead) }}</p>
+
+      <a class="faq-explore-link" [routerLink]="routePath('/solutions/queue-management')">
+        <span>{{ t(copy.exploreQueueCta) }}</span>
+        <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
+      </a>
+    </header>
+
+    <div class="faq-list">
+      @for (item of items; track item.id; let idx = $index) {
+        <details class="faq-item" [open]="idx === 0">
+          <summary class="faq-trigger">
+            <span class="faq-num" aria-hidden="true">{{ item.number }}</span>
+            <span class="faq-question">{{ t(item.question) }}</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <app-nt-icon name="chevron-down" [size]="16" />
+            </span>
+          </summary>
+          <div class="faq-answer-wrap">
+            <p class="faq-answer">{{ t(item.answer) }}</p>
+          </div>
+        </details>
+      }
+    </div>
+  </div>
+</section>

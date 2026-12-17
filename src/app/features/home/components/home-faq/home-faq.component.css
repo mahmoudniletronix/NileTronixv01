@@ -1,0 +1,159 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  scroll-margin-top: calc(var(--nt-header-height) + 20px);
+}
+
+.faq-section {
+  background-color: var(--nt-surface-soft);
+  border-block: 1px solid var(--nt-border);
+  padding-block: var(--nt-section-py);
+  color: var(--nt-text-primary);
+  overflow-x: clip;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.38fr) minmax(0, 0.62fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+.faq-intro {
+  position: sticky;
+  inset-block-start: calc(var(--nt-header-height) + 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.faq-intro .nt-eyebrow {
+  margin-block-end: -0.25rem;
+}
+
+.faq-lead {
+  max-width: 40ch;
+}
+
+.faq-explore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  margin-block-start: 0.4rem;
+  padding-block-end: 0.15rem;
+  font-size: 0.90625rem;
+  font-weight: 700;
+  color: var(--nt-navy);
+  text-decoration: none;
+  border-block-end: 1px solid var(--nt-border-strong);
+  transition:
+    color var(--nt-dur-fast) var(--nt-ease),
+    border-color var(--nt-dur-fast) var(--nt-ease);
+}
+
+.faq-explore-link:hover {
+  border-block-end-color: var(--nt-navy);
+}
+
+/* Open Swiss Hairline Accordion (Zero Cards, Zero Nested Boxes, Zero Colored Borders) */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  border-block-start: 1px solid var(--nt-border-strong);
+}
+
+.faq-item {
+  border-block-end: 1px solid var(--nt-border);
+}
+
+.faq-trigger {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 1.5rem;
+  gap: 0.9rem;
+  align-items: baseline;
+  padding-block: clamp(1.15rem, 1.8vw, 1.45rem);
+  cursor: pointer;
+  list-style: none;
+  color: var(--nt-navy);
+  transition: color var(--nt-dur-fast) var(--nt-ease);
+}
+
+.faq-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.faq-num {
+  font-family: var(--nt-font-en-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--nt-text-placeholder);
+}
+
+.faq-question {
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--nt-navy);
+}
+
+.faq-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--nt-text-secondary);
+  transition: transform var(--nt-dur-base) var(--nt-ease);
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--nt-navy);
+}
+
+.faq-answer-wrap {
+  padding-inline-start: 2.9rem;
+  padding-inline-end: clamp(0.5rem, 2vw, 2rem);
+  padding-block-end: clamp(1.35rem, 2.2vw, 1.75rem);
+}
+
+.faq-answer {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 0.96875rem;
+  line-height: 1.78;
+  color: var(--nt-text-secondary);
+}
+
+@media (max-width: 1023px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .faq-intro {
+    position: static;
+  }
+
+  .faq-lead {
+    max-width: 62ch;
+  }
+}
+
+@media (max-width: 639px) {
+  .faq-section {
+    padding-block: var(--nt-section-py-mobile);
+  }
+
+  .faq-trigger {
+    grid-template-columns: 1.65rem minmax(0, 1fr) 1.25rem;
+    gap: 0.65rem;
+  }
+
+  .faq-answer-wrap {
+    padding-inline-start: 2.3rem;
+    padding-inline-end: 0;
+  }
+}

@@ -189,7 +189,7 @@ const CONTENT_EN: SiteContent = {
     headlineAccent: 'Hospitals, Banks & Enterprises',
     headlineLine2End: '',
     description:
-      'Queue Management\u00A0· Nurse Call\u00A0· Smart Parking\u00A0· Self-Service Kiosks\u00A0· Intelligent Security',
+      'Queue Management\u00A0· Customer & Patient Calling\u00A0· Nurse\u00A0Call\u00A0· Smart Parking\u00A0· Self-Service Kiosks\u00A0· Intelligent Security',
     primaryCta: 'Explore Solutions',
     secondaryCta: 'Explore Hardware',
     imageAlt:
@@ -267,7 +267,7 @@ const CONTENT_AR: SiteContent = {
     headlineAccent: 'للمستشفيات والبنوك والمؤسسات',
     headlineLine2End: '',
     description:
-      'إدارة الطوابير\u00A0· استدعاء التمريض\u00A0· المواقف الذكية\u00A0· أجهزة الخدمة الذاتية\u00A0· الأمن الذكي',
+      'إدارة الطوابير\u00A0· استدعاء العملاء والمرضى\u00A0· استدعاء التمريض\u00A0· المواقف الذكية\u00A0· أجهزة الخدمة الذاتية\u00A0· الأمن الذكي',
     primaryCta: 'استكشف الحلول',
     secondaryCta: 'استعرض الأجهزة',
     imageAlt:

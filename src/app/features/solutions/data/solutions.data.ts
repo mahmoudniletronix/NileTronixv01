@@ -205,31 +205,31 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
       {
         question: {
           en: 'Do you provide a hospital queue system and a patient calling system for clinics?',
-          ar: 'هل يوجد نظام انتظار للمستشفيات ونظام استدعاء للعيادات؟',
+          ar: 'هل يوجد نظام انتظار للمستشفيات ونظام استدعاء المرضى للعيادات؟',
         },
         answer: {
           en: 'Yes. Q-Control runs as a hospital queue system and a patient calling system for clinics, with doctor and clinic routing, integration with the hospital information system (HIS) and an optional link to the NCare nurse call system.',
-          ar: 'نعم، يعمل Q-Control كنظام انتظار للمستشفيات ونظام استدعاء للعيادات، مع توجيه المريض للطبيب والعيادة المناسبة، والربط مع نظام معلومات المستشفى HIS، وإمكانية الربط مع نظام استدعاء التمريض NCare.',
+          ar: 'نعم، يعمل Q-Control كنظام انتظار للمستشفيات ونظام استدعاء المرضى للعيادات، مع توجيه المريض للطبيب والعيادة المناسبة، والربط مع نظام معلومات المستشفى HIS، وإمكانية الربط مع نظام استدعاء التمريض NCare.',
         },
       },
       {
         question: {
-          en: 'Is there a queue management system for banks?',
-          ar: 'هل يوجد نظام طوابير للبنوك؟',
+          en: 'Is there a queue management and customer calling system for banks?',
+          ar: 'هل يوجد نظام طوابير ونظام استدعاء العملاء للبنوك؟',
         },
         answer: {
-          en: 'Yes. Banks use Q-Control as a queue management system for branches: customers take a ticket from the queue kiosk, wait for their number on the calling display screens and are served by service type, with multi-branch reports for management.',
-          ar: 'نعم، تستخدم البنوك Q-Control كنظام طوابير للفروع: العميل يسحب تذكرة من الكيوسك، وينتظر رقمه على شاشات الاستدعاء، ويُخدم حسب نوع الخدمة، مع تقارير لكل الفروع للإدارة.',
+          en: 'Yes. Banks use Q-Control as a queue management and customer calling system for branches: customers take a ticket from the queue kiosk, wait for their number on the calling display screens and are served by service type, with multi-branch reports for management.',
+          ar: 'نعم، تستخدم البنوك Q-Control كنظام طوابير ونظام استدعاء العملاء للفروع: العميل يسحب تذكرة من الكيوسك، وينتظر رقمه على شاشات الاستدعاء، ويُخدم حسب نوع الخدمة، مع تقارير لكل الفروع للإدارة.',
         },
       },
       {
         question: {
           en: 'What is the difference between a numbering system and a full queue (Q) system?',
-          ar: 'ما الفرق بين نظام الدور العادي ونظام الكيو؟',
+          ar: 'ما الفرق بين أي نظام دور تقليدي ونظام الكيو المتكامل؟',
         },
         answer: {
           en: 'A basic numbering system only prints a number. A full queue system adds the kiosk, smart routing between services, voice calling, waiting-time statistics and customer feedback, so the whole waiting area is managed and measured.',
-          ar: 'نظام الدور العادي يطبع رقمًا فقط، أما نظام الكيو الكامل فيضيف الكيوسك، والتوجيه الذكي بين الخدمات، والاستدعاء الصوتي، وإحصائيات وقت الانتظار، وقياس رضا العملاء، فتتم إدارة صالة الانتظار كلها وقياس أدائها.',
+          ar: 'أي نظام دور تقليدي يطبع رقماً فقط، أما نظام الكيو الكامل فيضيف الكيوسك، والتوجيه الذكي بين الخدمات، والاستدعاء الصوتي، وإحصائيات وقت الانتظار، وقياس رضا العملاء، فتتم إدارة صالة الانتظار كلها وقياس أدائها.',
         },
       },
     ],
