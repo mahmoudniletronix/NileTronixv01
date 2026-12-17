@@ -20,7 +20,7 @@ export const SITE_PRODUCTS_COPY: SiteProductsCopy = {
   },
   filterAriaLabel: {
     en: 'Hardware categories',
-    ar: 'فئات الأجهزة الميدانية',
+    ar: 'فئات الأجهزة',
   },
   zoomLabel: {
     en: 'Inspect hardware',

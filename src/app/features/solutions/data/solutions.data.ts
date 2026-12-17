@@ -757,14 +757,14 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
     ],
     architectureSteps: [
       {
-        phase: { en: '01 · Field Controller', ar: '01 · متحكم التقاطع الميداني' },
+        phase: { en: '01 · Field Controller', ar: '01 · متحكم التقاطع' },
         title: {
           en: 'Industrial Cabinet & Signal Phase Execution',
           ar: 'كابينة تحكم صناعية وتنفيذ دقيق للمراحل',
         },
         detail: {
           en: 'Field controllers drive traffic light phases with hardware conflict monitoring and fail-safe yellow-flash protection.',
-          ar: 'تدير المتحكمات الميدانية مراحل الإشارات مع حماية عتادية ضد التعارض ووضع أمان تلقائي.',
+          ar: 'تدير المتحكمات مراحل الإشارات مع حماية عتادية ضد التعارض ووضع أمان تلقائي.',
         },
       },
       {
@@ -812,7 +812,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
       },
       {
         code: 'TC-GW',
-        name: { en: 'Field Telemetry Gateway', ar: 'بوابة اتصال ومراقبة ميدانية' },
+        name: { en: 'Field Telemetry Gateway', ar: 'بوابة اتصال ومراقبة' },
         role: {
           en: 'Fiber / 4G industrial link to central control server',
           ar: 'ربط صناعي عبر الألياف الضوئية أو 4G بغرفة التحكم',
@@ -856,7 +856,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
         },
         caption: {
           en: 'Controller Panel — bilingual configuration gateway for field signal controllers.',
-          ar: 'وحدة التحكم — واجهة إعداد ثنائية اللغة لوحدات التحكم الميدانية.',
+          ar: 'وحدة التحكم — واجهة إعداد ثنائية اللغة لوحدات التحكم.',
         },
       },
     ],

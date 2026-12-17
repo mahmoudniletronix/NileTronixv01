@@ -46,7 +46,7 @@ const STATEMENT_AR: readonly StatementWord[] = [
   { text: 'البرمجيات', accent: true },
   { text: 'المؤسسية،', accent: true },
   { text: 'والأجهزة', accent: true },
-  { text: 'الميدانية،', accent: true },
+  { text: 'الذكية،', accent: true },
   { text: 'وأنظمة', accent: false },
   { text: 'التيار', accent: false },
   { text: 'الخفيف', accent: false },

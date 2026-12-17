@@ -181,7 +181,7 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
           },
           {
             en: 'Target sector, facility requirements, and software or field hardware scope shared for technical evaluation.',
-            ar: 'القطاع المستهدف، ومتطلبات المنشأة، ونطاق البرمجيات أو الأجهزة الميدانية اللازمة للتقييم الفني.',
+            ar: 'القطاع المستهدف، ومتطلبات المنشأة، ونطاق البرمجيات أو الأجهزة اللازمة للتقييم الفني.',
           },
           {
             en: 'Follow-up correspondence exchanged with our systems engineering and commercial teams.',
@@ -199,7 +199,7 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
         paragraphs: [
           {
             en: 'Submitted details are used solely to review your request, coordinate engineering discussions or site surveys, and prepare tailored system architecture recommendations and commercial proposals.',
-            ar: 'تُستخدم البيانات المقدمة حصرياً للرد على طلبكم، وتنسيق المناقشات الهندسية أو المعاينات الميدانية، وإعداد التوصيات والعروض الفنية المناسبة لطبيعة منشأتكم.',
+            ar: 'تُستخدم البيانات المقدمة حصرياً للرد على طلبكم، وتنسيق المناقشات الهندسية أو معاينات المواقع، وإعداد التوصيات والعروض الفنية المناسبة لطبيعة منشأتكم.',
           },
           {
             en: 'Access to inquiry records is restricted to authorized Niletronix engineering, pre-sales, and client coordination personnel involved in responding to your organization.',
@@ -310,7 +310,7 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
             { en: 'Facility & System Scope Briefs', ar: 'متطلبات المنشأة ونطاق الأنظمة' },
             {
               en: 'System architecture recommendations and site survey planning',
-              ar: 'إعداد التوصيات المعمارية وتنسيق المعاينات الميدانية',
+              ar: 'إعداد التوصيات المعمارية وتنسيق معاينات المواقع',
             },
             {
               en: 'Direct corporate inbox — never shared for marketing',
@@ -514,7 +514,7 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
         paragraphs: [
           {
             en: 'This website presents an overview of software platforms, self-service kiosks, display terminals, field hardware, and low-current integration services delivered by Niletronix For Advanced Solutions.',
-            ar: 'يوفر هذا الموقع نبذة تعريفية عن الأنظمة البرمجية، وأجهزة الكيوسك والخدمة الذاتية، وشاشات العرض، والأجهزة الميدانية، وخدمات تكامل أنظمة التيار الخفيف التي تقدمها نايلترونيكس للحلول المتقدمة.',
+            ar: 'يوفر هذا الموقع نبذة تعريفية عن الأنظمة البرمجية، وأجهزة الكيوسك والخدمة الذاتية، وشاشات العرض، والأجهزة، وخدمات تكامل أنظمة التيار الخفيف التي تقدمها نايلترونيكس للحلول المتقدمة.',
           },
           {
             en: 'Product photography, interface previews, and 3D hardware models illustrate system architecture and capabilities. Actual configurations are tailored to each facility and its engineering requirements.',
@@ -538,7 +538,7 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
         points: [
           {
             en: 'Final technical specifications and system integrations are confirmed during site survey and engineering sign-off.',
-            ar: 'يتم اعتماد المواصفات الفنية النهائية ومتطلبات التكامل أثناء المعاينة الميدانية والاعتماد الهندسي.',
+            ar: 'يتم اعتماد المواصفات الفنية النهائية ومتطلبات التكامل أثناء معاينة الموقع والاعتماد الهندسي.',
           },
           {
             en: 'Hardware lead times, installation milestones, and commissioning schedules are defined in the executed contract.',
@@ -633,7 +633,7 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
             },
             {
               en: 'Confirmed during site survey and engineering sign-off',
-              ar: 'يُعتمد نهائياً أثناء المعاينة الميدانية والاعتماد الهندسي',
+              ar: 'يُعتمد نهائياً أثناء معاينة الموقع والاعتماد الهندسي',
             },
           ],
         },
@@ -657,7 +657,7 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
             { en: 'Supply, Installation & Commissioning', ar: 'التوريد والتركيب والتشغيل' },
             {
               en: 'General description of turnkey integration capabilities',
-              ar: 'وصف عام لقدرات التكامل والتنفيذ الميداني',
+              ar: 'وصف عام لقدرات التكامل والتنفيذ',
             },
             {
               en: 'Binding lead times, milestones, and commissioning schedule',

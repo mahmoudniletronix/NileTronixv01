@@ -221,7 +221,7 @@ import { LocalizedText } from '../../models/solution.model';
               {{ lang() === 'ar' ? 'معمارية التشغيل' : 'OPERATIONAL WORKFLOW' }}
             </p>
             <h2 class="section-title">
-              {{ lang() === 'ar' ? 'كيف تعمل المنظومة ميدانياً' : 'From Field Layer to Command' }}
+              {{ lang() === 'ar' ? 'كيف تعمل المنظومة' : 'From Field Layer to Command' }}
             </h2>
 
             <ol class="arch-list">
@@ -246,7 +246,7 @@ import { LocalizedText } from '../../models/solution.model';
                 {{ lang() === 'ar' ? 'منظومة الأجهزة والبنية التحتية' : 'INTEGRATED HARDWARE ECOSYSTEM' }}
               </p>
               <h2 class="section-title">
-                {{ lang() === 'ar' ? 'الأجهزة الميدانية المتكاملة مع النظام' : 'Field Hardware Built for This Platform' }}
+                {{ lang() === 'ar' ? 'الأجهزة المتكاملة مع النظام' : 'Field Hardware Built for This Platform' }}
               </h2>
             </div>
 
@@ -312,7 +312,7 @@ import { LocalizedText } from '../../models/solution.model';
             </h2>
             <p class="closing-desc">
               @if (lang() === 'ar') {
-                تواصل مع فريقنا الهندسي لدراسة المتطلبات الميدانية، وتحديد الأجهزة المناسبة، وخطة التكامل والتشغيل.
+                تواصل مع فريقنا الهندسي لدراسة متطلبات الموقع، وتحديد الأجهزة المناسبة، وخطة التكامل والتشغيل.
               } @else {
                 Connect with our systems engineering team to scope field hardware, software integration, and phased rollout.
               }

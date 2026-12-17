@@ -108,7 +108,7 @@ export const routes: Routes = [
       {
         path: 'projects',
         loadComponent: loadHomeComponent,
-        title: 'الأجهزة والأنظمة الميدانية — نايلترونيكس',
+        title: 'الأجهزة والأنظمة — نايلترونيكس',
       },
       {
         path: 'about',

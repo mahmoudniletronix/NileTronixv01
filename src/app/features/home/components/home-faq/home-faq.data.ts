@@ -71,11 +71,11 @@ export const HOME_FAQ_ITEMS: readonly HomeFaqItem[] = [
     number: '04',
     question: {
       en: 'Does Niletronix supply the field hardware including self-service kiosks and calling displays?',
-      ar: 'هل تورّد نايلترونيكس الأجهزة الميدانية مثل كيوسك الخدمة الذاتية وجهاز الطابور وشاشات الاستدعاء؟',
+      ar: 'هل تورّد نايلترونيكس الأجهزة مثل كيوسك الخدمة الذاتية وجهاز الطابور وشاشات الاستدعاء؟',
     },
     answer: {
       en: 'Yes. Niletronix delivers turnkey software and field hardware together—including self-service ticketing kiosks, counter calling terminals, LED and digital hall displays—backed by on-site installation, commissioning, staff training, and maintenance SLAs across Egypt.',
-      ar: 'نعم، تقدم نايلترونيكس حلاً متكاملاً يشمل البرمجيات والأجهزة الميدانية معاً: أجهزة كيوسك حجز تذاكر والخدمة الذاتية، وجهاز طابور ولوحات استدعاء الشبابيك، وشاشات استدعاء رقمية، بالإضافة إلى التركيب الميداني والتدريب وعقود الصيانة داخل مصر.',
+      ar: 'نعم، تقدم نايلترونيكس حلاً متكاملاً يشمل البرمجيات والأجهزة معاً: أجهزة كيوسك حجز تذاكر والخدمة الذاتية، وجهاز طابور ولوحات استدعاء الشبابيك، وشاشات استدعاء رقمية، بالإضافة إلى التركيب في الموقع والتدريب وعقود الصيانة داخل مصر.',
     },
   },
   {
@@ -95,11 +95,11 @@ export const HOME_FAQ_ITEMS: readonly HomeFaqItem[] = [
     number: '06',
     question: {
       en: 'How can our organization request a live demo or engineering site survey?',
-      ar: 'كيف يمكن طلب عرض تجريبي أو معاينة ميدانية لمشروع جديد؟',
+      ar: 'كيف يمكن طلب عرض تجريبي أو معاينة للموقع لمشروع جديد؟',
     },
     answer: {
       en: 'Reach out through the consultation form below, WhatsApp sales, or Info@niletronix.com. Our systems engineering team will schedule a live product demo and conduct a site survey to prepare tailored specifications, hardware schedules, and SLA proposals for your facility.',
-      ar: 'يمكنك التواصل مباشرة عبر نموذج الاستشارة أسفل الصفحة أو عبر واتساب المبيعات أو البريد الإلكتروني Info@niletronix.com. يقوم فريقنا الهندسي بترتيب عرض تجريبي حي للأنظمة وإجراء معاينة ميدانية لتحديد المواصفات وجدول التوريد والتركيب المناسب لمنشأتك.',
+      ar: 'يمكنك التواصل مباشرة عبر نموذج الاستشارة أسفل الصفحة أو عبر واتساب المبيعات أو البريد الإلكتروني Info@niletronix.com. يقوم فريقنا الهندسي بترتيب عرض تجريبي حي للأنظمة وإجراء معاينة للموقع لتحديد المواصفات وجدول التوريد والتركيب المناسب لمنشأتك.',
     },
   },
 ];
