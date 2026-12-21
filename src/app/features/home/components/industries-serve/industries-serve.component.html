@@ -1,6 +1,9 @@
 <section
+  #sectionRoot
   class="industries-section"
   aria-labelledby="industries-section-heading"
+  (mouseenter)="onDesktopMouseEnter()"
+  (mouseleave)="onDesktopMouseLeave()"
 >
   <div class="site-container industries-inner">
     <!-- Editorial Header -->
@@ -17,91 +20,90 @@
       </p>
     </header>
 
-    <!-- Mobile / Tablet Sector Switcher Tabs (Hidden on Desktop where Panels expand directly) -->
-    <div
-      class="sector-tabs"
-      role="tablist"
-      [attr.aria-label]="t(copy.navAriaLabel)"
-    >
-      @for (item of industries; track item.id; let idx = $index) {
-        <button
-          type="button"
-          role="tab"
-          class="sector-tab"
-          [id]="'industry-tab-' + item.id"
-          [class.is-active]="item.id === selectedId()"
-          [attr.aria-selected]="item.id === selectedId()"
-          aria-controls="industry-stage-panel"
-          (click)="selectIndustry(item.id)"
-          (keydown)="onTabKeydown($event, idx)"
-        >
-          <span class="tab-label">{{ t(item.name) }}</span>
-        </button>
-      }
+    <!-- Mobile / Tablet Sector Switcher Bar (Hidden on Desktop where Panels expand directly) -->
+    <div class="sector-index-bar">
+      <div
+        #sectorTabs
+        class="sector-tabs"
+        role="tablist"
+        [attr.aria-label]="t(copy.navAriaLabel)"
+      >
+        @for (item of industries; track item.id; let idx = $index) {
+          <button
+            type="button"
+            role="tab"
+            class="sector-tab"
+            [id]="'industry-tab-' + item.id"
+            [class.is-active]="item.id === selectedId()"
+            [attr.aria-selected]="item.id === selectedId()"
+            aria-controls="industry-stage-panel"
+            (click)="selectIndustry(item.id)"
+            (keydown)="onTabKeydown($event, idx)"
+          >
+            <span class="tab-label">{{ t(item.name) }}</span>
+          </button>
+        }
+      </div>
     </div>
 
-    <!-- Expanding Architectural Panels Deck (Desktop 5-Panel Accordion / Mobile Active Stage) -->
-    <div
-      id="industry-stage-panel"
-      class="panels-deck"
-      role="tabpanel"
-      (touchstart)="onStageTouchStart($event)"
-      (touchend)="onStageTouchEnd($event)"
-    >
-      @for (item of industries; track item.id; let idx = $index) {
-        @let isActive = item.id === selectedId();
+    <!-- Stage Wrapper (Desktop 5-Panel Accordion / Mobile Infinite-Loop Transform Carousel) -->
+    <div class="panels-viewport">
+      <div
+        #panelsDeck
+        id="industry-stage-panel"
+        class="panels-deck"
+        role="tabpanel"
+        [class.is-dragging]="isDraggingTrack()"
+        [class.no-transition]="isTrackTransitionDisabled()"
+        [style.--track-idx]="trackIndex()"
+        [style.--drag-x]="dragOffsetPx() + 'px'"
+        (pointerdown)="onDeckPointerDown($event)"
+        (pointermove)="onDeckPointerMove($event)"
+        (pointerup)="onDeckPointerUp($event)"
+        (pointercancel)="onDeckPointerCancel($event)"
+        (transitionend)="onDeckTransitionEnd($event)"
+      >
+        @for (slide of trackSlides; track slide.key) {
+          @let item = slide.item;
+          @let isActive = !slide.isClone && item.id === selectedId();
 
-        <article
-          class="industry-panel"
-          [class.is-active]="isActive"
-          (click)="!isActive && selectIndustry(item.id)"
-        >
-          <!-- Full-Bleed Architectural Photograph -->
-          <div class="panel-media">
-            @if (isActive) {
-              <img
-                #stageImg
-                class="panel-img stage-img"
-                [src]="item.image.src"
-                [alt]="t(item.image.alt)"
-                [width]="item.image.width"
-                [height]="item.image.height"
-                loading="lazy"
-                decoding="async"
-              />
-            } @else {
+          <article
+            class="industry-panel"
+            [class.is-active]="isActive"
+            [class.is-clone]="slide.isClone"
+            [attr.aria-hidden]="slide.isClone ? 'true' : null"
+            [attr.inert]="slide.isClone ? '' : null"
+            (click)="onPanelClick(slide)"
+          >
+            <!-- Full-Bleed Architectural Photograph -->
+            <div class="panel-media">
               <img
                 class="panel-img"
+                [class.stage-img]="isActive"
                 [src]="item.image.src"
-                [alt]="t(item.image.alt)"
-                [width]="item.image.width"
-                [height]="item.image.height"
-                loading="lazy"
+                [alt]="slide.isClone ? '' : t(item.image.alt)"
+                [attr.width]="item.image.width"
+                [attr.height]="item.image.height"
+                [attr.loading]="isActive || slide.isClone ? 'eager' : 'lazy'"
                 decoding="async"
+                draggable="false"
               />
-            }
-            <div class="panel-scrim" aria-hidden="true"></div>
-          </div>
+              <div class="panel-scrim" aria-hidden="true"></div>
+            </div>
 
-          @if (isActive) {
-            <!-- Active Panel Swiss Editorial Content (Top Datum / Middle Headline / Lower Spec Rows + CTA) -->
-            <div class="stage-content">
+            <!-- Panel Content (On Desktop only active panel shows this; on Mobile all slides render side-by-side) -->
+            <div class="stage-content" [class.is-panel-active]="isActive">
               <div class="stage-topbar">
                 <span class="stage-subtitle">{{ t(item.subtitle) }}</span>
-                <div class="stage-mobile-dashes" aria-hidden="true">
-                  @for (ind of industries; track ind.id; let dIdx = $index) {
-                    <span class="stage-dash" [class.is-active]="dIdx === activeIndex()"></span>
-                  }
-                </div>
               </div>
 
-              <div #stageCopy class="stage-head">
-                <h3 class="stage-title">{{ t(item.name) }}</h3>
+              <div class="stage-head">
+                <h3 class="panel-title" [class.stage-title]="isActive">{{ t(item.name) }}</h3>
                 <p class="stage-description">{{ t(item.description) }}</p>
               </div>
 
               <div class="stage-lower">
-                <ul #stageList class="stage-capabilities">
+                <ul class="stage-capabilities">
                   @for (cap of item.capabilities; track cap.label.en) {
                     <li class="stage-cap-item">
                       <span class="cap-marker" aria-hidden="true"></span>
@@ -111,45 +113,96 @@
                 </ul>
 
                 <div class="stage-actions">
-                  <a class="stage-cta" [routerLink]="route(item.ctaRoute)">
+                  <a
+                    class="panel-cta"
+                    [class.stage-cta]="isActive"
+                    [routerLink]="route(item.ctaRoute)"
+                    [attr.tabindex]="slide.isClone ? -1 : null"
+                  >
                     <span>{{ t(copy.exploreCta) }}</span>
                     <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
                   </a>
 
-                  <div class="stage-nav">
-                    <button
-                      type="button"
-                      class="stage-arrow"
-                      [attr.aria-label]="lang() === 'ar' ? 'القطاع السابق' : 'Previous industry'"
-                      (click)="prev(); $event.stopPropagation()"
-                    >
-                      <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="15" />
-                    </button>
-                    <button
-                      type="button"
-                      class="stage-arrow"
-                      [attr.aria-label]="lang() === 'ar' ? 'القطاع التالي' : 'Next industry'"
-                      (click)="next(); $event.stopPropagation()"
-                    >
-                      <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
-                    </button>
-                  </div>
+                  @if (isActive) {
+                    <div class="stage-nav">
+                      <button
+                        type="button"
+                        class="stage-arrow"
+                        [attr.aria-label]="lang() === 'ar' ? 'القطاع السابق' : 'Previous industry'"
+                        (click)="prev(); $event.stopPropagation()"
+                      >
+                        <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="15" />
+                      </button>
+                      <button
+                        type="button"
+                        class="stage-arrow"
+                        [attr.aria-label]="lang() === 'ar' ? 'القطاع التالي' : 'Next industry'"
+                        (click)="next(); $event.stopPropagation()"
+                      >
+                        <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
+                      </button>
+                    </div>
+                  }
                 </div>
               </div>
             </div>
-          } @else {
-            <!-- Collapsed Architectural Spine -->
-            <button
-              type="button"
-              class="collapsed-trigger"
-              [attr.aria-label]="t(item.name)"
-              (click)="selectIndustry(item.id); $event.stopPropagation()"
-            >
-              <span class="spine-label">{{ t(item.name) }}</span>
-            </button>
-          }
-        </article>
-      }
+
+            <!-- Collapsed Architectural Spine (Desktop only) -->
+            @if (!isActive && !slide.isClone) {
+              <button
+                type="button"
+                class="collapsed-trigger"
+                [attr.aria-label]="t(item.name)"
+                (click)="selectIndustry(item.id); $event.stopPropagation()"
+              >
+                <span class="spine-label">{{ t(item.name) }}</span>
+              </button>
+            }
+          </article>
+        }
+      </div>
+
+      <!-- Mobile / Tablet Fixed Pagination Dots (Stationary on Viewport — No Opposing Motion) -->
+      <div
+        class="stage-mobile-dashes"
+        role="group"
+        [style.--active-idx]="activeIndex()"
+        [attr.aria-label]="t(copy.navAriaLabel)"
+      >
+        <span class="dot-glider" aria-hidden="true"></span>
+        @for (ind of industries; track ind.id; let dIdx = $index) {
+          <button
+            type="button"
+            class="stage-dot-btn"
+            [class.is-active]="dIdx === activeIndex()"
+            [attr.aria-label]="t(ind.name)"
+            [attr.aria-current]="dIdx === activeIndex() ? 'true' : null"
+            (click)="selectByIndex(dIdx); $event.stopPropagation()"
+          >
+            <span class="stage-dash" [class.is-active]="dIdx === activeIndex()" aria-hidden="true"></span>
+          </button>
+        }
+      </div>
+
+      <!-- Mobile / Tablet Side Floating Prev & Next Arrows (Pinned on Left & Right of Photo) -->
+      <div class="mobile-side-nav">
+        <button
+          type="button"
+          class="mobile-side-arrow"
+          [attr.aria-label]="lang() === 'ar' ? 'القطاع السابق' : 'Previous industry'"
+          (click)="prev(); $event.stopPropagation()"
+        >
+          <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="17" />
+        </button>
+        <button
+          type="button"
+          class="mobile-side-arrow"
+          [attr.aria-label]="lang() === 'ar' ? 'القطاع التالي' : 'Next industry'"
+          (click)="next(); $event.stopPropagation()"
+        >
+          <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="17" />
+        </button>
+      </div>
     </div>
   </div>
 </section>

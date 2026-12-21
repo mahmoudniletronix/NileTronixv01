@@ -98,8 +98,8 @@ export const HOME_FAQ_ITEMS: readonly HomeFaqItem[] = [
       ar: 'كيف يمكن طلب عرض تجريبي أو معاينة للموقع لمشروع جديد؟',
     },
     answer: {
-      en: 'Reach out through the consultation form below, WhatsApp sales, or Info@niletronix.com. Our systems engineering team will schedule a live product demo and conduct a site survey to prepare tailored specifications, hardware schedules, and SLA proposals for your facility.',
-      ar: 'يمكنك التواصل مباشرة عبر نموذج الاستشارة أسفل الصفحة أو عبر واتساب المبيعات أو البريد الإلكتروني Info@niletronix.com. يقوم فريقنا الهندسي بترتيب عرض تجريبي حي للأنظمة وإجراء معاينة للموقع لتحديد المواصفات وجدول التوريد والتركيب المناسب لمنشأتك.',
+      en: 'Reach out through the consultation form below, WhatsApp sales, or info@niletronix.com. Our systems engineering team will schedule a live product demo and conduct a site survey to prepare tailored specifications, hardware schedules, and SLA proposals for your facility.',
+      ar: 'يمكنك التواصل مباشرة عبر نموذج الاستشارة أسفل الصفحة أو عبر واتساب المبيعات أو البريد الإلكتروني info@niletronix.com. يقوم فريقنا الهندسي بترتيب عرض تجريبي حي للأنظمة وإجراء معاينة للموقع لتحديد المواصفات وجدول التوريد والتركيب المناسب لمنشأتك.',
     },
   },
 ];

@@ -34,23 +34,34 @@
   max-width: 52ch;
 }
 
-/* Mobile / Tablet Sector Switcher (Hidden on Desktop where Panels expand directly) */
-.sector-tabs {
+/* Mobile / Tablet Sector Switcher Bar (Hidden on Desktop where Panels expand directly) */
+.sector-index-bar {
   display: none;
   align-items: center;
-  gap: 0.45rem;
-  margin-block-end: 1.25rem;
-  padding-inline-end: 1.5rem;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-block-end: 1px solid var(--nt-border);
+  margin-block-end: 1rem;
+}
+
+.sector-tabs {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  padding-inline-end: 1.25rem;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2rem), transparent 100%);
-  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 1.75rem), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 1.75rem), transparent 100%);
+  min-width: 0;
+  flex: 1;
 }
 
 :host-context([dir='rtl']) .sector-tabs {
-  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 calc(100% - 2rem), transparent 100%);
-  mask-image: linear-gradient(to left, #000 0%, #000 calc(100% - 2rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 calc(100% - 1.75rem), transparent 100%);
+  mask-image: linear-gradient(to left, #000 0%, #000 calc(100% - 1.75rem), transparent 100%);
 }
 
 .sector-tabs::-webkit-scrollbar {
@@ -58,35 +69,54 @@
 }
 
 .sector-tab {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
   flex: 0 0 auto;
   min-height: 42px;
-  padding: 0.5rem 0.95rem;
-  background-color: var(--nt-surface-soft);
-  border: 1px solid var(--nt-border);
-  border-radius: var(--nt-radius-sm);
+  padding: 0.35rem 0;
+  background: transparent;
+  border: 0;
   font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--nt-text-primary);
+  font-weight: 500;
+  color: var(--nt-text-placeholder);
   cursor: pointer;
   white-space: nowrap;
-  transition:
-    background-color var(--nt-dur-fast) var(--nt-ease),
-    border-color var(--nt-dur-fast) var(--nt-ease),
-    color var(--nt-dur-fast) var(--nt-ease);
+  transition: color var(--nt-dur-fast) var(--nt-ease);
+}
+
+.sector-tab::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  height: 2px;
+  background: var(--nt-navy);
+  transform: scaleX(0);
+  transition: transform 260ms var(--nt-ease);
 }
 
 .sector-tab.is-active {
-  background-color: var(--nt-navy);
-  border-color: var(--nt-navy);
-  color: var(--nt-text-on-dark);
+  color: var(--nt-navy);
+  font-weight: 700;
+}
+
+.sector-tab.is-active::after {
+  transform: scaleX(1);
 }
 
 /* ==========================================================================
    Expanding Architectural Panels Deck (Wide Desktop Showcase — 60fps Tuned)
    ========================================================================== */
+.panels-viewport {
+  position: relative;
+  width: 100%;
+}
+
+.mobile-side-nav {
+  display: none;
+}
+
 .panels-deck {
   display: flex;
   gap: 0.75rem;
@@ -113,6 +143,10 @@
 
 .industry-panel:not(.is-active):hover {
   border-color: rgba(255, 255, 255, 0.36);
+}
+
+.industry-panel.is-clone {
+  display: none;
 }
 
 .industry-panel.is-active {
@@ -180,7 +214,7 @@
   );
 }
 
-/* Active Panel Swiss Editorial Content */
+/* Active Panel Swiss Editorial Content (Desktop: hidden on collapsed panels) */
 .stage-content {
   position: relative;
   z-index: 2;
@@ -192,6 +226,10 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 1.25rem;
+}
+
+.industry-panel:not(.is-active) .stage-content {
+  display: none;
 }
 
 /* Top Eyebrow Row */
@@ -208,26 +246,57 @@
 }
 
 .stage-mobile-dashes {
+  --dot-dir: 1;
+  position: relative;
   display: none;
   align-items: center;
-  gap: 0.28rem;
+  gap: 0;
   flex-shrink: 0;
+}
+
+:host-context([dir='rtl']) .stage-mobile-dashes {
+  --dot-dir: -1;
+}
+
+.dot-glider {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  z-index: 2;
+  transform: translate3d(calc(var(--active-idx, 0) * 24px * var(--dot-dir, 1)), -50%, 0);
+  transition: transform 320ms var(--nt-ease);
+  will-change: transform;
+}
+
+.stage-dot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  min-height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
 }
 
 .stage-dash {
   display: block;
-  width: 10px;
-  height: 2px;
-  border-radius: 2px;
-  background-color: rgba(255, 255, 255, 0.26);
-  transition:
-    width 280ms var(--nt-ease),
-    background-color 220ms var(--nt-ease);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  transition: opacity 260ms var(--nt-ease);
 }
 
 .stage-dash.is-active {
-  width: 22px;
-  background-color: var(--nt-brand-red);
+  opacity: 0;
 }
 
 :host-context([dir='rtl']) .stage-topbar {
@@ -247,7 +316,7 @@
   gap: 0.65rem;
 }
 
-.stage-title {
+.panel-title {
   margin: 0;
   font-size: clamp(1.85rem, 2.7vw, 2.65rem);
   font-weight: 800;
@@ -256,7 +325,7 @@
   color: var(--nt-text-on-dark);
 }
 
-:host-context([dir='rtl']) .stage-title {
+:host-context([dir='rtl']) .panel-title {
   letter-spacing: 0;
   line-height: 1.22;
 }
@@ -308,7 +377,7 @@
   gap: 0.85rem;
 }
 
-.stage-cta {
+.panel-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -327,7 +396,7 @@
     color var(--nt-dur-fast) var(--nt-ease);
 }
 
-.stage-cta:hover {
+.panel-cta:hover {
   background-color: var(--nt-brand-red);
   color: var(--nt-text-on-dark);
 }
@@ -397,55 +466,227 @@
 }
 
 /* ==========================================================================
-   Tablet & Mobile (< 1024px): Clean Sector Tabs + Single Active Stage
+   Tablet & Mobile (< 1024px): Infinite-Loop GPU Transform Carousel
    ========================================================================== */
 @media (max-width: 1023px) {
   .industries-header {
     grid-template-columns: 1fr;
-    gap: 0.85rem;
+    gap: 0.75rem;
+    margin-block-end: 1.25rem;
   }
 
-  .sector-tabs {
+  .sector-index-bar {
     display: flex;
+  }
+
+  .panels-viewport {
+    margin-inline: -1rem;
+    width: calc(100% + 2rem);
+    overflow: hidden;
+    background-color: var(--nt-navy);
   }
 
   .panels-deck {
-    display: block;
+    --track-dir: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
     height: auto;
+    width: 100%;
     touch-action: pan-y;
+    contain: none;
+    cursor: grab;
+    will-change: transform;
+    transform: translate3d(
+      calc(var(--track-idx, 1) * -100% * var(--track-dir, 1) + var(--drag-x, 0px)),
+      0,
+      0
+    );
+    transition: transform 420ms var(--nt-ease);
+  }
+
+  :host-context([dir='rtl']) .panels-deck {
+    --track-dir: -1;
+  }
+
+  .panels-deck.is-dragging,
+  .panels-deck.no-transition {
+    transition: none;
+  }
+
+  .panels-deck.is-dragging {
+    cursor: grabbing;
+    user-select: none;
   }
 
   .stage-mobile-dashes {
+    position: absolute;
+    inset-block-start: calc(min(75vw, 380px) + 1.15rem);
+    inset-inline-end: 1.25rem;
+    z-index: 6;
     display: inline-flex;
   }
 
-  .industry-panel:not(.is-active) {
+  .collapsed-trigger,
+  .stage-nav {
     display: none;
   }
 
-  .industry-panel.is-active {
+  .industry-panel,
+  .industry-panel.is-active,
+  .industry-panel.is-clone {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
     display: flex;
     flex-direction: column;
     height: auto;
-    min-width: 0;
+    border-radius: 0;
+    border: 0;
+    cursor: inherit;
+    transition: none;
+  }
+
+  .industry-panel:not(.is-active) .stage-content {
+    display: flex;
+  }
+
+  .industry-panel .panel-img {
+    opacity: 0.96;
   }
 
   .panel-media {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    height: min(75vw, 380px);
   }
 
-  .industry-panel.is-active .panel-scrim {
-    background: linear-gradient(180deg, transparent 42%, #0a1924 100%);
+  .industry-panel .panel-scrim,
+  .industry-panel.is-active .panel-scrim,
+  :host-context([dir='rtl']) .industry-panel .panel-scrim,
+  :host-context([dir='rtl']) .industry-panel.is-active .panel-scrim {
+    background: linear-gradient(180deg, rgba(10, 25, 36, 0.04) 0%, transparent 60%, rgba(10, 25, 36, 0.72) 90%, #0a1924 100%);
   }
 
   .stage-content {
+    position: static;
     width: 100%;
     max-width: none;
-    padding: 1.5rem;
+    height: auto;
+    padding: 1.15rem 1.25rem 1.65rem;
     justify-content: flex-start;
-    gap: 1.25rem;
+    gap: 0.95rem;
+  }
+
+  .stage-topbar {
+    min-height: 32px;
+    padding-inline-end: 152px;
+  }
+
+  .panel-title {
+    font-size: clamp(1.45rem, 5.5vw, 1.95rem);
+  }
+
+  .stage-description {
+    font-size: 0.90625rem;
+    line-height: 1.56;
+    max-width: 52ch;
+  }
+
+  .stage-lower {
+    gap: 1rem;
+  }
+
+  .stage-cap-item {
+    padding-block: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .cap-marker {
+    width: 6px;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.52);
+  }
+
+  /* Pinned Prev & Next Circular Arrows on the Sides of the Photo */
+  .mobile-side-nav {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0.75rem;
+    height: min(75vw, 380px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 6;
+  }
+
+  .mobile-side-arrow {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 0;
+    background-color: rgba(10, 25, 36, 0.72);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: var(--nt-text-on-dark);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    cursor: pointer;
+    transition:
+      background-color var(--nt-dur-fast) var(--nt-ease),
+      color var(--nt-dur-fast) var(--nt-ease),
+      transform var(--nt-dur-fast) var(--nt-ease);
+  }
+
+  @media (hover: hover) {
+    .mobile-side-arrow:hover {
+      background-color: var(--nt-bg-main);
+      color: var(--nt-navy);
+    }
+  }
+
+  .mobile-side-arrow:active {
+    transform: scale(0.92);
+  }
+
+  .stage-actions {
+    display: block;
+  }
+
+  .panel-cta {
+    width: 100%;
+    min-height: 46px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .panels-viewport {
+    margin-inline: 0;
+    width: 100%;
+  }
+
+  .stage-content {
+    padding: 1.5rem 1.75rem 1.85rem;
+  }
+
+  .stage-mobile-dashes {
+    inset-block-start: calc(min(75vw, 380px) + 1.5rem);
+    inset-inline-end: 1.75rem;
+  }
+
+  .mobile-side-arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .panel-cta {
+    width: auto;
   }
 }
 
@@ -453,25 +694,13 @@
   .industries-inner {
     padding-block: var(--nt-section-py-mobile);
   }
-
-  .stage-actions {
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-
-  .stage-cta {
-    flex: 1;
-  }
-
-  .stage-arrow {
-    width: 44px;
-    height: 44px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .panels-deck,
   .industry-panel,
-  .panel-img {
+  .panel-img,
+  .dot-glider {
     transition: none;
   }
 }

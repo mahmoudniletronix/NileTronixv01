@@ -27,15 +27,17 @@ export class NtMagneticDirective implements AfterViewInit, OnDestroy {
 
   private cachedRect: DOMRect | null = null;
   private rafId: number | null = null;
+  private resetTimer: ReturnType<typeof setTimeout> | null = null;
   private targetX = 0;
   private targetY = 0;
   private prevTransition = '';
 
   private readonly onPointerEnter = () => {
+    this.clearResetTimer();
     const el = this.elRef.nativeElement;
     this.cachedRect = el.getBoundingClientRect();
     el.style.willChange = 'transform';
-    el.style.transition = 'transform 140ms cubic-bezier(0.22, 1, 0.36, 1)';
+    el.style.transition = this.composeTransformTransition('transform 140ms cubic-bezier(0.22, 1, 0.36, 1)');
   };
 
   private readonly onPointerMove = (e: PointerEvent) => {
@@ -62,9 +64,15 @@ export class NtMagneticDirective implements AfterViewInit, OnDestroy {
     }
     this.cachedRect = null;
     const el = this.elRef.nativeElement;
-    el.style.transition = this.prevTransition || 'transform 360ms cubic-bezier(0.22, 1, 0.36, 1)';
+    el.style.transition = this.composeTransformTransition('transform 360ms cubic-bezier(0.22, 1, 0.36, 1)');
     el.style.transform = '';
     el.style.willChange = '';
+
+    this.clearResetTimer();
+    this.resetTimer = setTimeout(() => {
+      this.resetTimer = null;
+      el.style.transition = this.prevTransition;
+    }, 380);
   };
 
   ngAfterViewInit(): void {
@@ -81,6 +89,7 @@ export class NtMagneticDirective implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     if (!this.isBrowser) return;
+    this.clearResetTimer();
     if (this.rafId !== null) {
       cancelAnimationFrame(this.rafId);
       this.rafId = null;
@@ -90,7 +99,27 @@ export class NtMagneticDirective implements AfterViewInit, OnDestroy {
     el.removeEventListener('pointermove', this.onPointerMove);
     el.removeEventListener('pointerleave', this.onPointerLeave);
     el.style.transform = '';
+    el.style.transition = this.prevTransition;
     el.style.willChange = '';
+  }
+
+  private composeTransformTransition(transformRule: string): string {
+    const computed = window.getComputedStyle(this.elRef.nativeElement).transition;
+    if (!computed || computed === 'none' || computed === 'all 0s ease 0s') {
+      return transformRule;
+    }
+    const others = computed
+      .split(',')
+      .map((part) => part.trim())
+      .filter((part) => part.length > 0 && !part.startsWith('transform'));
+    return others.length ? `${others.join(', ')}, ${transformRule}` : transformRule;
+  }
+
+  private clearResetTimer(): void {
+    if (this.resetTimer !== null) {
+      clearTimeout(this.resetTimer);
+      this.resetTimer = null;
+    }
   }
 
   private shouldDisable(): boolean {

@@ -86,7 +86,7 @@ import { CAMERA_PRESETS, CameraPresetId } from '../../models/camera-preset.model
           [attr.title]="t(copy.resetView)"
           (click)="resetClicked.emit()"
         >
-          <app-nt-icon name="rotate" [size]="15" />
+          <app-nt-icon name="reset" [size]="15" />
         </button>
 
         <button
@@ -116,8 +116,10 @@ import { CAMERA_PRESETS, CameraPresetId } from '../../models/camera-preset.model
       gap: 0.35rem;
       max-width: 100%;
       padding: 0.3rem 0.4rem;
-      background-color: var(--nt-bg-main);
-      border: 1px solid var(--nt-border);
+      background-color: rgba(255, 255, 255, 0.92);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 0;
       border-radius: var(--nt-radius-md);
       box-shadow: var(--nt-shadow-sm);
     }

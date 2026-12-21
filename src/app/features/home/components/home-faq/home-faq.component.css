@@ -7,7 +7,6 @@
 
 .faq-section {
   background-color: var(--nt-surface-soft);
-  border-block: 1px solid var(--nt-border);
   padding-block: var(--nt-section-py);
   color: var(--nt-text-primary);
   overflow-x: clip;

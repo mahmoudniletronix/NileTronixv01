@@ -1,20 +1,18 @@
 <section class="hero" [attr.aria-label]="content().hero.regionLabel">
   <!-- Desktop Seamless Background Visual Layer -->
-  @if (isDesktop()) {
-    <div class="hero-media-desktop" aria-hidden="true">
-      <img
-        class="hero-image-bg"
-        src="images/hero-lobby-desktop.webp"
-        alt=""
-        width="1024"
-        height="576"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
-      <div class="hero-scrim"></div>
-    </div>
-  }
+  <div class="hero-media-desktop" aria-hidden="true">
+    <img
+      class="hero-image-bg"
+      src="images/hero-lobby-desktop.webp"
+      alt=""
+      width="1024"
+      height="576"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="hero-scrim"></div>
+  </div>
 
   <div class="site-container hero-grid">
     <div class="hero-content">
@@ -84,19 +82,17 @@
   </div>
 
   <!-- Mobile / Tablet Full-Bleed Seamless Visual Layer (Vertical counterpart to Desktop's right-side blend) -->
-  @if (!isDesktop()) {
-    <figure class="hero-media-mobile">
-      <img
-        class="hero-image-inline"
-        src="images/hero-lobby-desktop.webp"
-        [alt]="content().hero.imageAlt"
-        width="1024"
-        height="576"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
-      <div class="hero-mobile-scrim" aria-hidden="true"></div>
-    </figure>
-  }
+  <figure class="hero-media-mobile">
+    <img
+      class="hero-image-inline"
+      src="images/hero-lobby-desktop.webp"
+      [alt]="content().hero.imageAlt"
+      width="1024"
+      height="576"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="hero-mobile-scrim" aria-hidden="true"></div>
+  </figure>
 </section>

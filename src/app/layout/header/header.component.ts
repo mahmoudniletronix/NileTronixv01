@@ -1,4 +1,4 @@
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, Location, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -21,7 +21,14 @@ import { LanguageService } from '../../core/i18n/language.service';
 import { NtMagneticDirective } from '../../shared/directives/nt-magnetic.directive';
 import { NtIconComponent } from '../../shared/ui/nt-icon.component';
 
-export type NavSectionId = 'home' | 'solutions' | 'industries' | 'hardware' | 'references' | 'contact';
+export type NavSectionId =
+  | 'home'
+  | 'solutions'
+  | 'industries'
+  | 'hardware'
+  | 'references'
+  | 'news'
+  | 'contact';
 
 @Component({
   selector: 'app-header',
@@ -32,6 +39,7 @@ export type NavSectionId = 'home' | 'solutions' | 'industries' | 'hardware' | 'r
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   private readonly document = inject(DOCUMENT);
+  private readonly location = inject(Location);
   private readonly hostRef = inject(ElementRef<HTMLElement>);
   private readonly router = inject(Router);
   private readonly ngZone = inject(NgZone);
@@ -164,7 +172,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (hasDarkHero !== this.hasDarkHeroRoute()) {
       this.hasDarkHeroRoute.set(hasDarkHero);
     }
-    if (!isHome && !cleanPath.startsWith('/solutions/') && this.activeSection() !== null) {
+    if (cleanPath === '/news' || cleanPath.startsWith('/news/')) {
+      if (this.activeSection() !== 'news') {
+        this.activeSection.set('news');
+      }
+    } else if (!isHome && !cleanPath.startsWith('/solutions/') && this.activeSection() !== null) {
       this.activeSection.set(null);
     }
   }
@@ -189,6 +201,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
     if (currentUrl.startsWith('/solutions/')) {
       nextSection = 'solutions';
+    } else if (currentUrl === '/news' || currentUrl.startsWith('/news/')) {
+      nextSection = 'news';
     } else if (this.isHomeRoute()) {
       nextSection = 'home';
       const activationLine = 190;
@@ -213,7 +227,19 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
+  protected sectionHref(fragment?: string): string {
+    const homePath = this.lang.localizePath('/');
+    const external = this.location.prepareExternalUrl(homePath);
+    return fragment ? `${external}#${fragment}` : external;
+  }
+
   protected navigateToSection(section: NavSectionId, event?: Event): void {
+    if (event instanceof MouseEvent) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+    }
+
     event?.preventDefault();
     this.onNavigate();
     this.activeSection.set(section);
@@ -222,9 +248,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
     const homePath = this.lang.localizePath('/');
     const currentPath = (this.router.url.split(/[?#]/)[0] || '/').replace(/\/+$/, '') || '/';
-    if (currentPath !== homePath) {
-      this.router.navigate([homePath]).then(() => {
-        setTimeout(() => this.smoothScrollTo(section), 60);
+    if (!this.isHomeRoute() || currentPath !== homePath) {
+      void this.router.navigate([homePath]).then(() => {
+        this.smoothScrollTo(section);
       });
       return;
     }
@@ -241,7 +267,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
     const scrollOffset = section === 'solutions' && !isMobile ? -76 : isMobile ? -84 : -82;
 
-    this.smoothScroll.scrollToElement(section, {
+    this.smoothScroll.scrollToSectionReliably(section, {
       offset: scrollOffset,
       duration: 0.95,
     });

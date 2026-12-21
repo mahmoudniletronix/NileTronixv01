@@ -99,12 +99,6 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
     return shots[this.activeShotIndex()] ?? shots[0];
   });
 
-  protected readonly formattedCounter = computed<string>(() => {
-    const current = String(this.activeIndex() + 1).padStart(2, '0');
-    const total = String(this.solutions.length).padStart(2, '0');
-    return `${current} / ${total}`;
-  });
-
   protected readonly dragProgress = computed<number>(() =>
     Math.min(1, Math.abs(this.deckDragX()) / 130),
   );
@@ -196,6 +190,15 @@ export class SolutionsShowcaseComponent implements AfterViewInit, OnDestroy {
     const full = this.t(caption);
     const sep = full.indexOf(' — ');
     return sep > 0 ? full.slice(sep + 3) : '';
+  }
+
+  protected onChapterKeydown(index: number, event: KeyboardEvent): void {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('a, button')) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.selectIndex(index);
+    }
   }
 
   protected selectIndex(index: number): void {

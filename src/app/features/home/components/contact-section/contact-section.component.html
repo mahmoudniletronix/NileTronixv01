@@ -149,8 +149,17 @@
         <div class="map-frame" [class.is-map-active]="mapActive()" (mouseleave)="deactivateMap()">
           <div
             class="map-viewport"
-            [attr.data-lenis-prevent]="mapActive() ? '' : null"
+            [attr.role]="mapActive() ? null : 'button'"
+            [attr.tabindex]="mapActive() ? null : 0"
+            [attr.aria-label]="
+              mapActive()
+                ? null
+                : lang() === 'ar'
+                  ? 'اضغط للتفاعل مع الخريطة'
+                  : 'Click to interact with map'
+            "
             (click)="activateMap()"
+            (keydown)="onMapKeydown($event)"
           >
             @if (mapReady()) {
               <iframe
@@ -201,39 +210,55 @@
               {{ lang() === 'ar' ? 'تم استلام طلبك بنجاح' : 'Inquiry Received' }}
             </h3>
             <p class="success-desc">
-              @if (sendFailed()) {
-                @if (lang() === 'ar') {
-                  تعذّر إرسال الطلب تلقائياً. من فضلك أرسله عبر البريد بالزر بالأسفل أو تواصل معنا
-                  على واتساب.
-                } @else {
-                  We couldn't send your request automatically. Please send it by email using the
-                  button below, or reach us on WhatsApp.
-                }
+              @if (lang() === 'ar') {
+                شكراً لتواصلك مع نايلترونيكس. سيقوم أحد مهندسي الحلول بمراجعة طلبك والتواصل معك
+                قريباً.
               } @else {
-                @if (lang() === 'ar') {
-                  شكراً لتواصلك مع نايلترونيكس. سيقوم أحد مهندسي الحلول بمراجعة طلبك والتواصل معك
-                  قريباً.
-                } @else {
-                  Thank you for contacting Niletronix. One of our solutions engineers will review
-                  your inquiry and follow up shortly.
-                }
+                Thank you for contacting Niletronix. One of our solutions engineers will review
+                your inquiry and follow up shortly.
               }
             </p>
             <div class="success-actions">
-              @if (sendFailed()) {
-                <a class="submit-btn" [href]="submittedMailtoHref()">
-                  <app-nt-icon name="mail" [size]="15" />
-                  <span>{{
-                    lang() === 'ar'
-                      ? 'إرسال عبر البريد إلى ' + companyEmail
-                      : 'Send via Email to ' + companyEmail
-                  }}</span>
-                </a>
-              }
               <button type="button" class="reset-btn" (click)="resetForm()">
                 <app-nt-icon name="rotate" [size]="14" />
                 <span>{{ lang() === 'ar' ? 'إرسال طلب جديد' : 'Send Another Inquiry' }}</span>
               </button>
+            </div>
+          </div>
+        } @else if (sendFailed()) {
+          <div class="form-success form-failure" role="alert">
+            <span class="failure-icon" aria-hidden="true">
+              <app-nt-icon name="alert-circle" [size]="42" [strokeWidth]="1.5" />
+            </span>
+            <h3 class="success-title">
+              {{ lang() === 'ar' ? 'تعذّر الإرسال التلقائي' : 'Automatic Delivery Unavailable' }}
+            </h3>
+            <p class="success-desc">
+              @if (lang() === 'ar') {
+                تعذّر إرسال الطلب تلقائياً في الوقت الحالي. يمكنك المحاولة مرة أخرى أو إرساله
+                مباشرة عبر البريد الإلكتروني أو واتساب مع الاحتفاظ ببياناتك.
+              } @else {
+                We couldn't deliver your request automatically right now. You can retry without
+                losing your details, or send it directly via email or WhatsApp.
+              }
+            </p>
+            <div class="success-actions">
+              <button type="button" class="submit-btn" (click)="retryForm()">
+                <app-nt-icon name="rotate" [size]="15" />
+                <span>{{ lang() === 'ar' ? 'تعديل أو إعادة المحاولة' : 'Edit & Try Again' }}</span>
+              </button>
+              <a class="wa-direct-btn" [href]="formWhatsAppHref()" target="_blank" rel="noopener noreferrer">
+                <app-nt-icon name="whatsapp" [size]="17" />
+                <span>{{ lang() === 'ar' ? 'إرسال عبر واتساب' : 'Send via WhatsApp' }}</span>
+              </a>
+              <a class="reset-btn" [href]="submittedMailtoHref()">
+                <app-nt-icon name="mail" [size]="14" />
+                <span>{{
+                  lang() === 'ar'
+                    ? 'إرسال عبر البريد إلى ' + companyEmail
+                    : 'Send via Email to ' + companyEmail
+                }}</span>
+              </a>
             </div>
           </div>
         } @else {
@@ -278,10 +303,10 @@
 
             <!-- Solution Topic Selector -->
             <div class="topic-group">
-              <span class="field-label">
+              <span id="nt-topic-label" class="field-label">
                 {{ lang() === 'ar' ? 'الحل أو النظام المطلوب' : 'Solution of Interest' }}
               </span>
-              <div class="topic-pills" role="group">
+              <div class="topic-pills" role="group" aria-labelledby="nt-topic-label">
                 @for (topic of topics; track topic.id) {
                   <button
                     type="button"
@@ -306,13 +331,17 @@
                   <input
                     id="nt-full-name"
                     type="text"
+                    autocomplete="name"
                     formControlName="fullName"
                     [attr.aria-invalid]="hasError('fullName')"
+                    [attr.aria-describedby]="hasError('fullName') ? 'nt-full-name-error' : null"
                     [placeholder]="lang() === 'ar' ? 'الاسم بالكامل' : 'e.g. Ahmed Hassan'"
                   />
                 </div>
                 @if (hasError('fullName')) {
-                  <p class="field-error" role="alert">{{ getErrorMessage('fullName') }}</p>
+                  <p id="nt-full-name-error" class="field-error" role="alert">
+                    {{ getErrorMessage('fullName') }}
+                  </p>
                 }
               </div>
 
@@ -324,15 +353,19 @@
                   <input
                     id="nt-org"
                     type="text"
+                    autocomplete="organization"
                     formControlName="organization"
                     [attr.aria-invalid]="hasError('organization')"
+                    [attr.aria-describedby]="hasError('organization') ? 'nt-org-error' : null"
                     [placeholder]="
                       lang() === 'ar' ? 'اسم المستشفى أو الشركة' : 'Hospital, Bank, or Enterprise'
                     "
                   />
                 </div>
                 @if (hasError('organization')) {
-                  <p class="field-error" role="alert">{{ getErrorMessage('organization') }}</p>
+                  <p id="nt-org-error" class="field-error" role="alert">
+                    {{ getErrorMessage('organization') }}
+                  </p>
                 }
               </div>
             </div>
@@ -345,14 +378,20 @@
                 <div class="input-wrap" [class.has-error]="hasError('email')">
                   <input
                     id="nt-email"
+                    class="ltr-field-input"
                     type="email"
+                    dir="ltr"
+                    autocomplete="email"
                     formControlName="email"
                     [attr.aria-invalid]="hasError('email')"
+                    [attr.aria-describedby]="hasError('email') ? 'nt-email-error' : null"
                     placeholder="name@company.com"
                   />
                 </div>
                 @if (hasError('email')) {
-                  <p class="field-error" role="alert">{{ getErrorMessage('email') }}</p>
+                  <p id="nt-email-error" class="field-error" role="alert">
+                    {{ getErrorMessage('email') }}
+                  </p>
                 }
               </div>
 
@@ -363,14 +402,20 @@
                 <div class="input-wrap" [class.has-error]="hasError('phone')">
                   <input
                     id="nt-phone"
+                    class="ltr-field-input"
                     type="tel"
+                    dir="ltr"
+                    autocomplete="tel"
                     formControlName="phone"
                     [attr.aria-invalid]="hasError('phone')"
+                    [attr.aria-describedby]="hasError('phone') ? 'nt-phone-error' : null"
                     placeholder="+20 1XX XXX XXXX"
                   />
                 </div>
                 @if (hasError('phone')) {
-                  <p class="field-error" role="alert">{{ getErrorMessage('phone') }}</p>
+                  <p id="nt-phone-error" class="field-error" role="alert">
+                    {{ getErrorMessage('phone') }}
+                  </p>
                 }
               </div>
             </div>
@@ -384,6 +429,7 @@
                 class="textarea-input"
                 [class.has-error]="hasError('message')"
                 [attr.aria-invalid]="hasError('message')"
+                [attr.aria-describedby]="hasError('message') ? 'nt-message-error' : null"
                 rows="4"
                 formControlName="message"
                 [placeholder]="
@@ -393,7 +439,9 @@
                 "
               ></textarea>
               @if (hasError('message')) {
-                <p class="field-error" role="alert">{{ getErrorMessage('message') }}</p>
+                <p id="nt-message-error" class="field-error" role="alert">
+                  {{ getErrorMessage('message') }}
+                </p>
               }
             </div>
 

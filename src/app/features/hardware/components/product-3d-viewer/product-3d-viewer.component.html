@@ -36,13 +36,14 @@
         </button>
         <button
           type="button"
-          class="mode-btn"
+          class="mode-btn mode-btn-3d"
           [class.is-active]="viewMode() === '3d'"
           [attr.aria-pressed]="viewMode() === '3d'"
           (click)="setViewMode('3d')"
         >
           <app-nt-icon name="cube" [size]="14" />
           <span>{{ t(copy.interactiveModeLabel) }}</span>
+          <span class="mode-live-dot" aria-hidden="true"></span>
         </button>
       </div>
     }
@@ -87,6 +88,17 @@
     >
       <span class="hint-desktop">{{ t(copy.dragHintDesktop) }}</span>
       <span class="hint-mobile">{{ t(copy.dragHintMobile) }}</span>
+    </div>
+  }
+
+  <!-- Subtle Borderless 3D Launch Prompt in Photo Mode -->
+  @if (viewMode() === 'photo' && viewerState() !== 'webgl-unavailable') {
+    <div class="studio-launch-wrap">
+      <button type="button" class="studio-launch-cue" (click)="setViewMode('3d')">
+        <app-nt-icon name="cube" [size]="13" />
+        <span>{{ t(copy.explore3dCta) }}</span>
+        <app-nt-icon name="arrow-right" class="cue-arrow nt-dir-icon" [size]="12" />
+      </button>
     </div>
   }
 

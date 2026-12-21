@@ -34,9 +34,13 @@
           <article
             #chapterEl
             class="story-chapter"
+            role="button"
+            tabindex="0"
             [class.is-active]="isActive"
+            [attr.aria-expanded]="isActive"
             [attr.aria-current]="isActive ? 'true' : null"
             (click)="selectIndex(idx)"
+            (keydown)="onChapterKeydown(idx, $event)"
           >
             <div class="chapter-head">
               <span class="chapter-cat">{{ t(item.navLabel) }}</span>
@@ -64,7 +68,7 @@
                     [queryParams]="{
                       intent: 'demo',
                       topic: topicFor(item.slug),
-                      product: item.productCode.en,
+                      product: t(item.productCode),
                     }"
                     (click)="requestDemo(item, $event)"
                   >
@@ -92,8 +96,8 @@
                 class="visual-img"
                 [src]="prev.src"
                 alt=""
-                [width]="prev.width"
-                [height]="prev.height"
+                [attr.width]="prev.width"
+                [attr.height]="prev.height"
                 decoding="async"
               />
             </figure>
@@ -105,8 +109,8 @@
               class="visual-img"
               [src]="activeShot().src"
               [alt]="t(activeShot().alt)"
-              [width]="activeShot().width"
-              [height]="activeShot().height"
+              [attr.width]="activeShot().width"
+              [attr.height]="activeShot().height"
               loading="lazy"
               decoding="async"
             />
@@ -162,7 +166,7 @@
 
         <!-- Mobile & Tablet (< 1024px): 3-Item Center-Focus Depth Stage -->
         <div class="mobile-deck-shell">
-          <!-- Quick Index Strip + Counter -->
+          <!-- Quick Index Strip -->
           <div class="deck-index-bar">
             <div class="deck-tabs" role="tablist" [attr.aria-label]="t(copy.tablistLabel)">
               @for (item of solutions; track item.slug; let idx = $index) {
@@ -179,7 +183,6 @@
                 </button>
               }
             </div>
-            <span class="deck-counter" aria-live="polite">{{ formattedCounter() }}</span>
           </div>
 
           <!-- 3-Item Depth Stage (Active Front Center + Prev & Next Behind) -->
@@ -233,8 +236,8 @@
                       [attr.data-mobile-active-img]="isActive ? 'true' : null"
                       [src]="isActive ? activeShot().src : item.screenshots[0].src"
                       [alt]="t(isActive ? activeShot().alt : item.screenshots[0].alt)"
-                      [width]="isActive ? activeShot().width : item.screenshots[0].width"
-                      [height]="isActive ? activeShot().height : item.screenshots[0].height"
+                      [attr.width]="isActive ? activeShot().width : item.screenshots[0].width"
+                      [attr.height]="isActive ? activeShot().height : item.screenshots[0].height"
                       [attr.loading]="isActive || isSide ? 'eager' : 'lazy'"
                       decoding="async"
                     />
@@ -294,7 +297,7 @@
                       [queryParams]="{
                         intent: 'demo',
                         topic: topicFor(item.slug),
-                        product: item.productCode.en,
+                        product: t(item.productCode),
                       }"
                       [attr.tabindex]="isActive ? null : -1"
                       (click)="requestDemo(item, $event)"
@@ -306,20 +309,38 @@
                 </div>
               </article>
             }
-          </div>
 
-          <!-- Unified Borderless Solution Navigation -->
-          <div class="deck-footer-controls">
+            <!-- Side Prev & Next Navigation Arrows -->
             <button
               type="button"
               class="deck-nav-btn deck-nav-prev"
               [attr.aria-label]="t(deckLabels.prevSolution)"
-              (click)="prevSolution()"
+              (touchstart)="$event.stopPropagation()"
+              (click)="$event.stopPropagation(); prevSolution()"
             >
-              <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="16" />
+              <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="17" />
             </button>
 
-            <div class="deck-progress" role="group" [attr.aria-label]="t(copy.tablistLabel)">
+            <button
+              type="button"
+              class="deck-nav-btn deck-nav-next"
+              [attr.aria-label]="t(deckLabels.nextSolution)"
+              (touchstart)="$event.stopPropagation()"
+              (click)="$event.stopPropagation(); nextSolution()"
+            >
+              <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="17" />
+            </button>
+          </div>
+
+          <!-- Centered Solution Pagination Dots -->
+          <div class="deck-footer-controls">
+            <div
+              class="deck-progress"
+              role="group"
+              [style.--active-idx]="activeIndex()"
+              [attr.aria-label]="t(copy.tablistLabel)"
+            >
+              <span class="deck-dot-glider" aria-hidden="true"></span>
               @for (item of solutions; track item.slug; let idx = $index) {
                 <button
                   type="button"
@@ -333,15 +354,6 @@
                 </button>
               }
             </div>
-
-            <button
-              type="button"
-              class="deck-nav-btn deck-nav-next"
-              [attr.aria-label]="t(deckLabels.nextSolution)"
-              (click)="nextSolution()"
-            >
-              <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="16" />
-            </button>
           </div>
         </div>
       </div>

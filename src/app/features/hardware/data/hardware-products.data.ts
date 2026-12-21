@@ -78,6 +78,10 @@ export const HARDWARE_STUDIO_COPY: HardwareStudioCopy = {
     en: 'Photo',
     ar: 'صورة',
   },
+  explore3dCta: {
+    en: 'Interact in 360° 3D',
+    ar: 'استعرض المجسّم ثلاثي الأبعاد',
+  },
 };
 
 const HARDWARE_3D_CONFIG_MAP: Readonly<Record<string, Hardware3DConfig>> = {

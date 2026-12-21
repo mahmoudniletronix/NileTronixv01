@@ -113,7 +113,7 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
       },
       {
         label: { en: 'Data Requests', ar: 'طلبات التعديل والحذف' },
-        value: { en: 'Info@niletronix.com', ar: 'Info@niletronix.com' },
+        value: { en: 'info@niletronix.com', ar: 'info@niletronix.com' },
         isEmail: true,
       },
     ],
@@ -155,8 +155,8 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
           ar: 'تحكم كامل وحذف فوري عند الطلب',
         },
         summary: {
-          en: 'Email Info@niletronix.com at any time to review, update, or permanently remove your organization’s inquiry records.',
-          ar: 'يمكنك مراسلة Info@niletronix.com في أي وقت لمراجعة بيانات مؤسستك أو تعديلها أو حذفها نهائياً.',
+          en: 'Email info@niletronix.com at any time to review, update, or permanently remove your organization’s inquiry records.',
+          ar: 'يمكنك مراسلة info@niletronix.com في أي وقت لمراجعة بيانات مؤسستك أو تعديلها أو حذفها نهائياً.',
         },
       },
     ],
@@ -238,8 +238,8 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
             ar: 'نحتفظ ببيانات الاستفسارات للمدة اللازمة فقط للرد على طلبكم، أو متابعة التقييمات الهندسية الجارية، أو الوفاء بالالتزامات التعاقدية والقانونية ذات الصلة.',
           },
           {
-            en: 'To review, update, correct, or remove any inquiry information submitted by your organization, write to Info@niletronix.com and our team will process your request promptly.',
-            ar: 'لمراجعة أو تعديل أو حذف أي بيانات تواصل خاصة بمؤسستكم، يرجى مراسلتنا مباشرة على Info@niletronix.com وسيتولى فريقنا تنفيذ طلبكم في أقرب وقت.',
+            en: 'To review, update, correct, or remove any inquiry information submitted by your organization, write to info@niletronix.com and our team will process your request promptly.',
+            ar: 'لمراجعة أو تعديل أو حذف أي بيانات تواصل خاصة بمؤسستكم، يرجى مراسلتنا مباشرة على info@niletronix.com وسيتولى فريقنا تنفيذ طلبكم في أقرب وقت.',
           },
         ],
       },
@@ -299,8 +299,8 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
               ar: 'فرق الهندسة وما قبل البيع المخوّلة فقط',
             },
             {
-              en: 'Updated or deleted upon request via Info@niletronix.com',
-              ar: 'تعديل أو حذف فوري عند الطلب عبر Info@niletronix.com',
+              en: 'Updated or deleted upon request via info@niletronix.com',
+              ar: 'تعديل أو حذف فوري عند الطلب عبر info@niletronix.com',
             },
           ],
         },
@@ -456,7 +456,7 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
       },
       {
         label: { en: 'Permissions', ar: 'التصاريح والاستفسارات' },
-        value: { en: 'Info@niletronix.com', ar: 'Info@niletronix.com' },
+        value: { en: 'info@niletronix.com', ar: 'info@niletronix.com' },
         isEmail: true,
       },
     ],
@@ -595,8 +595,8 @@ export const LEGAL_DOCUMENTS: Readonly<Record<LegalDocType, LegalDocumentData>> 
             ar: 'تحتفظ نايلترونيكس بحق تحديث محتوى الموقع وقائمة المنتجات وهذه الشروط والأحكام مع تطور الأنظمة والخدمات، ويُعد استمرار استخدام الموقع بعد النشر موافقةً على النسخة المحدثة.',
           },
           {
-            en: 'For written permissions, brand usage requests, or contractual clarifications, contact our team directly at Info@niletronix.com.',
-            ar: 'للحصول على التصاريح الكتابية أو طلبات استخدام العلامة التجارية أو أي توضيحات تعاقدية، يرجى مراسلتنا رسمياً عبر Info@niletronix.com.',
+            en: 'For written permissions, brand usage requests, or contractual clarifications, contact our team directly at info@niletronix.com.',
+            ar: 'للحصول على التصاريح الكتابية أو طلبات استخدام العلامة التجارية أو أي توضيحات تعاقدية، يرجى مراسلتنا رسمياً عبر info@niletronix.com.',
           },
         ],
       },

@@ -68,8 +68,15 @@ import { NtIconComponent } from '../../shared/ui/nt-icon.component';
       .wa-fab {
         inset-block-end: calc(1.15rem + env(safe-area-inset-bottom, 0px));
         inset-inline-start: 0.85rem;
-        padding: 0 0.9rem;
-        font-size: 0.84375rem;
+        width: 44px;
+        height: 44px;
+        min-height: 44px;
+        padding: 0;
+        justify-content: center;
+      }
+
+      .wa-fab-label {
+        display: none;
       }
 
       :host-context(body.nt-scroll-locked) .wa-fab {

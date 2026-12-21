@@ -332,4 +332,346 @@ export class ScrollChoreographyService {
       ctx.revert();
     };
   }
+
+  /**
+   * Coordinates safe, GPU-composited GSAP entrance & scroll choreography for
+   * the News & Guides editorial listing page. Resting CSS always stays at
+   * opacity: 1 so SSR prerendering, reduced motion, and fast scroll never hide content.
+   */
+  async initNewsListAnimations(
+    scopeEl: HTMLElement,
+    isRtl: boolean,
+  ): Promise<(() => void) | null> {
+    if (
+      typeof window === 'undefined' ||
+      typeof window.matchMedia !== 'function' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return null;
+    }
+
+    const { gsap, ScrollTrigger } = await loadGsapWithScrollTrigger();
+    const dirSign = isRtl ? -1 : 1;
+
+    const ctx = gsap.context(() => {
+      // 1. Editorial Hero immediate entrance (Arabic-safe clipPath headline lift)
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      const eyebrow = scopeEl.querySelector('.hero-eyebrow');
+      const title = scopeEl.querySelector('.hero-title');
+      const lead = scopeEl.querySelector('.hero-lead');
+      const metricRows = scopeEl.querySelectorAll('.hero-metric-row');
+      const axisRule = scopeEl.querySelector('.hero-axis-rule');
+      const filterTabs = scopeEl.querySelectorAll('.filter-tab');
+
+      if (eyebrow) {
+        heroTl.fromTo(
+          eyebrow,
+          { opacity: 0.3, x: -12 * dirSign },
+          { opacity: 1, x: 0, duration: 0.48, clearProps: 'transform,opacity' },
+          0,
+        );
+      }
+
+      if (title) {
+        heroTl.fromTo(
+          title,
+          { opacity: 0.35, y: 20, clipPath: 'inset(0 0 100% 0)' },
+          {
+            opacity: 1,
+            y: 0,
+            clipPath: 'inset(0 0 0% 0)',
+            duration: 0.68,
+            ease: 'power4.out',
+            clearProps: 'clipPath,transform,opacity',
+          },
+          0.04,
+        );
+      }
+
+      if (lead) {
+        heroTl.fromTo(
+          lead,
+          { opacity: 0.35, y: 14 },
+          { opacity: 1, y: 0, duration: 0.54, clearProps: 'transform,opacity' },
+          0.12,
+        );
+      }
+
+      if (metricRows.length) {
+        heroTl.fromTo(
+          metricRows,
+          { opacity: 0.35, x: 10 * dirSign },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.44,
+            stagger: 0.06,
+            clearProps: 'transform,opacity',
+          },
+          0.14,
+        );
+      }
+
+      if (axisRule) {
+        heroTl.fromTo(
+          axisRule,
+          { scaleX: 0, transformOrigin: isRtl ? 'right center' : 'left center' },
+          { scaleX: 1, duration: 0.72, ease: 'power3.out', clearProps: 'transform' },
+          0.16,
+        );
+      }
+
+      if (filterTabs.length) {
+        heroTl.fromTo(
+          filterTabs,
+          { opacity: 0.4, y: 8 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.38,
+            stagger: 0.035,
+            clearProps: 'transform,opacity',
+          },
+          0.2,
+        );
+      }
+
+      // 2. Interactive Split Dispatch Reveal (Index Ledger + Sticky Live Preview Stage)
+      const rows = scopeEl.querySelectorAll<HTMLElement>('.news-row');
+      const previewStage = scopeEl.querySelector<HTMLElement>('.dispatch-preview');
+
+      if (rows.length) {
+        heroTl.fromTo(
+          rows,
+          { opacity: 0.35, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.42,
+            stagger: 0.045,
+            clearProps: 'transform,opacity',
+          },
+          0.16,
+        );
+      }
+
+      if (previewStage) {
+        heroTl.fromTo(
+          previewStage,
+          { opacity: 0.4, y: 14 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.56,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          },
+          0.18,
+        );
+      }
+
+      // 3. Closing CTA Band Reveal
+      const closingBand = scopeEl.querySelector<HTMLElement>('.closing-cta');
+      if (closingBand) {
+        ScrollTrigger.create({
+          trigger: closingBand,
+          start: 'top 88%',
+          once: true,
+          onEnter: () => {
+            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+            const copy = closingBand.querySelector('.closing-copy');
+            const actions = closingBand.querySelector('.closing-actions');
+
+            if (copy) {
+              tl.fromTo(
+                copy,
+                { opacity: 0.35, y: 18 },
+                { opacity: 1, y: 0, duration: 0.56, clearProps: 'transform,opacity' },
+                0,
+              );
+            }
+
+            if (actions) {
+              tl.fromTo(
+                actions,
+                { opacity: 0.35, y: 14 },
+                { opacity: 1, y: 0, duration: 0.5, clearProps: 'transform,opacity' },
+                0.1,
+              );
+            }
+          },
+        });
+      }
+    }, scopeEl);
+
+    ScrollTrigger.refresh();
+
+    return () => {
+      ctx.revert();
+    };
+  }
+
+  /**
+   * Coordinates safe, GPU-composited GSAP entrance & scroll choreography for
+   * News Article detail pages. Resting CSS always stays at opacity: 1.
+   */
+  async initNewsArticleAnimations(
+    scopeEl: HTMLElement,
+    isRtl: boolean,
+  ): Promise<(() => void) | null> {
+    if (
+      typeof window === 'undefined' ||
+      typeof window.matchMedia !== 'function' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return null;
+    }
+
+    const { gsap, ScrollTrigger } = await loadGsapWithScrollTrigger();
+    const dirSign = isRtl ? -1 : 1;
+
+    const ctx = gsap.context(() => {
+      // 1. Header Editorial Entrance
+      const headerTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      const meta = scopeEl.querySelector('.article-meta');
+      const title = scopeEl.querySelector('.article-title');
+      const factRows = scopeEl.querySelectorAll('.fact-row');
+      const axisRule = scopeEl.querySelector('.article-axis-rule');
+      const cover = scopeEl.querySelector('.article-cover-figure');
+
+      if (meta) {
+        headerTl.fromTo(
+          meta,
+          { opacity: 0.35, x: -10 * dirSign },
+          { opacity: 1, x: 0, duration: 0.44, clearProps: 'transform,opacity' },
+          0,
+        );
+      }
+
+      if (title) {
+        headerTl.fromTo(
+          title,
+          { opacity: 0.35, y: 20, clipPath: 'inset(0 0 100% 0)' },
+          {
+            opacity: 1,
+            y: 0,
+            clipPath: 'inset(0 0 0% 0)',
+            duration: 0.68,
+            ease: 'power4.out',
+            clearProps: 'clipPath,transform,opacity',
+          },
+          0.04,
+        );
+      }
+
+      if (factRows.length) {
+        headerTl.fromTo(
+          factRows,
+          { opacity: 0.35, x: 10 * dirSign },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.42,
+            stagger: 0.055,
+            clearProps: 'transform,opacity',
+          },
+          0.12,
+        );
+      }
+
+      if (axisRule) {
+        headerTl.fromTo(
+          axisRule,
+          { scaleX: 0, transformOrigin: isRtl ? 'right center' : 'left center' },
+          { scaleX: 1, duration: 0.7, ease: 'power3.out', clearProps: 'transform' },
+          0.14,
+        );
+      }
+
+      if (cover) {
+        headerTl.fromTo(
+          cover,
+          { opacity: 0.72, y: 16, scale: 0.99 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.62, clearProps: 'transform,opacity' },
+          0.16,
+        );
+      }
+
+      // 2. Per-Section Subtle Scroll Reveal
+      const sections = scopeEl.querySelectorAll<HTMLElement>('.article-section');
+      sections.forEach((section) => {
+        ScrollTrigger.create({
+          trigger: section,
+          start: 'top 90%',
+          once: true,
+          onEnter: () => {
+            const heading = section.querySelector('.section-heading-wrap');
+            const figures = section.querySelectorAll('.article-figure');
+
+            if (heading) {
+              gsap.fromTo(
+                heading,
+                { opacity: 0.4, y: 14 },
+                { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', clearProps: 'transform,opacity' },
+              );
+            }
+
+            if (figures.length) {
+              gsap.fromTo(
+                figures,
+                { opacity: 0.65, y: 16 },
+                {
+                  opacity: 1,
+                  y: 0,
+                  duration: 0.56,
+                  stagger: 0.08,
+                  ease: 'power3.out',
+                  clearProps: 'transform,opacity',
+                },
+              );
+            }
+          },
+        });
+      });
+
+      // 3. Closing CTA Reveal
+      const closingBand = scopeEl.querySelector<HTMLElement>('.closing-cta');
+      if (closingBand) {
+        ScrollTrigger.create({
+          trigger: closingBand,
+          start: 'top 88%',
+          once: true,
+          onEnter: () => {
+            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+            const copy = closingBand.querySelector('.closing-copy');
+            const actions = closingBand.querySelector('.closing-actions');
+
+            if (copy) {
+              tl.fromTo(
+                copy,
+                { opacity: 0.35, y: 18 },
+                { opacity: 1, y: 0, duration: 0.54, clearProps: 'transform,opacity' },
+                0,
+              );
+            }
+
+            if (actions) {
+              tl.fromTo(
+                actions,
+                { opacity: 0.35, y: 14 },
+                { opacity: 1, y: 0, duration: 0.48, clearProps: 'transform,opacity' },
+                0.1,
+              );
+            }
+          },
+        });
+      }
+    }, scopeEl);
+
+    ScrollTrigger.refresh();
+
+    return () => {
+      ctx.revert();
+    };
+  }
 }

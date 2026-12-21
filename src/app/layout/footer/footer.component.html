@@ -1,32 +1,27 @@
 <footer #footerRoot class="site-footer">
   <div class="site-container footer-inner">
     <div class="footer-grid">
-      <!-- Brand Column (Seamless Dark-Mode Lockup — Zero White Sticker Box) -->
+      <!-- Brand Column (Full NileTronix Logo — Open Canvas, Zero Sticker Box) -->
       <div class="footer-brand">
         <a
           class="footer-brand-lockup"
           [routerLink]="route('/')"
-          [attr.aria-label]="content().brand.homeAriaLabel"
         >
-          <span class="brand-emblem-ring">
-            <img
-              class="brand-emblem"
-              src="images/niletronix-icon.png"
-              [alt]="content().brand.name"
-              width="40"
-              height="40"
-              loading="lazy"
-            />
-          </span>
-          <span class="brand-text-stack">
-            <span class="brand-wordmark">NILETRONIX</span>
-            <span class="brand-subline">
-              {{
-                lang() === 'ar'
-                  ? 'للحلول المتقدمة وتكامل الأنظمة'
-                  : 'Technology & Systems Integration'
-              }}
-            </span>
+          <img
+            class="footer-brand-logo"
+            src="images/niletronix-logo.png"
+            [alt]="content().brand.homeAriaLabel"
+            width="776"
+            height="193"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="brand-subline">
+            {{
+              lang() === 'ar'
+                ? 'للحلول المتقدمة وتكامل الأنظمة'
+                : 'Technology & Systems Integration'
+            }}
           </span>
         </a>
 
@@ -55,7 +50,7 @@
           </a>
           <a
             class="social-btn"
-            href="mailto:Info@niletronix.com"
+            href="mailto:info@niletronix.com"
             [attr.aria-label]="
               lang() === 'ar' ? 'راسلنا عبر البريد الإلكتروني' : 'Email Niletronix'
             "
@@ -140,6 +135,11 @@
             </a>
           </li>
           <li>
+            <a [routerLink]="route('/news')">
+              {{ lang() === 'ar' ? 'الأخبار' : 'News' }}
+            </a>
+          </li>
+          <li>
             <a [routerLink]="route('/')" fragment="contact">
               {{ lang() === 'ar' ? 'تواصل معنا' : 'Contact Us' }}
             </a>
@@ -159,15 +159,16 @@
             </a>
           </li>
           <li>
-            <a href="tel:+201276886116" dir="ltr">+20 127 688 6116</a>
+            <a class="footer-phone-link" href="tel:+201276886116" dir="ltr">+20 127 688 6116</a>
           </li>
           <li>
-            <a href="tel:+201029696777" dir="ltr">+20 102 969 6777</a>
-            <span aria-hidden="true"> · </span>
-            <a href="tel:+201060904382" dir="ltr">+20 106 090 4382</a>
+            <a class="footer-phone-link" href="tel:+201029696777" dir="ltr">+20 102 969 6777</a>
           </li>
           <li>
-            <a href="mailto:Info@niletronix.com">Info&#64;niletronix.com</a>
+            <a class="footer-phone-link" href="tel:+201060904382" dir="ltr">+20 106 090 4382</a>
+          </li>
+          <li>
+            <a href="mailto:info@niletronix.com" dir="ltr">info&#64;niletronix.com</a>
           </li>
           <li>
             <span>

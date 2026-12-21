@@ -8,22 +8,10 @@
     <!-- Brand -->
     <a
       class="brand-link"
-      href="#top"
+      [attr.href]="sectionHref()"
       [attr.aria-label]="content().brand.homeAriaLabel"
       (click)="navigateToSection('home', $event)"
     >
-      <span class="brand-dark-lockup" [attr.aria-hidden]="!isOverDarkHero()">
-        <img
-          class="brand-emblem"
-          src="images/niletronix-icon.png"
-          alt=""
-          width="32"
-          height="32"
-          loading="eager"
-          decoding="async"
-        />
-        <span class="brand-wordmark">NILETRONIX</span>
-      </span>
       <img
         class="brand-logo"
         src="images/niletronix-logo.png"
@@ -42,7 +30,7 @@
         <li>
           <a
             class="nav-link"
-            href="#top"
+            [attr.href]="sectionHref()"
             [class.is-active]="activeSection() === 'home'"
             (click)="navigateToSection('home', $event)"
           >
@@ -73,7 +61,7 @@
         <li>
           <a
             class="nav-link"
-            href="#industries"
+            [attr.href]="sectionHref('industries')"
             [class.is-active]="activeSection() === 'industries'"
             (click)="navigateToSection('industries', $event)"
           >
@@ -84,7 +72,7 @@
         <li>
           <a
             class="nav-link"
-            href="#hardware"
+            [attr.href]="sectionHref('hardware')"
             [class.is-active]="activeSection() === 'hardware'"
             (click)="navigateToSection('hardware', $event)"
           >
@@ -95,7 +83,7 @@
         <li>
           <a
             class="nav-link"
-            href="#references"
+            [attr.href]="sectionHref('references')"
             [class.is-active]="activeSection() === 'references'"
             (click)="navigateToSection('references', $event)"
           >
@@ -106,7 +94,18 @@
         <li>
           <a
             class="nav-link"
-            href="#contact"
+            [routerLink]="lang.localizePath('/news')"
+            [class.is-active]="activeSection() === 'news'"
+            (click)="onNavigate()"
+          >
+            {{ content().nav.news }}
+          </a>
+        </li>
+
+        <li>
+          <a
+            class="nav-link"
+            [attr.href]="sectionHref('contact')"
             [class.is-active]="activeSection() === 'contact'"
             (click)="navigateToSection('contact', $event)"
           >
@@ -133,7 +132,7 @@
             class="lang-option"
             [class.is-active]="lang.lang() === 'en'"
             [attr.aria-pressed]="lang.lang() === 'en'"
-            aria-label="English"
+            aria-label="EN — English"
             (click)="lang.setLanguage('en')"
           >
             EN
@@ -144,7 +143,7 @@
             class="lang-option lang-option-ar"
             [class.is-active]="lang.lang() === 'ar'"
             [attr.aria-pressed]="lang.lang() === 'ar'"
-            aria-label="العربية"
+            aria-label="عربي — العربية"
             (click)="lang.setLanguage('ar')"
           >
             عربي
@@ -156,7 +155,7 @@
         class="header-cta"
         appNtMagnetic
         [magneticMax]="3.5"
-        href="#contact"
+        [attr.href]="sectionHref('contact')"
         (click)="navigateToSection('contact', $event)"
       >
         <span>{{ content().nav.consultationCta }}</span>
@@ -205,7 +204,7 @@
           <p class="mega-subheading">{{ content().nav.megaMenuSubheading }}</p>
           <a
             class="mega-all-link"
-            href="#solutions"
+            [attr.href]="sectionHref('solutions')"
             (click)="navigateToSection('solutions', $event)"
           >
             <span>{{ content().nav.viewAllSolutions }}</span>
@@ -258,7 +257,7 @@
   <div class="drawer-header">
     <a
       class="brand-link"
-      href="#top"
+      [attr.href]="sectionHref()"
       [attr.aria-label]="content().brand.homeAriaLabel"
       (click)="navigateToSection('home', $event)"
     >
@@ -287,7 +286,7 @@
       <li class="drawer-item" style="--item-idx: 0">
         <a
           class="drawer-link"
-          href="#top"
+          [attr.href]="sectionHref()"
           [class.is-active]="activeSection() === 'home'"
           (click)="navigateToSection('home', $event)"
         >
@@ -324,7 +323,7 @@
             <li>
               <a
                 class="drawer-sublink drawer-sublink-all"
-                href="#solutions"
+                [attr.href]="sectionHref('solutions')"
                 [attr.tabindex]="mobileSolutionsOpen() ? 0 : -1"
                 (click)="navigateToSection('solutions', $event)"
               >
@@ -351,7 +350,7 @@
       <li class="drawer-item" style="--item-idx: 2">
         <a
           class="drawer-link"
-          href="#industries"
+          [attr.href]="sectionHref('industries')"
           [class.is-active]="activeSection() === 'industries'"
           (click)="navigateToSection('industries', $event)"
         >
@@ -363,7 +362,7 @@
       <li class="drawer-item" style="--item-idx: 3">
         <a
           class="drawer-link"
-          href="#hardware"
+          [attr.href]="sectionHref('hardware')"
           [class.is-active]="activeSection() === 'hardware'"
           (click)="navigateToSection('hardware', $event)"
         >
@@ -375,7 +374,7 @@
       <li class="drawer-item" style="--item-idx: 4">
         <a
           class="drawer-link"
-          href="#references"
+          [attr.href]="sectionHref('references')"
           [class.is-active]="activeSection() === 'references'"
           (click)="navigateToSection('references', $event)"
         >
@@ -387,7 +386,19 @@
       <li class="drawer-item" style="--item-idx: 5">
         <a
           class="drawer-link"
-          href="#contact"
+          [routerLink]="lang.localizePath('/news')"
+          [class.is-active]="activeSection() === 'news'"
+          (click)="onNavigate()"
+        >
+          <span>{{ content().nav.news }}</span>
+          <span class="drawer-active-dot" aria-hidden="true"></span>
+        </a>
+      </li>
+
+      <li class="drawer-item" style="--item-idx: 6">
+        <a
+          class="drawer-link"
+          [attr.href]="sectionHref('contact')"
           [class.is-active]="activeSection() === 'contact'"
           (click)="navigateToSection('contact', $event)"
         >
@@ -401,7 +412,7 @@
   <div class="drawer-footer">
     <a
       class="header-cta drawer-cta"
-      href="#contact"
+      [attr.href]="sectionHref('contact')"
       (click)="navigateToSection('contact', $event)"
     >
       <span>{{ content().nav.consultationCta }}</span>

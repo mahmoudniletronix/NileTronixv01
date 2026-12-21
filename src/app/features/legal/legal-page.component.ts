@@ -71,9 +71,15 @@ export class LegalPageComponent implements AfterViewInit, OnDestroy {
 
     effect(() => {
       this.docType();
+      if (this.viewReady && this.isBrowser && !this.langService.isRestoringLanguageSwitchScroll()) {
+        this.scrollToHashOrTop();
+      }
+    });
+
+    effect(() => {
+      this.docType();
       this.lang();
       if (this.viewReady && this.isBrowser) {
-        this.scrollToHashOrTop();
         queueMicrotask(() => {
           this.setupClauseObserver();
         });

@@ -12,6 +12,7 @@ export type NtIconName =
   | 'close'
   | 'check'
   | 'check-circle'
+  | 'alert-circle'
   | 'copy'
   | 'link'
   | 'printer'
@@ -20,6 +21,7 @@ export type NtIconName =
   | 'zoom-in'
   | 'zoom-out'
   | 'rotate'
+  | 'reset'
   | 'pin'
   | 'expand'
   | 'compress'
@@ -95,6 +97,11 @@ export type NtIconName =
           <circle cx="12" cy="12" r="9.5" />
           <path d="m8.5 12.2 2.4 2.4 4.8-5.1" />
         }
+        @case ('alert-circle') {
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M12 8v4.5" />
+          <circle cx="12" cy="16" r="0.6" fill="currentColor" />
+        }
         @case ('copy') {
           <rect x="9" y="9" width="11" height="11" rx="2" />
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
@@ -105,7 +112,9 @@ export type NtIconName =
         }
         @case ('printer') {
           <path d="M6 9V3.5h12V9" />
-          <path d="M6 18H4.5A2.5 2.5 0 0 1 2 15.5v-4A2.5 2.5 0 0 1 4.5 9h15a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5 2.5H18" />
+          <path
+            d="M6 18H4.5A2.5 2.5 0 0 1 2 15.5v-4A2.5 2.5 0 0 1 4.5 9h15a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5 2.5H18"
+          />
           <rect x="6" y="14" width="12" height="7" rx="1" />
         }
         @case ('grid') {
@@ -133,6 +142,11 @@ export type NtIconName =
         @case ('rotate') {
           <path d="M20 12a8 8 0 1 1-2.34-5.66" />
           <path d="M20 4v4.5h-4.5" />
+        }
+        @case ('reset') {
+          <path d="M4 12a8 8 0 1 0 2.34-5.66" />
+          <path d="M4 4v4.5h4.5" />
+          <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
         }
         @case ('pin') {
           <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" />

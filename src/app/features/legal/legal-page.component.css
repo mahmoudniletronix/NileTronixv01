@@ -84,8 +84,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding-block-end: 1.15rem;
-  border-block-end: 1px solid var(--nt-border-on-dark);
+  padding-block-end: 0.5rem;
 }
 
 .back-link {
@@ -340,7 +339,6 @@
 /* 2. Executive Commitments Band */
 .commitments-band {
   background: var(--nt-surface-soft);
-  border-block-end: 1px solid var(--nt-border);
   padding-block: clamp(3rem, 5.2vw, 4.75rem);
 }
 
@@ -572,7 +570,6 @@
 /* 4. Governance & Scope Reference Matrix */
 .matrix-band {
   background: var(--nt-surface-soft);
-  border-block: 1px solid var(--nt-border);
   padding-block: clamp(3rem, 5.5vw, 5rem);
 }
 

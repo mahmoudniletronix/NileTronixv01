@@ -11,12 +11,11 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { COMPANY_PHONES } from '../../core/contact/company-contact';
 import { LanguageService } from '../../core/i18n/language.service';
 import { NtIconComponent, NtIconName } from '../../shared/ui/nt-icon.component';
 
 export interface SocialFabItem {
-  readonly id: 'whatsapp' | 'instagram' | 'facebook' | 'linkedin';
+  readonly id: 'instagram' | 'facebook' | 'linkedin';
   readonly icon: NtIconName;
   readonly labelEn: string;
   readonly labelAr: string;
@@ -53,16 +52,6 @@ const makeItem = (
 
 const SOCIAL_ITEMS: readonly SocialFabItem[] = [
   makeItem(
-    'whatsapp',
-    'whatsapp',
-    'WhatsApp',
-    'واتساب',
-    COMPANY_PHONES[0].whatsapp,
-    '#25d366',
-    '#25d366',
-    90
-  ),
-  makeItem(
     'instagram',
     'instagram',
     'Instagram',
@@ -70,7 +59,7 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
     'https://www.instagram.com/niletronix',
     '#dd2a7b',
     'linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%)',
-    120
+    90
   ),
   makeItem(
     'facebook',
@@ -80,7 +69,7 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
     'https://www.facebook.com/niletronix',
     '#1877f2',
     '#1877f2',
-    150
+    135
   ),
   makeItem(
     'linkedin',
@@ -167,7 +156,7 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
       z-index: 155;
       width: 38px;
       height: 38px;
-      --arc-radius: 96px;
+      --arc-radius: 64px;
       --arc-dir: 1;
     }
 
@@ -226,7 +215,11 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
       background: var(--brand-bg);
       border-color: transparent;
       box-shadow: 0 10px 24px rgba(10, 25, 36, 0.28);
-      outline: none;
+    }
+
+    .arc-btn:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
     }
 
     /* Main Floating Social Trigger (Clean Niletronix Navy) */
@@ -307,12 +300,12 @@ const SOCIAL_ITEMS: readonly SocialFabItem[] = [
     /* Mobile: Stack cleanly above the direct WhatsApp button so it never overlaps WhatsApp or Back-to-Top */
     @media (max-width: 767px) {
       .social-fab-wrap {
-        inset-block-end: calc(4.65rem + env(safe-area-inset-bottom, 0px));
+        inset-block-end: calc(4.5rem + env(safe-area-inset-bottom, 0px));
         inset-inline-start: 0.85rem;
         inset-inline-end: auto;
         width: 44px;
         height: 44px;
-        --arc-radius: 96px;
+        --arc-radius: 70px;
         --arc-dir: -1;
         transition:
           opacity 200ms var(--nt-ease),

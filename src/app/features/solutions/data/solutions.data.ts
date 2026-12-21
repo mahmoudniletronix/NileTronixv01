@@ -323,7 +323,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionItem[] = [
         label: { en: 'Access Modes', ar: 'وسائل الدخول' },
         value: {
           en: 'Barcode Tickets, RFID Subscriptions & LPR',
-          ar: 'تذاكر باركود، اشتراكات RFID، وقراءة لوحات',
+          ar: 'تذاكر باركود، اشتراكات \u2066RFID\u2069، وقراءة لوحات',
         },
       },
       {

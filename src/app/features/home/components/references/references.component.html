@@ -78,6 +78,7 @@
               <div class="logo-tile">
                 <img
                   class="logo-img"
+                  [attr.data-logo-id]="logo.id"
                   [src]="logo.src"
                   [alt]="lang() === 'ar' ? logo.altAr : logo.altEn"
                   width="400"
@@ -92,6 +93,7 @@
               <div class="logo-tile" aria-hidden="true">
                 <img
                   class="logo-img"
+                  [attr.data-logo-id]="logo.id"
                   [src]="logo.src"
                   alt=""
                   width="400"
@@ -112,6 +114,7 @@
               <div class="logo-tile">
                 <img
                   class="logo-img"
+                  [attr.data-logo-id]="logo.id"
                   [src]="logo.src"
                   [alt]="lang() === 'ar' ? logo.altAr : logo.altEn"
                   width="400"
@@ -126,6 +129,7 @@
               <div class="logo-tile" aria-hidden="true">
                 <img
                   class="logo-img"
+                  [attr.data-logo-id]="logo.id"
                   [src]="logo.src"
                   alt=""
                   width="400"
@@ -146,6 +150,7 @@
           <div class="logo-tile grid-tile">
             <img
               class="logo-img"
+              [attr.data-logo-id]="logo.id"
               [src]="logo.src"
               [alt]="lang() === 'ar' ? logo.altAr : logo.altEn"
               width="400"

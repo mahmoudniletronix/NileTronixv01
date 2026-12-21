@@ -682,7 +682,7 @@ export class ThreeSceneService {
       this.stageGroup.remove(this.currentModelRoot);
       this.currentModelRoot = null;
     }
-    this.cache.setActiveId(null);
+    this.cache.clearAll();
 
     this.groundShadowGeo?.dispose();
     this.groundShadowMat?.dispose();

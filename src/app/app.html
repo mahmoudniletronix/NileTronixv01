@@ -1,10 +1,15 @@
-<a class="nt-skip-link" href="#main-content">
+<a
+  class="nt-skip-link"
+  [routerLink]="[]"
+  fragment="main-content"
+  (click)="skipToMain($event)"
+>
   {{ content().skipToContent }}
 </a>
 
 <app-header />
 
-<main id="main-content" class="app-main">
+<main id="main-content" class="app-main" tabindex="-1">
   <router-outlet />
 </main>
 

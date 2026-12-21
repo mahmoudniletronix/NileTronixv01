@@ -1,0 +1,363 @@
+<div class="news-page" [attr.dir]="dir()" [attr.lang]="lang()">
+  <!-- Compact Dark Navy Engineering Masthead (Aligned with Niletronix Home Identity) -->
+  <header class="news-masthead">
+    <div class="nt-container">
+      <div class="masthead-top">
+        <div class="masthead-copy">
+          <p class="masthead-eyebrow hero-eyebrow">
+            {{
+              lang() === 'ar'
+                ? 'نشرة هندسية · نظام Q-Control لإدارة الطوابير'
+                : 'TECHNICAL DISPATCH · Q-CONTROL SYSTEMS'
+            }}
+          </p>
+          <h1 class="masthead-title hero-title">
+            {{
+              lang() === 'ar'
+                ? 'أدلة ومقالات أنظمة إدارة الطوابير'
+                : 'Queue Management Field Guides'
+            }}
+          </h1>
+          <p class="masthead-lead hero-lead">
+            @if (lang() === 'ar') {
+              أدلة تطبيقية من فريق نايلترونيكس حول هندسة الطوابير، أجهزة الكيوسك، شاشات الاستدعاء،
+              والتكامل مع المستشفيات والبنوك في مصر.
+            } @else {
+              Engineering briefs from Niletronix on queue architecture, self-service kiosks,
+              calling displays, and hospital &amp; bank deployments across Egypt.
+            }
+          </p>
+        </div>
+
+        <div class="masthead-telemetry">
+          <dl
+            class="telemetry-list"
+            [attr.aria-label]="lang() === 'ar' ? 'ملخص النشرة' : 'Dispatch summary'"
+          >
+            <div class="telemetry-item hero-metric-row">
+              <dt class="telemetry-key">{{ lang() === 'ar' ? 'الأدلة' : 'Guides' }}</dt>
+              <dd class="telemetry-val telemetry-num">{{ formatIndex(totalArticlesCount) }}</dd>
+            </div>
+            <div class="telemetry-item hero-metric-row">
+              <dt class="telemetry-key">{{ lang() === 'ar' ? 'القراءة' : 'Read Time' }}</dt>
+              <dd class="telemetry-val">{{ totalReadingLabel() }}</dd>
+            </div>
+          </dl>
+
+          <a class="masthead-system-link" [routerLink]="routePath('/solutions/queue-management')">
+            <span>{{ lang() === 'ar' ? 'نظام Q-Control' : 'Q-Control System' }}</span>
+            <app-nt-icon name="arrow-up-right" class="nt-dir-icon system-link-icon" [size]="14" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Integrated Borderless Topic Filter Rail -->
+      <div class="masthead-filters">
+        <div
+          class="filter-tabs"
+          role="tablist"
+          [attr.aria-label]="
+            lang() === 'ar' ? 'تصفية المقالات حسب الموضوع' : 'Filter articles by topic'
+          "
+        >
+          @for (tab of categories(); track tab.key) {
+            <button
+              type="button"
+              role="tab"
+              class="filter-tab"
+              [class.is-active]="activeCategory() === tab.key"
+              [attr.aria-selected]="activeCategory() === tab.key"
+              (click)="selectCategory(tab.key)"
+            >
+              <span class="filter-tab-label">{{ tab.label }}</span>
+              <span class="filter-tab-count" aria-hidden="true">{{ formatIndex(tab.count) }}</span>
+            </button>
+          }
+        </div>
+
+        <div class="filter-status-wrap">
+          <p class="filter-status" aria-live="polite">{{ filterStatusLabel() }}</p>
+          @if (isFiltered()) {
+            <button type="button" class="filter-reset-btn" (click)="resetFilter()">
+              {{ lang() === 'ar' ? 'عرض الكل' : 'Show all' }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hybrid Dispatch: Desktop Split Stage (+ Prev/Next) & Mobile Horizontal Snap Slider -->
+  <section
+    class="dispatch-stage"
+    [attr.aria-label]="lang() === 'ar' ? 'فهرس الأدلة والمقالات' : 'Field guides index'"
+    (keydown)="onSliderKeydown($event)"
+  >
+    <div class="nt-container">
+      <div class="dispatch-grid">
+        <!-- Desktop: Compact Technical Index Ledger | Mobile: Horizontal Snap Slider Track -->
+        <ol
+          #sliderTrack
+          class="news-list"
+          [class.is-single]="visibleArticles().length === 1"
+          (scroll)="onTrackScroll()"
+        >
+          @for (item of visibleArticles(); track item.slug; let idx = $index) {
+            <li
+              class="news-row"
+              [class.is-active]="isPreviewActive(item.slug)"
+              [class.is-featured]="item.isFeatured"
+              (mouseenter)="selectPreview(item.slug)"
+            >
+              <article
+                class="news-entry"
+                [class.is-active]="isPreviewActive(item.slug)"
+                [class.is-featured]="item.isFeatured"
+              >
+                <div class="entry-index-col" aria-hidden="true">
+                  <span class="entry-index-num">{{ item.indexLabel }}</span>
+                </div>
+
+                <!-- Mobile Slider Hero Photo (16:10 Clean Field Installation) -->
+                <div class="entry-thumb-mobile" aria-hidden="true">
+                  <img
+                    class="entry-cover"
+                    [src]="item.previewSrc"
+                    [alt]="item.previewAlt"
+                    [attr.width]="item.previewWidth"
+                    [attr.height]="item.previewHeight"
+                    [attr.loading]="idx === 0 ? 'eager' : 'lazy'"
+                    [attr.fetchpriority]="idx === 0 ? 'high' : null"
+                    [attr.decoding]="idx === 0 ? 'sync' : 'async'"
+                  />
+                </div>
+
+                <div class="entry-body">
+                  <div class="entry-meta">
+                    <span class="entry-mobile-num" aria-hidden="true">{{ item.indexLabel }}</span>
+                    <span class="meta-sep entry-mobile-sep" aria-hidden="true">/</span>
+                    <span class="entry-cat">{{ item.category }}</span>
+                    <span class="meta-sep" aria-hidden="true">·</span>
+                    <span class="entry-read">{{ item.readingTimeLabel }}</span>
+                    <span class="meta-sep entry-date-sep" aria-hidden="true">·</span>
+                    <time class="entry-date" [attr.datetime]="item.publishedAt">
+                      {{ item.formattedDate }}
+                    </time>
+                  </div>
+
+                  <h2 class="entry-title">
+                    <a
+                      class="entry-title-link"
+                      [routerLink]="item.route"
+                      (focus)="selectPreview(item.slug)"
+                    >
+                      {{ item.title }}
+                    </a>
+                  </h2>
+
+                  <p class="entry-excerpt-mobile">{{ item.excerpt }}</p>
+
+                  <span class="entry-cta-mobile" aria-hidden="true">
+                    <span>{{ lang() === 'ar' ? 'اقرأ الدليل كاملاً' : 'Read full guide' }}</span>
+                    <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
+                  </span>
+                </div>
+
+                <div class="entry-arrow-col" aria-hidden="true">
+                  <app-nt-icon name="arrow-up-right" class="nt-dir-icon entry-arrow" [size]="17" />
+                </div>
+              </article>
+            </li>
+          }
+        </ol>
+
+        <!-- Desktop Sticky Live Field Preview Stage (+ Prev / Next Controls) -->
+        @if (activeArticle(); as preview) {
+          <aside
+            class="dispatch-preview"
+            [attr.aria-label]="lang() === 'ar' ? 'معاينة الدليل المحدد' : 'Selected guide preview'"
+          >
+            <div class="preview-stage-inner">
+              <a class="preview-media-link" [routerLink]="preview.route" tabindex="-1">
+                <figure class="preview-figure">
+                  <div class="preview-frame">
+                    @for (item of visibleArticles(); track item.slug; let idx = $index) {
+                      <img
+                        class="preview-img"
+                        [class.is-current]="item.slug === preview.slug"
+                        [attr.aria-hidden]="item.slug !== preview.slug ? 'true' : null"
+                        [src]="item.previewSrc"
+                        [alt]="item.previewAlt"
+                        [attr.width]="item.previewWidth"
+                        [attr.height]="item.previewHeight"
+                        [attr.loading]="idx === 0 ? 'eager' : 'lazy'"
+                        [attr.fetchpriority]="idx === 0 ? 'high' : null"
+                        [attr.decoding]="idx === 0 ? 'sync' : 'async'"
+                      />
+                    }
+                  </div>
+                </figure>
+              </a>
+
+              <div class="preview-caption">
+                <span class="preview-caption-text">{{ preview.previewAlt }}</span>
+
+                <div class="preview-nav-group">
+                  <span class="preview-doc-code" aria-live="polite">
+                    {{ preview.docCode }} / {{ formatIndex(visibleArticles().length) }}
+                  </span>
+
+                  @if (canNavigateSlides()) {
+                    <div class="preview-nav-btns">
+                      <button
+                        type="button"
+                        class="preview-nav-btn preview-prev-btn"
+                        [attr.aria-label]="lang() === 'ar' ? 'الدليل السابق' : 'Previous guide'"
+                        (click)="stepSlide(-1)"
+                      >
+                        <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="15" />
+                      </button>
+                      <button
+                        type="button"
+                        class="preview-nav-btn preview-next-btn"
+                        [attr.aria-label]="lang() === 'ar' ? 'الدليل التالي' : 'Next guide'"
+                        (click)="stepSlide(1)"
+                      >
+                        <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
+                      </button>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="preview-progress-track" aria-hidden="true">
+                <span
+                  class="preview-progress-fill"
+                  [style.transform]="'scaleX(' + progressScale() + ')'"
+                ></span>
+              </div>
+
+              <div class="preview-brief">
+                <div class="preview-meta">
+                  <span class="preview-cat">{{ preview.category }}</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <time [attr.datetime]="preview.publishedAt">{{ preview.formattedDate }}</time>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span>{{ preview.readingTimeLabel }}</span>
+                </div>
+
+                <h3 class="preview-title">{{ preview.title }}</h3>
+                <p class="preview-excerpt">{{ preview.excerpt }}</p>
+
+                <div class="preview-actions">
+                  <a class="preview-read-btn" [routerLink]="preview.route">
+                    <span>{{ lang() === 'ar' ? 'اقرأ الدليل كاملاً' : 'Read full guide' }}</span>
+                    <app-nt-icon
+                      name="arrow-right"
+                      class="nt-dir-icon preview-btn-arrow"
+                      [size]="15"
+                    />
+                  </a>
+
+                  <a
+                    class="preview-secondary-link"
+                    [routerLink]="routePath('/solutions/queue-management')"
+                  >
+                    <span>{{ lang() === 'ar' ? 'استكشف Q-Control' : 'Explore Q-Control' }}</span>
+                    <app-nt-icon name="arrow-up-right" class="nt-dir-icon" [size]="14" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </aside>
+        }
+      </div>
+
+      <!-- Mobile/Tablet Slider Navigation Bar (Below Slides: Progress + Prev / Next) -->
+      @if (canNavigateSlides()) {
+        <div class="mobile-slider-bar">
+          <div class="slider-progress-wrap">
+            <span class="slider-counter" aria-live="polite">
+              {{ formatIndex(activeIndex() + 1) }} / {{ formatIndex(visibleArticles().length) }}
+            </span>
+            <div class="slider-progress-track" aria-hidden="true">
+              <span
+                class="slider-progress-fill"
+                [style.transform]="'scaleX(' + progressScale() + ')'"
+              ></span>
+            </div>
+          </div>
+
+          <div class="slider-nav-group">
+            <button
+              type="button"
+              class="slider-nav-btn slider-prev-btn"
+              [attr.aria-label]="lang() === 'ar' ? 'الدليل السابق' : 'Previous guide'"
+              (click)="stepSlide(-1)"
+            >
+              <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="17" />
+            </button>
+            <button
+              type="button"
+              class="slider-nav-btn slider-next-btn"
+              [attr.aria-label]="lang() === 'ar' ? 'الدليل التالي' : 'Next guide'"
+              (click)="stepSlide(1)"
+            >
+              <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="17" />
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Compact Dark Navy Architectural CTA Band -->
+  <section class="closing-cta">
+    <div class="nt-container closing-inner">
+      <div class="closing-copy">
+        <p class="closing-eyebrow">
+          {{ lang() === 'ar' ? 'نظام Q-Control من نايلترونيكس' : 'Q-CONTROL BY NILETRONIX' }}
+        </p>
+        <h2 class="closing-title">
+          {{
+            lang() === 'ar'
+              ? 'هل تخطط لتطبيق نظام إدارة طوابير في منشأتك؟'
+              : 'Planning a queue management system for your facility?'
+          }}
+        </h2>
+        <p class="closing-desc">
+          @if (lang() === 'ar') {
+            تواصل مع فريقنا الهندسي لطلب عرض تجريبي أو معاينة فنية وتحديد الأجهزة والتكامل المناسب
+            لفروعك.
+          } @else {
+            Connect with our team for a live demo, site survey, and tailored hardware and software
+            proposal for your branches.
+          }
+        </p>
+      </div>
+
+      <div class="closing-actions">
+        <a
+          class="closing-btn"
+          [routerLink]="routePath('/')"
+          fragment="contact"
+          [queryParams]="{ intent: 'demo', topic: 'queue', product: 'Q-Control' }"
+          (click)="onRequestDemo()"
+        >
+          <span>{{ lang() === 'ar' ? 'اطلب عرضاً تجريبياً' : 'Request a Demo' }}</span>
+          <app-nt-icon name="arrow-right" class="nt-dir-icon btn-arrow" [size]="15" />
+        </a>
+
+        <a
+          class="wa-cta"
+          [href]="whatsappHref()"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <app-nt-icon name="whatsapp" [size]="16" />
+          <span>{{ lang() === 'ar' ? 'واتساب المبيعات' : 'WhatsApp Sales' }}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>

@@ -8,7 +8,6 @@ import {
   OnDestroy,
   PLATFORM_ID,
   inject,
-  signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SmoothScrollService } from '../../../../core/animation/smooth-scroll.service';
@@ -32,20 +31,12 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   private readonly isBrowser = isPlatformBrowser(this.platformId);
 
   protected readonly content = this.lang.content;
-  protected readonly isDesktop = signal<boolean>(this.detectDesktop());
 
   protected route(path: string): string {
     return this.lang.localizePath(path);
   }
 
-  private desktopQuery: MediaQueryList | null = null;
   private visibilityObserver: IntersectionObserver | null = null;
-
-  private readonly onBreakpointChange = (e: MediaQueryListEvent) => {
-    if (e.matches !== this.isDesktop()) {
-      this.ngZone.run(() => this.isDesktop.set(e.matches));
-    }
-  };
 
   protected indicatorTarget(id: HeroIndicatorItem['id']): string {
     switch (id) {
@@ -59,23 +50,21 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   }
 
   protected scrollToSection(sectionId: string, event: Event): void {
+    if (event instanceof MouseEvent) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+    }
     event.preventDefault();
     const isMobile = this.isBrowser && window.innerWidth < 1024;
-    this.smoothScroll.scrollToElement(sectionId, {
-      offset: isMobile ? -76 : -76,
+    this.smoothScroll.scrollToSectionReliably(sectionId, {
+      offset: isMobile ? -84 : -76,
       duration: 1.0,
     });
   }
 
   ngAfterViewInit(): void {
     if (!this.isBrowser) return;
-
-    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-      this.desktopQuery = window.matchMedia('(min-width: 1024px)');
-      this.ngZone.runOutsideAngular(() => {
-        this.desktopQuery?.addEventListener('change', this.onBreakpointChange);
-      });
-    }
 
     if (typeof IntersectionObserver !== 'undefined') {
       this.ngZone.runOutsideAngular(() => {
@@ -93,20 +82,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.desktopQuery?.removeEventListener('change', this.onBreakpointChange);
-    this.desktopQuery = null;
     this.visibilityObserver?.disconnect();
     this.visibilityObserver = null;
-  }
-
-  private detectDesktop(): boolean {
-    if (
-      this.isBrowser &&
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function'
-    ) {
-      return window.matchMedia('(min-width: 1024px)').matches;
-    }
-    return true;
   }
 }

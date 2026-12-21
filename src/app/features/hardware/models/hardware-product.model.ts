@@ -47,4 +47,5 @@ export interface HardwareStudioCopy {
   readonly controlsAriaLabel: LocalizedText;
   readonly interactiveModeLabel: LocalizedText;
   readonly posterModeLabel: LocalizedText;
+  readonly explore3dCta: LocalizedText;
 }

@@ -61,9 +61,9 @@
   max-width: 1360px;
   min-height: 62px;
   padding-inline: clamp(1.15rem, 2vw, 1.85rem);
-  background-color: rgba(255, 255, 255, 0.92);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background-color: rgba(255, 255, 255, 0.97);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   border-radius: 999px;
   box-shadow:
     0 12px 32px rgba(10, 25, 36, 0.09),
@@ -83,37 +83,14 @@
 .brand-logo {
   height: 32px;
   width: auto;
-  transition: height 280ms var(--nt-ease);
-}
-
-.brand-dark-lockup {
-  display: none;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.site-header.is-over-dark .brand-dark-lockup {
-  display: inline-flex;
+  aspect-ratio: 776 / 193;
+  transition:
+    height 280ms var(--nt-ease),
+    filter 240ms var(--nt-ease);
 }
 
 .site-header.is-over-dark .brand-logo {
-  display: none;
-}
-
-.brand-emblem {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.brand-wordmark {
-  font-family: var(--nt-font-en-display);
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--nt-text-on-dark);
-  line-height: 1;
+  filter: brightness(1.16) drop-shadow(0 1px 6px rgba(10, 25, 36, 0.35));
 }
 
 .site-header.is-scrolled .brand-logo {
@@ -586,13 +563,22 @@
   }
 
   .site-header.is-scrolled {
-    padding-block-start: 10px;
+    padding-block: 8px 6px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(255, 255, 255, 0.72) 48%,
+      rgba(255, 255, 255, 0) 100%
+    );
   }
 
   .site-header.is-scrolled .header-bar {
     width: 92%;
     min-height: 58px;
     padding-inline: 1rem;
+    background-color: var(--nt-bg-main);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .desktop-nav,

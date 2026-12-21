@@ -80,6 +80,34 @@ export class SiteProductsComponent implements AfterViewInit, OnDestroy {
     return list[this.activeModelIndex()] ?? list[0];
   });
 
+  protected readonly prevProduct = computed<HardwareProductItem | null>(() => {
+    const list = this.categoryProducts();
+    if (list.length <= 1) return null;
+    const idx = (this.activeModelIndex() - 1 + list.length) % list.length;
+    return list[idx] ?? null;
+  });
+
+  protected readonly nextProduct = computed<HardwareProductItem | null>(() => {
+    const list = this.categoryProducts();
+    if (list.length <= 1) return null;
+    const idx = (this.activeModelIndex() + 1) % list.length;
+    return list[idx] ?? null;
+  });
+
+  protected readonly formattedModelCounter = computed<string>(() => {
+    const total = this.categoryProducts().length;
+    const current = Math.min(this.activeModelIndex() + 1, Math.max(total, 1));
+    return `${String(current).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+  });
+
+  protected readonly viewerMode = signal<'3d' | 'photo'>('photo');
+  protected readonly isStageDragging = signal<boolean>(false);
+  protected readonly stageDragX = signal<number>(0);
+
+  private touchStartX = 0;
+  private touchStartY = 0;
+  private dragAxis: 'x' | 'y' | null = null;
+
   private viewReady = false;
   private swapTimeline: ReturnType<typeof GsapType.timeline> | null = null;
   private entranceTimeline: ReturnType<typeof GsapType.timeline> | null = null;
@@ -136,10 +164,137 @@ export class SiteProductsComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  protected onCategoryKeydown(currentIdx: number, event: KeyboardEvent): void {
+    const rtl = this.isRtl();
+    let nextIdx: number | null = null;
+    if (event.key === 'ArrowRight') {
+      nextIdx = (currentIdx + (rtl ? -1 : 1) + this.categories.length) % this.categories.length;
+    } else if (event.key === 'ArrowLeft') {
+      nextIdx = (currentIdx + (rtl ? 1 : -1) + this.categories.length) % this.categories.length;
+    } else if (event.key === 'Home') {
+      nextIdx = 0;
+    } else if (event.key === 'End') {
+      nextIdx = this.categories.length - 1;
+    }
+
+    if (nextIdx === null) return;
+    event.preventDefault();
+    const targetCat = this.categories[nextIdx];
+    this.selectCategory(targetCat.id);
+    if (this.isBrowser) {
+      document.getElementById(`hardware-cat-${targetCat.id}`)?.focus();
+    }
+  }
+
+  protected onViewerModeChange(mode: '3d' | 'photo'): void {
+    this.viewerMode.set(mode);
+    if (mode === '3d') {
+      this.resetStageDrag();
+    }
+  }
+
+  protected onStageTouchStart(event: TouchEvent): void {
+    if (
+      !this.isBrowser ||
+      window.innerWidth >= 1024 ||
+      this.viewerMode() === '3d' ||
+      this.categoryProducts().length <= 1 ||
+      event.touches.length !== 1
+    ) {
+      return;
+    }
+    this.touchStartX = event.touches[0].clientX;
+    this.touchStartY = event.touches[0].clientY;
+    this.dragAxis = null;
+    this.stageDragX.set(0);
+    this.isStageDragging.set(false);
+  }
+
+  protected onStageTouchMove(event: TouchEvent): void {
+    if (
+      !this.isBrowser ||
+      window.innerWidth >= 1024 ||
+      this.viewerMode() === '3d' ||
+      this.categoryProducts().length <= 1 ||
+      event.touches.length !== 1
+    ) {
+      return;
+    }
+
+    const dx = event.touches[0].clientX - this.touchStartX;
+    const dy = event.touches[0].clientY - this.touchStartY;
+
+    if (!this.dragAxis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      this.dragAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (this.dragAxis === 'x') {
+        this.isStageDragging.set(true);
+      }
+    }
+
+    if (this.dragAxis !== 'x') return;
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+    const clamped = Math.max(-140, Math.min(140, dx));
+    this.stageDragX.set(clamped);
+  }
+
+  protected onStageTouchEnd(event: TouchEvent): void {
+    if (this.dragAxis !== 'x') {
+      this.resetStageDrag();
+      return;
+    }
+    const dx =
+      event.changedTouches.length > 0
+        ? event.changedTouches[0].clientX - this.touchStartX
+        : this.stageDragX();
+    this.resetStageDrag();
+
+    if (Math.abs(dx) < 44) return;
+    const rtl = this.isRtl();
+    if (dx < 0) {
+      if (rtl) this.prevModel();
+      else this.nextModel();
+    } else {
+      if (rtl) this.nextModel();
+      else this.prevModel();
+    }
+  }
+
+  protected onStageTouchCancel(): void {
+    this.resetStageDrag();
+  }
+
+  protected activePlateTransform(): string | null {
+    if (!this.isStageDragging()) return null;
+    const dx = this.stageDragX();
+    const progress = Math.min(1, Math.abs(dx) / 140);
+    const scale = (1 - progress * 0.05).toFixed(3);
+    return `translate3d(${dx.toFixed(1)}px, 0, 0) scale(${scale})`;
+  }
+
+  protected peekPlateTransform(side: -1 | 1): string | null {
+    if (!this.isStageDragging()) return null;
+    const dx = this.stageDragX();
+    const rtl = this.isRtl();
+    const dir = rtl ? -1 : 1;
+    const progress = Math.min(1, Math.abs(dx) / 140);
+
+    const draggingTowardNext = (dx < 0 && !rtl) || (dx > 0 && rtl);
+    const draggingTowardPrev = (dx > 0 && !rtl) || (dx < 0 && rtl);
+
+    if ((side === 1 && draggingTowardNext) || (side === -1 && draggingTowardPrev)) {
+      const factor = (1 - progress * 0.28).toFixed(3);
+      const scale = (0.86 + progress * 0.06).toFixed(3);
+      return `translate3d(calc(var(--stage-side-x) * ${side * dir} * ${factor}), 0, 0) scale(${scale})`;
+    }
+    return null;
+  }
+
   protected selectModel(index: number): void {
     if (index >= 0 && index < this.categoryProducts().length && index !== this.activeModelIndex()) {
       this.activeModelIndex.set(index);
-      this.scrollStudioIntoViewOnMobile();
     }
   }
 
@@ -147,14 +302,18 @@ export class SiteProductsComponent implements AfterViewInit, OnDestroy {
     const total = this.categoryProducts().length;
     if (total <= 1) return;
     this.activeModelIndex.update((i) => (i + 1) % total);
-    this.scrollStudioIntoViewOnMobile();
   }
 
   protected prevModel(): void {
     const total = this.categoryProducts().length;
     if (total <= 1) return;
     this.activeModelIndex.update((i) => (i - 1 + total) % total);
-    this.scrollStudioIntoViewOnMobile();
+  }
+
+  private resetStageDrag(): void {
+    this.dragAxis = null;
+    this.isStageDragging.set(false);
+    this.stageDragX.set(0);
   }
 
   private centerCategoryTabOnMobile(category: ProductCategoryId): void {
@@ -169,23 +328,6 @@ export class SiteProductsComponent implements AfterViewInit, OnDestroy {
       inline: 'center',
       block: 'nearest',
     });
-  }
-
-  private scrollStudioIntoViewOnMobile(): void {
-    if (!this.isBrowser || typeof window === 'undefined' || window.innerWidth >= 1024) return;
-    const studioEl = this.studioColRef?.nativeElement;
-    if (!studioEl) return;
-    const rect = studioEl.getBoundingClientRect();
-    // Only scroll back up to 3D viewer if it scrolled mostly out of view
-    if (rect.top < 72 || rect.bottom < 200) {
-      const reducedMotion =
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({
-        top: Math.max(0, rect.top + window.scrollY - 82),
-        behavior: reducedMotion ? 'auto' : 'smooth',
-      });
-    }
   }
 
   private playSectionEntrance(gsap: typeof GsapType): void {

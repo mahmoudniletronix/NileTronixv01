@@ -1,4 +1,30 @@
-import { Routes } from '@angular/router';
+import { ActivatedRouteSnapshot, ResolveFn, Routes } from '@angular/router';
+import { findNewsArticleBySlug } from './features/news/data/news-articles.data';
+import { SOLUTIONS_CATALOG } from './features/solutions/data/solutions.data';
+
+const resolveNewsTitle =
+  (lang: 'en' | 'ar'): ResolveFn<string> =>
+  (route: ActivatedRouteSnapshot) => {
+    const slug = route.paramMap.get('slug') ?? '';
+    const article = findNewsArticleBySlug(slug);
+    if (!article) {
+      return lang === 'ar' ? 'الصفحة غير موجودة — نايلترونيكس' : 'Page Not Found — Niletronix';
+    }
+    return lang === 'ar' ? article.seoTitle.ar : article.seoTitle.en;
+  };
+
+const resolveSolutionTitle =
+  (lang: 'en' | 'ar'): ResolveFn<string> =>
+  (route: ActivatedRouteSnapshot) => {
+    const slug = route.paramMap.get('slug') ?? '';
+    const solution = SOLUTIONS_CATALOG.find((item) => item.slug === slug);
+    if (!solution) {
+      return lang === 'ar' ? 'الصفحة غير موجودة — نايلترونيكس' : 'Page Not Found — Niletronix';
+    }
+    return lang === 'ar'
+      ? `${solution.title.ar} — نايلترونيكس`
+      : `${solution.title.en} — Niletronix`;
+  };
 
 const loadHomeComponent = () =>
   import('./features/home/home.component').then((m) => m.HomeComponent);
@@ -10,6 +36,14 @@ const loadSolutionDetailComponent = () =>
 
 const loadLegalPageComponent = () =>
   import('./features/legal/legal-page.component').then((m) => m.LegalPageComponent);
+
+const loadNewsListComponent = () =>
+  import('./features/news/pages/news-list/news-list.component').then((m) => m.NewsListComponent);
+
+const loadNewsArticleComponent = () =>
+  import('./features/news/pages/news-article/news-article.component').then(
+    (m) => m.NewsArticleComponent,
+  );
 
 const loadNotFoundComponent = () =>
   import('./features/not-found/not-found.component').then((m) => m.NotFoundComponent);
@@ -31,7 +65,7 @@ export const routes: Routes = [
     path: 'solutions/:slug',
     loadComponent: loadSolutionDetailComponent,
     data: { lang: 'en' },
-    title: 'Enterprise Solution — Niletronix',
+    title: resolveSolutionTitle('en'),
   },
   {
     path: 'industries',
@@ -43,13 +77,13 @@ export const routes: Routes = [
     path: 'projects',
     loadComponent: loadHomeComponent,
     data: { lang: 'en' },
-    title: 'Projects — Niletronix',
+    title: 'Hardware & Systems — Niletronix',
   },
   {
     path: 'about',
     loadComponent: loadHomeComponent,
     data: { lang: 'en' },
-    title: 'About Us — Niletronix',
+    title: 'Clients & Partners — Niletronix',
   },
   {
     path: 'contact',
@@ -62,6 +96,18 @@ export const routes: Routes = [
     loadComponent: loadHomeComponent,
     data: { lang: 'en' },
     title: 'Request a Consultation — Niletronix',
+  },
+  {
+    path: 'news',
+    loadComponent: loadNewsListComponent,
+    data: { lang: 'en' },
+    title: 'News & Guides — Queue Management Systems | Niletronix',
+  },
+  {
+    path: 'news/:slug',
+    loadComponent: loadNewsArticleComponent,
+    data: { lang: 'en' },
+    title: resolveNewsTitle('en'),
   },
   {
     path: 'privacy',
@@ -98,7 +144,7 @@ export const routes: Routes = [
       {
         path: 'solutions/:slug',
         loadComponent: loadSolutionDetailComponent,
-        title: 'الحلول المؤسسية — نايلترونيكس',
+        title: resolveSolutionTitle('ar'),
       },
       {
         path: 'industries',
@@ -126,6 +172,16 @@ export const routes: Routes = [
         title: 'اطلب استشارة — نايلترونيكس',
       },
       {
+        path: 'news',
+        loadComponent: loadNewsListComponent,
+        title: 'الأخبار والمقالات — أنظمة إدارة الطوابير | نايلترونيكس',
+      },
+      {
+        path: 'news/:slug',
+        loadComponent: loadNewsArticleComponent,
+        title: resolveNewsTitle('ar'),
+      },
+      {
         path: 'privacy',
         loadComponent: loadLegalPageComponent,
         data: { doc: 'privacy' },
@@ -136,6 +192,16 @@ export const routes: Routes = [
         loadComponent: loadLegalPageComponent,
         data: { doc: 'terms' },
         title: 'الشروط والأحكام — نايلترونيكس',
+      },
+      {
+        path: '404',
+        loadComponent: loadNotFoundComponent,
+        title: 'الصفحة غير موجودة — نايلترونيكس',
+      },
+      {
+        path: '**',
+        loadComponent: loadNotFoundComponent,
+        title: 'الصفحة غير موجودة — نايلترونيكس',
       },
     ],
   },

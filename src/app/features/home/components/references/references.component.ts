@@ -56,9 +56,7 @@ export class ReferencesComponent implements AfterViewInit, OnDestroy {
 
   protected readonly viewMode = signal<'marquee' | 'grid'>('marquee');
   protected readonly touchPaused = signal<boolean>(false);
-  protected readonly logosReady = signal<boolean>(
-    !this.isBrowser || typeof IntersectionObserver === 'undefined'
-  );
+  protected readonly logosReady = signal<boolean>(false);
   private visibilityObserver: IntersectionObserver | null = null;
   private preloadObserver: IntersectionObserver | null = null;
   private gsapRef: typeof GsapType | null = null;

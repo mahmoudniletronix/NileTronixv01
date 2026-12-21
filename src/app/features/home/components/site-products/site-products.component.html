@@ -25,15 +25,18 @@
         role="tablist"
         [attr.aria-label]="t(copy.filterAriaLabel)"
       >
-        @for (cat of categories; track cat.id) {
+        @for (cat of categories; track cat.id; let idx = $index) {
           <button
             type="button"
             role="tab"
             class="cat-tab"
             [id]="'hardware-cat-' + cat.id"
+            aria-controls="hardware-studio-panel"
             [class.is-active]="cat.id === activeCategory()"
             [attr.aria-selected]="cat.id === activeCategory()"
+            [attr.tabindex]="cat.id === activeCategory() ? 0 : -1"
             (click)="selectCategory(cat.id)"
+            (keydown)="onCategoryKeydown(idx, $event)"
           >
             <span>{{ t(cat.label) }}</span>
           </button>
@@ -43,17 +46,134 @@
     </div>
 
     <!-- Interactive 3D Hardware Studio (56/44 Desktop Split) -->
-    <div class="showroom-grid">
-      <!-- Left 56%: Reusable Interactive Three.js 3D Product Studio -->
+    <div
+      id="hardware-studio-panel"
+      class="showroom-grid"
+      role="tabpanel"
+      [attr.aria-labelledby]="'hardware-cat-' + activeCategory()"
+    >
+      <!-- Left 56%: Reusable Interactive Three.js 3D Product Studio (+ Mobile Depth Slider) -->
       <div #studioCol class="studio-column">
-        <app-product-3d-viewer [product]="activeProduct()" />
+        <div
+          class="studio-depth-stage"
+          [class.has-siblings]="categoryProducts().length > 1"
+          [class.is-dragging]="isStageDragging()"
+          (touchstart)="onStageTouchStart($event)"
+          (touchmove)="onStageTouchMove($event)"
+          (touchend)="onStageTouchEnd($event)"
+          (touchcancel)="onStageTouchCancel()"
+        >
+          <!-- Mobile Peeking Previous Device (Photo Preview Only, Zero Extra WebGL) -->
+          @if (prevProduct(); as prevProd) {
+            <button
+              type="button"
+              class="peek-plate peek-prev"
+              [style.transform]="peekPlateTransform(-1)"
+              [attr.aria-label]="t(copy.prevDevice) + ' — ' + t(prevProd.name)"
+              (click)="prevModel()"
+            >
+              <img
+                class="peek-img"
+                [src]="prevProd.image.src"
+                alt=""
+                [attr.width]="prevProd.image.width"
+                [attr.height]="prevProd.image.height"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          }
+
+          <!-- Active Front Center Viewer (Single WebGL Context) -->
+          <div
+            class="active-viewer-plate"
+            [class.is-dragging]="isStageDragging()"
+            [style.transform]="activePlateTransform()"
+          >
+            <app-product-3d-viewer
+              [product]="activeProduct()"
+              (viewModeChanged)="onViewerModeChange($event)"
+            />
+          </div>
+
+          <!-- Mobile Peeking Next Device (Photo Preview Only, Zero Extra WebGL) -->
+          @if (nextProduct(); as nextProd) {
+            <button
+              type="button"
+              class="peek-plate peek-next"
+              [style.transform]="peekPlateTransform(1)"
+              [attr.aria-label]="t(copy.nextDevice) + ' — ' + t(nextProd.name)"
+              (click)="nextModel()"
+            >
+              <img
+                class="peek-img"
+                [src]="nextProd.image.src"
+                alt=""
+                [attr.width]="nextProd.image.width"
+                [attr.height]="nextProd.image.height"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          }
+        </div>
+
+        <!-- Mobile Unified Navigation: Inline Arrows + Centered Pagination Dots -->
+        @if (categoryProducts().length > 1) {
+          <div class="mobile-stage-dots-wrap">
+            <button
+              type="button"
+              class="mobile-nav-arrow"
+              [attr.aria-label]="t(copy.prevDevice)"
+              (click)="prevModel()"
+            >
+              <app-nt-icon name="arrow-left" class="nt-dir-icon" [size]="15" />
+            </button>
+
+            <div
+              class="mobile-stage-dots"
+              role="group"
+              [style.--active-idx]="activeModelIndex()"
+              [attr.aria-label]="t(copy.modelsInCategory)"
+            >
+              <span class="mobile-dot-glider" aria-hidden="true"></span>
+              @for (prod of categoryProducts(); track prod.id; let idx = $index) {
+                <button
+                  type="button"
+                  class="mobile-dot-btn"
+                  [class.is-active]="idx === activeModelIndex()"
+                  [attr.aria-label]="t(prod.name)"
+                  [attr.aria-current]="idx === activeModelIndex() ? 'true' : null"
+                  (click)="selectModel(idx)"
+                >
+                  <span class="mobile-dot-bar" aria-hidden="true"></span>
+                </button>
+              }
+            </div>
+
+            <button
+              type="button"
+              class="mobile-nav-arrow"
+              [attr.aria-label]="t(copy.nextDevice)"
+              (click)="nextModel()"
+            >
+              <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
+            </button>
+          </div>
+        }
       </div>
 
       <!-- Right 44%: Engineering Technical Spec Dossier -->
       <div class="spec-dossier">
         <div #dossierCopy class="dossier-head">
           <div class="dossier-meta">
-            <span class="dossier-badge">{{ t(activeProduct().categoryBadge) }}</span>
+            @if (categoryProducts().length > 1) {
+              <span class="dossier-index">{{ formattedModelCounter() }}</span>
+              <span class="dossier-sep" aria-hidden="true">·</span>
+              <span class="dossier-code">{{ activeProduct().modelCode }}</span>
+            } @else {
+              <span class="dossier-badge">{{ activeProduct().modelCode }}</span>
+            }
           </div>
 
           <h3 class="dossier-title">{{ t(activeProduct().name) }}</h3>
@@ -89,8 +209,8 @@
                       <img
                         [src]="prod.image.src"
                         alt=""
-                        [width]="prod.image.width"
-                        [height]="prod.image.height"
+                        [attr.width]="prod.image.width"
+                        [attr.height]="prod.image.height"
                         loading="lazy"
                         decoding="async"
                       />
@@ -118,7 +238,11 @@
             }"
             (click)="requestHardwareDemo($event)"
           >
-            <span>{{ lang() === 'ar' ? 'اطلب عرضاً تجريبياً للجهاز' : 'Request a Product Demo' }}</span>
+            <span>{{
+              lang() === 'ar'
+                ? 'اطلب عرضاً لـ ' + activeProduct().modelCode
+                : 'Request ' + activeProduct().modelCode + ' Demo'
+            }}</span>
             <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
           </a>
 

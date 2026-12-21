@@ -86,6 +86,90 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.niletronix.com/news</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/news" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/news" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/news" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/ar/news</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/news" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/news" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/news" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/news/what-is-queue-management-system</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/news/what-is-queue-management-system" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/news/what-is-queue-management-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/news/what-is-queue-management-system" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/ar/news/what-is-queue-management-system</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/news/what-is-queue-management-system" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/news/what-is-queue-management-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/news/what-is-queue-management-system" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/news/queue-system-components</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/news/queue-system-components" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/news/queue-system-components" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/news/queue-system-components" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/ar/news/queue-system-components</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/news/queue-system-components" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/news/queue-system-components" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/news/queue-system-components" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/news/hospital-queue-system</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/news/hospital-queue-system" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/news/hospital-queue-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/news/hospital-queue-system" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/ar/news/hospital-queue-system</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/news/hospital-queue-system" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/news/hospital-queue-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/news/hospital-queue-system" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/news/bank-queue-system</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/news/bank-queue-system" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/news/bank-queue-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/news/bank-queue-system" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/ar/news/bank-queue-system</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/news/bank-queue-system" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/news/bank-queue-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/news/bank-queue-system" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/news/how-to-choose-queue-system</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/news/how-to-choose-queue-system" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/news/how-to-choose-queue-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/news/how-to-choose-queue-system" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.niletronix.com/ar/news/how-to-choose-queue-system</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.niletronix.com/news/how-to-choose-queue-system" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.niletronix.com/ar/news/how-to-choose-queue-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.niletronix.com/news/how-to-choose-queue-system" />
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.niletronix.com/privacy</loc>
     <priority>0.3</priority>
   </url>

@@ -3,8 +3,10 @@ import { Meta } from '@angular/platform-browser';
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RoutesRecognized } from '@angular/router';
 import { filter } from 'rxjs';
+import { NEWS_ARTICLES, NEWS_LIST_META } from '../../features/news/data/news-articles.data';
 
 const SITE_ORIGIN = 'https://www.niletronix.com';
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/images/og-niletronix.jpg`;
 
 /**
  * Routes that render the home page and only scroll to a section.
@@ -41,7 +43,7 @@ const LEGAL_META = {
     },
     ar: {
       title: 'سياسة الخصوصية — نايلترونيكس',
-      description: 'كيف تتعامل نايلترونيكس للحلول المتطورة مع البيانات المرسلة من خلال هذا الموقع.',
+      description: 'كيف تتعامل نايلترونيكس للحلول المتقدمة مع البيانات المرسلة من خلال هذا الموقع.',
     },
   },
   '/terms': {
@@ -51,7 +53,7 @@ const LEGAL_META = {
     },
     ar: {
       title: 'الشروط والأحكام — نايلترونيكس',
-      description: 'شروط استخدام موقع نايلترونيكس للحلول المتطورة.',
+      description: 'شروط استخدام موقع نايلترونيكس للحلول المتقدمة.',
     },
   },
 } as const;
@@ -97,6 +99,7 @@ export interface SiteContent {
     readonly industries: string;
     readonly projects: string;
     readonly about: string;
+    readonly news: string;
     readonly contact: string;
     readonly consultationCta: string;
     readonly languageSwitchLabel: string;
@@ -138,6 +141,7 @@ const CONTENT_EN: SiteContent = {
     industries: 'Industries',
     projects: 'Hardware',
     about: 'Clients',
+    news: 'News',
     contact: 'Contact',
     consultationCta: 'Request a Consultation',
     languageSwitchLabel: 'Switch language to Arabic',
@@ -218,6 +222,7 @@ const CONTENT_AR: SiteContent = {
     industries: 'القطاعات',
     projects: 'الأجهزة',
     about: 'عملاؤنا',
+    news: 'الأخبار',
     contact: 'تواصل معنا',
     consultationCta: 'اطلب استشارة',
     languageSwitchLabel: 'التبديل إلى اللغة الإنجليزية',
@@ -282,6 +287,12 @@ const CONTENT_AR: SiteContent = {
 };
 
 const VALID_SOLUTION_PATHS = new Set(CONTENT_EN.nav.solutionsList.map((item) => item.route));
+const VALID_NEWS_ARTICLE_PATHS = new Set(NEWS_ARTICLES.map((article) => `/news/${article.slug}`));
+
+export interface PageMetaOptions {
+  readonly ogType?: 'website' | 'article';
+  readonly ogImage?: string;
+}
 
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
@@ -290,6 +301,7 @@ export class LanguageService {
   private readonly router = inject(Router, { optional: true });
 
   private readonly currentUrl = signal<string>(this.resolveInitialUrl());
+  private pendingLanguageSwitchScrollY: number | null = null;
 
   readonly lang = signal<SupportedLang>(LanguageService.detectLangFromUrl(this.currentUrl()));
   readonly dir = computed<'ltr' | 'rtl'>(() => (this.lang() === 'ar' ? 'rtl' : 'ltr'));
@@ -336,7 +348,9 @@ export class LanguageService {
         HOME_SECTION_ALIASES.has(basePath) ||
         basePath === '/privacy' ||
         basePath === '/terms' ||
-        VALID_SOLUTION_PATHS.has(basePath);
+        basePath === '/news' ||
+        VALID_SOLUTION_PATHS.has(basePath) ||
+        VALID_NEWS_ARTICLE_PATHS.has(basePath);
 
       if (!isKnownRoute) {
         this.clearHeadLinks();
@@ -352,7 +366,10 @@ export class LanguageService {
       if (basePath === '/privacy' || basePath === '/terms') {
         const legal = LEGAL_META[basePath][currentLang];
         this.setPageMeta(legal.title, legal.description);
-      } else if (!VALID_SOLUTION_PATHS.has(basePath)) {
+      } else if (basePath === '/news') {
+        const newsList = NEWS_LIST_META[currentLang];
+        this.setPageMeta(newsList.title, newsList.description);
+      } else if (!VALID_SOLUTION_PATHS.has(basePath) && !VALID_NEWS_ARTICLE_PATHS.has(basePath)) {
         const home = HOME_META[currentLang];
         this.setPageMeta(home.title, home.description);
       }
@@ -385,14 +402,50 @@ export class LanguageService {
     const suffix = match?.[2] || '';
     const nextUrl = `${this.localizePath(pathname, targetLang)}${suffix}`;
 
-    void this.router.navigateByUrl(nextUrl);
+    const win = this.document.defaultView;
+    const savedScrollY = win ? win.scrollY : null;
+    this.pendingLanguageSwitchScrollY = savedScrollY;
+
+    void this.router.navigateByUrl(nextUrl).then(() => {
+      if (win && savedScrollY !== null && savedScrollY > 0) {
+        const restore = () => win.scrollTo({ top: savedScrollY, behavior: 'auto' });
+        restore();
+        win.requestAnimationFrame(() => {
+          restore();
+          this.pendingLanguageSwitchScrollY = null;
+        });
+      } else {
+        this.pendingLanguageSwitchScrollY = null;
+      }
+    });
+  }
+
+  isRestoringLanguageSwitchScroll(): boolean {
+    return this.pendingLanguageSwitchScrollY !== null;
   }
 
   private resolveInitialUrl(): string {
     if (this.router?.url && this.router.url !== '/') {
       return this.router.url;
     }
-    return this.document.location?.pathname || '/';
+    const rawPathname = this.document.location?.pathname || '/';
+    return this.stripBaseHref(rawPathname);
+  }
+
+  private stripBaseHref(pathname: string): string {
+    const baseHrefAttr = this.document.querySelector('base')?.getAttribute('href') || '/';
+    let basePath = '/';
+    try {
+      basePath = new URL(baseHrefAttr, this.document.location?.origin || SITE_ORIGIN).pathname;
+    } catch {
+      basePath = baseHrefAttr;
+    }
+    const normalizedBase = basePath.replace(/\/+$/, '');
+    if (normalizedBase && normalizedBase !== '/' && pathname.startsWith(normalizedBase)) {
+      const remainder = pathname.slice(normalizedBase.length);
+      return remainder.startsWith('/') ? remainder : `/${remainder}`;
+    }
+    return pathname;
   }
 
   private syncFromUrl(url: string): void {
@@ -404,13 +457,21 @@ export class LanguageService {
   }
 
   /** Sets the page title, meta description and the matching Open Graph / Twitter tags. */
-  setPageMeta(title: string, description: string): void {
+  setPageMeta(title: string, description: string, options?: PageMetaOptions): void {
+    const ogType = options?.ogType ?? 'website';
+    const ogImage = options?.ogImage ?? DEFAULT_OG_IMAGE;
+
     this.document.title = title;
     this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ property: 'og:type', content: ogType });
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
+    this.meta.updateTag({ property: 'og:image', content: ogImage });
+    this.meta.updateTag({ property: 'og:image:width', content: '1200' });
+    this.meta.updateTag({ property: 'og:image:height', content: '630' });
     this.meta.updateTag({ name: 'twitter:title', content: title });
     this.meta.updateTag({ name: 'twitter:description', content: description });
+    this.meta.updateTag({ name: 'twitter:image', content: ogImage });
   }
 
   private syncHeadLinks(rawBasePath: string, currentLang: SupportedLang): void {

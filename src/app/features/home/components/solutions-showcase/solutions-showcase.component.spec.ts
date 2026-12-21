@@ -80,7 +80,8 @@ describe('SolutionsShowcaseComponent', () => {
     expect(plates[4].classList.contains('is-prev')).toBe(true);
     expect(plates[2].classList.contains('is-hidden-right')).toBe(true);
     expect(plates[3].classList.contains('is-hidden-left')).toBe(true);
-    expect(el.querySelector('.deck-counter')?.textContent?.trim()).toBe('01 / 05');
+    const dots = el.querySelectorAll('.deck-dot-btn') as NodeListOf<HTMLButtonElement>;
+    expect(dots[0].classList.contains('is-active')).toBe(true);
 
     // Advance via next solution button
     const nextSolutionBtn = el.querySelector('.deck-nav-next') as HTMLButtonElement;
@@ -90,7 +91,7 @@ describe('SolutionsShowcaseComponent', () => {
     expect(plates[1].classList.contains('is-active')).toBe(true);
     expect(plates[0].classList.contains('is-prev')).toBe(true);
     expect(plates[2].classList.contains('is-next')).toBe(true);
-    expect(el.querySelector('.deck-counter')?.textContent?.trim()).toBe('02 / 05');
+    expect(dots[1].classList.contains('is-active')).toBe(true);
 
     // Clicking the peeking next plate advances forward
     plates[2].click();
@@ -99,14 +100,14 @@ describe('SolutionsShowcaseComponent', () => {
     expect(plates[2].classList.contains('is-active')).toBe(true);
     expect(plates[1].classList.contains('is-prev')).toBe(true);
     expect(plates[3].classList.contains('is-next')).toBe(true);
-    expect(el.querySelector('.deck-counter')?.textContent?.trim()).toBe('03 / 05');
+    expect(dots[2].classList.contains('is-active')).toBe(true);
 
     // Clicking the peeking previous plate moves backward
     plates[1].click();
     fixture.detectChanges();
 
     expect(plates[1].classList.contains('is-active')).toBe(true);
-    expect(el.querySelector('.deck-counter')?.textContent?.trim()).toBe('02 / 05');
+    expect(dots[1].classList.contains('is-active')).toBe(true);
 
     // Jumping directly via quick index tab
     const tabs = el.querySelectorAll('.deck-tab') as NodeListOf<HTMLButtonElement>;
@@ -116,7 +117,7 @@ describe('SolutionsShowcaseComponent', () => {
     expect(plates[4].classList.contains('is-active')).toBe(true);
     expect(plates[0].classList.contains('is-next')).toBe(true);
     expect(plates[3].classList.contains('is-prev')).toBe(true);
-    expect(el.querySelector('.deck-counter')?.textContent?.trim()).toBe('05 / 05');
+    expect(dots[4].classList.contains('is-active')).toBe(true);
   });
 
   it('should switch screenshots via clickable dots inside the active plate without changing solution', () => {
@@ -137,7 +138,7 @@ describe('SolutionsShowcaseComponent', () => {
     screenDots[1].click();
     fixture.detectChanges();
 
-    expect(el.querySelector('.deck-counter')?.textContent?.trim()).toBe('01 / 05');
+    expect(el.querySelectorAll('.deck-plate')[0].classList.contains('is-active')).toBe(true);
     expect(activePlate.querySelector('.deck-screen-title')?.textContent?.trim()).toBe(
       'Window Display',
     );

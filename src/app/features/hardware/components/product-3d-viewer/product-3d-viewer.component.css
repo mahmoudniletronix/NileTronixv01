@@ -12,7 +12,7 @@
   justify-content: space-between;
   padding: 1.35rem;
   border-radius: var(--nt-radius-lg);
-  border: 1px solid var(--nt-border);
+  border: 0;
   background-color: #edf2f6;
   background-image: radial-gradient(
     circle at 50% 42%,
@@ -48,6 +48,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: nowrap;
   gap: 0.75rem;
   pointer-events: none;
 }
@@ -55,75 +56,139 @@
 .viewer-ident {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
+  min-width: 0;
   pointer-events: auto;
 }
 
 .model-code-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.25rem 0.55rem;
-  background-color: var(--nt-bg-main);
-  border: 1px solid var(--nt-border);
-  border-radius: var(--nt-radius-xs);
+  display: block;
+  min-width: 0;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--nt-text-primary);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .badge-360 {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.55rem;
-  background-color: var(--nt-bg-main);
-  border: 1px solid var(--nt-border);
-  border-radius: var(--nt-radius-xs);
+  gap: 0.45rem;
+  flex-shrink: 0;
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--nt-text-secondary);
+  white-space: nowrap;
+}
+
+.badge-360::before {
+  content: '·';
+  opacity: 0.55;
+  font-weight: 700;
 }
 
 .mode-switch {
   display: inline-flex;
   align-items: center;
-  gap: 0.15rem;
-  padding: 0.2rem;
-  background-color: var(--nt-bg-main);
-  border: 1px solid var(--nt-border);
-  border-radius: var(--nt-radius-sm);
+  gap: 0.9rem;
+  flex-shrink: 0;
   pointer-events: auto;
 }
 
 .mode-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  min-height: 30px;
-  padding: 0 0.65rem;
+  min-height: 32px;
+  padding: 0.25rem 0.1rem;
   border: 0;
-  border-radius: var(--nt-radius-xs);
   background: transparent;
   color: var(--nt-text-secondary);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
-  transition:
-    background-color var(--nt-dur-fast) var(--nt-ease),
-    color var(--nt-dur-fast) var(--nt-ease);
+  transition: color var(--nt-dur-fast) var(--nt-ease);
+}
+
+.mode-btn app-nt-icon {
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: opacity var(--nt-dur-fast) var(--nt-ease);
+}
+
+.mode-btn::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 2px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--nt-navy);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--nt-dur-base) var(--nt-ease);
 }
 
 .mode-btn:hover {
   color: var(--nt-text-primary);
 }
 
+.mode-btn:hover app-nt-icon,
+.mode-btn.is-active app-nt-icon {
+  opacity: 1;
+}
+
 .mode-btn.is-active {
-  background-color: var(--nt-navy);
-  color: var(--nt-text-on-dark);
+  color: var(--nt-navy);
+  font-weight: 700;
+}
+
+.mode-btn.is-active::after {
+  transform: scaleX(1);
+}
+
+.mode-btn:focus-visible {
+  outline: 2px solid var(--nt-focus-ring);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.mode-live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--nt-brand-red);
+  flex-shrink: 0;
+  opacity: 0.85;
+  animation: nt3dDotPulse 2.4s ease-in-out infinite;
+}
+
+.mode-btn-3d.is-active .mode-live-dot {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes nt3dDotPulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.75);
+  }
 }
 
 /* WebGL Canvas Layer */
@@ -224,6 +289,55 @@
   display: none;
 }
 
+/* Bottom Borderless 3D Launch Cue (Photo Mode) */
+.studio-launch-wrap {
+  position: relative;
+  z-index: 6;
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.studio-launch-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 32px;
+  padding: 0.2rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--nt-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color var(--nt-dur-fast) var(--nt-ease);
+}
+
+.studio-launch-cue .cue-arrow {
+  transition: transform var(--nt-dur-fast) var(--nt-ease);
+}
+
+.studio-launch-cue:hover {
+  color: var(--nt-navy);
+}
+
+.studio-launch-cue:hover .cue-arrow {
+  transform: translateX(3px);
+}
+
+:host-context([dir='rtl']) .studio-launch-cue:hover .cue-arrow {
+  transform: translateX(-3px);
+}
+
+.studio-launch-cue:focus-visible {
+  outline: 2px solid var(--nt-focus-ring);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 /* Bottom Controls Wrapper */
 .viewer-controls-wrap {
   position: relative;
@@ -233,12 +347,41 @@
 
 @media (max-width: 767px) {
   .viewer-shell {
-    min-height: 410px;
-    padding: 0.9rem;
+    min-height: clamp(305px, 43svh, 360px);
+    padding: 0.8rem 1rem 0.65rem;
+  }
+
+  .studio-launch-cue {
+    min-height: 34px;
+    font-size: 0.72rem;
+    gap: 0.32rem;
+  }
+
+  .viewer-top-bar {
+    gap: 0.5rem;
+  }
+
+  .model-code-pill {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
   }
 
   .badge-360 {
     display: none;
+  }
+
+  .mode-switch {
+    gap: 0.65rem;
+  }
+
+  .mode-btn {
+    min-height: 36px;
+    gap: 0.28rem;
+    font-size: 0.72rem;
+  }
+
+  .mode-btn::after {
+    inset-block-end: 4px;
   }
 
   .hint-desktop {
@@ -266,14 +409,32 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .interaction-hint {
+  .interaction-hint,
+  .mode-live-dot {
     animation: none !important;
   }
 }
 
 @media (max-width: 420px) {
+  .viewer-shell {
+    padding: 0.7rem 0.85rem;
+  }
+
   .viewer-top-bar {
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.4rem;
+  }
+
+  .model-code-pill {
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+  }
+
+  .mode-switch {
+    gap: 0.55rem;
+  }
+
+  .mode-btn {
+    gap: 0.25rem;
+    font-size: 0.6875rem;
   }
 }

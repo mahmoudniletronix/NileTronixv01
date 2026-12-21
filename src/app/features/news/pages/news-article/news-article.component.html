@@ -1,0 +1,393 @@
+@if (article(); as art) {
+  <article class="article-page" [attr.dir]="dir()" [attr.lang]="lang()">
+    <!-- GPU Reading Progress Hairline -->
+    <div class="reading-progress-track" aria-hidden="true">
+      <span #readingProgressFill class="reading-progress-fill"></span>
+    </div>
+
+    <!-- Context Top Bar -->
+    <nav
+      class="article-topbar"
+      [attr.aria-label]="lang() === 'ar' ? 'مسار التنقل' : 'Article navigation'"
+    >
+      <div class="nt-container topbar-inner">
+        <a class="back-link" [routerLink]="routePath('/news')">
+          <app-nt-icon name="arrow-left" class="nt-dir-icon topbar-icon" [size]="15" />
+          <span>{{ lang() === 'ar' ? 'جميع الأخبار والمقالات' : 'All News & Guides' }}</span>
+        </a>
+
+        <div class="topbar-end">
+          <button
+            type="button"
+            class="copy-link-btn"
+            [class.is-copied]="linkCopied()"
+            (click)="copyArticleLink()"
+          >
+            <app-nt-icon [name]="linkCopied() ? 'check' : 'link'" [size]="14" />
+            <span aria-live="polite">
+              {{
+                linkCopied()
+                  ? lang() === 'ar'
+                    ? 'تم نسخ الرابط'
+                    : 'Link copied'
+                  : lang() === 'ar'
+                    ? 'نسخ الرابط'
+                    : 'Copy link'
+              }}
+            </span>
+          </button>
+
+          <a class="qcontrol-link" [routerLink]="routePath('/solutions/queue-management')">
+            <span>
+              {{ lang() === 'ar' ? 'نظام Q-Control لإدارة الطوابير' : 'Q-Control Queue System' }}
+            </span>
+            <app-nt-icon name="arrow-up-right" class="nt-dir-icon topbar-icon" [size]="14" />
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Editorial Article Header -->
+    <header class="article-header">
+      <div class="nt-container">
+        <div class="header-grid">
+          <div class="header-copy">
+            <div class="article-meta">
+              <span class="article-category">{{ t(art.category) }}</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <time class="article-date" [attr.datetime]="art.publishedAt">
+                {{ formatDate(art.publishedAt) }}
+              </time>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span class="article-read">{{ readingTimeLabel() }}</span>
+            </div>
+
+            <h1 class="article-title">{{ t(art.title) }}</h1>
+          </div>
+
+          <dl
+            class="article-facts"
+            [attr.aria-label]="lang() === 'ar' ? 'بيانات المقال' : 'Article overview'"
+          >
+            <div class="fact-row">
+              <dt class="fact-key">{{ lang() === 'ar' ? 'التصنيف' : 'Category' }}</dt>
+              <dd class="fact-val">{{ t(art.category) }}</dd>
+            </div>
+            <div class="fact-row">
+              <dt class="fact-key">{{ lang() === 'ar' ? 'مدة القراءة' : 'Reading Time' }}</dt>
+              <dd class="fact-val">{{ readingTimeLabel() }}</dd>
+            </div>
+            <div class="fact-row">
+              <dt class="fact-key">{{ lang() === 'ar' ? 'أقسام الدليل' : 'Guide Sections' }}</dt>
+              <dd class="fact-val fact-num">{{ formatIndex(art.sections.length) }}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="article-cover-figure">
+          <img
+            class="article-cover"
+            [src]="coverSrc()"
+            [alt]="t(art.cover.alt)"
+            [attr.width]="art.cover.width"
+            [attr.height]="art.cover.height"
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+          />
+        </figure>
+      </div>
+    </header>
+
+    <!-- Mobile & Tablet Collapsible Chapter Jump Bar -->
+    @if (tocItems().length > 1) {
+      <app-news-article-toc
+        class="toc-mobile-slot"
+        mode="mobile"
+        [items]="tocItems()"
+        [activeSectionId]="activeSectionId()"
+        [activeHeading]="activeTocHeading()"
+        [mobileOpen]="mobileTocOpen()"
+        [lang]="lang()"
+        [dir]="dir()"
+        (toggleMobile)="toggleMobileToc()"
+        (sectionSelected)="jumpToSection($event)"
+      />
+    }
+
+    <!-- 2-Column Editorial Reading Workspace (Sticky TOC + 74ch Reading Flow) -->
+    <div class="article-body-band">
+      <div class="nt-container article-layout">
+        @if (tocItems().length > 1) {
+          <app-news-article-toc
+            class="toc-desktop-slot"
+            mode="desktop"
+            [items]="tocItems()"
+            [activeSectionId]="activeSectionId()"
+            [lang]="lang()"
+            [dir]="dir()"
+            [demoRoute]="routePath('/')"
+            (sectionSelected)="jumpToSection($event)"
+            (demoRequested)="onRequestDemo()"
+          />
+        }
+
+        <div class="article-content">
+          <p class="article-intro">{{ t(art.intro) }}</p>
+
+          @if (art.introImage; as introImg) {
+            <figure class="article-figure">
+              <button
+                type="button"
+                class="figure-zoom-btn"
+                [attr.aria-label]="
+                  (lang() === 'ar' ? 'تكبير الصورة: ' : 'Inspect image: ') + t(introImg.alt)
+                "
+                (click)="openLightboxBySrc(introImg.src)"
+              >
+                <img
+                  class="article-img"
+                  [src]="introImg.src"
+                  [alt]="t(introImg.alt)"
+                  [attr.width]="introImg.width"
+                  [attr.height]="introImg.height"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="figure-zoom-cue" aria-hidden="true">
+                  <app-nt-icon name="expand" [size]="14" />
+                </span>
+              </button>
+              <figcaption class="article-caption">{{ t(introImg.alt) }}</figcaption>
+            </figure>
+          }
+
+          @for (section of art.sections; track section.id; let sIdx = $index) {
+            <section
+              class="article-section"
+              [id]="section.id"
+              [attr.data-section-id]="section.id"
+              [attr.aria-labelledby]="'heading-' + section.id"
+            >
+              <div class="section-heading-wrap">
+                @if (!hasLeadingNumber(section.heading)) {
+                  <span class="section-num" aria-hidden="true">{{ formatIndex(sIdx + 1) }}</span>
+                }
+                <h2 class="section-heading" [id]="'heading-' + section.id">
+                  {{ t(section.heading) }}
+                </h2>
+              </div>
+
+              @if (section.paragraphs?.length) {
+                @for (paragraph of section.paragraphs; track paragraph.en) {
+                  <p class="body-paragraph">{{ t(paragraph) }}</p>
+                }
+              }
+
+              @if (section.boldLeadParagraph; as boldPara) {
+                <p class="body-paragraph">
+                  <strong class="body-lead">{{ t(boldPara.lead) }}</strong>
+                  {{ t(boldPara.text) }}
+                </p>
+              }
+
+              @if (section.bullets?.length) {
+                <ul class="body-list">
+                  @for (item of section.bullets; track item.text.en) {
+                    <li class="body-list-item">
+                      <span class="list-marker" aria-hidden="true"></span>
+                      <span class="list-content">
+                        @if (item.lead) {
+                          <strong class="body-lead">{{ t(item.lead) }}</strong>
+                          {{ ' ' }}
+                        }
+                        {{ t(item.text) }}
+                      </span>
+                    </li>
+                  }
+                </ul>
+              }
+
+              @if (section.afterBulletsParagraphs?.length) {
+                @for (paragraph of section.afterBulletsParagraphs; track paragraph.en) {
+                  <p class="body-paragraph">{{ t(paragraph) }}</p>
+                }
+              }
+
+              @if (section.faqItems?.length) {
+                <div class="article-faq-list">
+                  @for (faq of section.faqItems; track faq.question.en) {
+                    <div class="article-faq-row">
+                      <h3 class="faq-question">{{ t(faq.question) }}</h3>
+                      <p class="faq-answer">{{ t(faq.answer) }}</p>
+                    </div>
+                  }
+                </div>
+              }
+
+              @if (section.images?.length === 1 && section.images![0]; as singleImg) {
+                <figure class="article-figure">
+                  <button
+                    type="button"
+                    class="figure-zoom-btn"
+                    [attr.aria-label]="
+                      (lang() === 'ar' ? 'تكبير الصورة: ' : 'Inspect image: ') + t(singleImg.alt)
+                    "
+                    (click)="openLightboxBySrc(singleImg.src)"
+                  >
+                    <img
+                      class="article-img"
+                      [src]="singleImg.src"
+                      [alt]="t(singleImg.alt)"
+                      [attr.width]="singleImg.width"
+                      [attr.height]="singleImg.height"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="figure-zoom-cue" aria-hidden="true">
+                      <app-nt-icon name="expand" [size]="14" />
+                    </span>
+                  </button>
+                  <figcaption class="article-caption">{{ t(singleImg.alt) }}</figcaption>
+                </figure>
+              } @else if (section.images && section.images.length > 1) {
+                <div class="article-media-pair">
+                  @for (img of section.images; track img.src) {
+                    <figure class="article-figure article-figure-pair">
+                      <button
+                        type="button"
+                        class="figure-zoom-btn figure-zoom-pair"
+                        [attr.aria-label]="
+                          (lang() === 'ar' ? 'تكبير الصورة: ' : 'Inspect image: ') + t(img.alt)
+                        "
+                        (click)="openLightboxBySrc(img.src)"
+                      >
+                        <img
+                          class="article-img"
+                          [src]="img.src"
+                          [alt]="t(img.alt)"
+                          [attr.width]="img.width"
+                          [attr.height]="img.height"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span class="figure-zoom-cue" aria-hidden="true">
+                          <app-nt-icon name="expand" [size]="14" />
+                        </span>
+                      </button>
+                      <figcaption class="article-caption">{{ t(img.alt) }}</figcaption>
+                    </figure>
+                  }
+                </div>
+              }
+            </section>
+          }
+
+          <p class="article-closing-line">
+            {{ t(art.closingLine.before) }}<a
+              class="inline-qcontrol-link"
+              [routerLink]="routePath(art.closingLine.route)"
+            >{{ t(art.closingLine.linkText) }}</a>{{ t(art.closingLine.after) }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Closing Dark Navy CTA Band -->
+    <section class="closing-cta">
+      <div class="nt-container closing-inner">
+        <div class="closing-copy">
+          <p class="closing-eyebrow">
+            {{ lang() === 'ar' ? 'نظام Q-Control من نايلترونيكس' : 'Q-CONTROL BY NILETRONIX' }}
+          </p>
+          <h2 class="closing-title">
+            {{
+              lang() === 'ar'
+                ? 'جاهز لتنظيم الانتظار في منشأتك؟'
+                : 'Ready to streamline waiting in your facility?'
+            }}
+          </h2>
+          <p class="closing-desc">
+            @if (lang() === 'ar') {
+              اطلب عرضاً تجريبياً مجانياً لنظام Q-Control، أو تواصل مباشرة مع فريق المبيعات عبر
+              واتساب لدراسة متطلبات فروعك.
+            } @else {
+              Request a live Q-Control demo, speak directly with our sales team on WhatsApp, or
+              explore the full Q-Control system specifications.
+            }
+          </p>
+        </div>
+
+        <div class="closing-actions">
+          <a
+            class="closing-btn"
+            [routerLink]="routePath('/')"
+            fragment="contact"
+            [queryParams]="{ intent: 'demo', topic: 'queue', product: 'Q-Control' }"
+            (click)="onRequestDemo()"
+          >
+            <span>{{ lang() === 'ar' ? 'اطلب عرضاً تجريبياً' : 'Request a Demo' }}</span>
+            <app-nt-icon name="arrow-right" class="nt-dir-icon btn-arrow" [size]="15" />
+          </a>
+
+          <a
+            class="wa-cta"
+            [href]="whatsappHref()"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <app-nt-icon name="whatsapp" [size]="16" />
+            <span>{{ lang() === 'ar' ? 'واتساب المبيعات' : 'WhatsApp Sales' }}</span>
+          </a>
+
+          <a
+            class="qcontrol-dark-link"
+            [routerLink]="routePath('/solutions/queue-management')"
+          >
+            <span>{{ lang() === 'ar' ? 'صفحة نظام Q-Control' : 'Explore Q-Control' }}</span>
+            <app-nt-icon name="arrow-up-right" class="nt-dir-icon" [size]="14" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adjacent Article Pager -->
+    @if (prevArticle() && nextArticle()) {
+      <nav
+        class="pager-band"
+        [attr.aria-label]="lang() === 'ar' ? 'التنقل بين المقالات' : 'Adjacent Articles'"
+      >
+        <div class="nt-container pager-grid">
+          <a class="pager-link pager-prev" [routerLink]="routePath('/news/' + prevArticle()!.slug)">
+            <span class="pager-dir">
+              <app-nt-icon name="arrow-left" class="nt-dir-icon pager-arrow-prev" [size]="14" />
+              <span>{{ lang() === 'ar' ? 'المقال السابق' : 'Previous Article' }}</span>
+            </span>
+            <span class="pager-name">{{ t(prevArticle()!.title) }}</span>
+          </a>
+
+          <a class="pager-link pager-next" [routerLink]="routePath('/news/' + nextArticle()!.slug)">
+            <span class="pager-dir">
+              <span>{{ lang() === 'ar' ? 'المقال التالي' : 'Next Article' }}</span>
+              <app-nt-icon name="arrow-right" class="nt-dir-icon pager-arrow-next" [size]="14" />
+            </span>
+            <span class="pager-name">{{ t(nextArticle()!.title) }}</span>
+          </a>
+        </div>
+      </nav>
+    }
+  </article>
+
+  <app-news-image-lightbox
+    [image]="activeLightboxImage()"
+    [index]="lightboxIndex() ?? 0"
+    [total]="galleryImages().length"
+    [lang]="lang()"
+    [dir]="dir()"
+    (closed)="closeLightbox()"
+    (prevRequested)="prevLightboxImage()"
+    (nextRequested)="nextLightboxImage()"
+  />
+} @else {
+  <app-not-found />
+}

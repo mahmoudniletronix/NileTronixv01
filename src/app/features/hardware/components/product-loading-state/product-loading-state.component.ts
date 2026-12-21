@@ -14,8 +14,8 @@ import { HardwareProductItem } from '../../models/hardware-product.model';
         class="poster-img"
         [src]="product().image.src"
         [alt]="t(product().image.alt)"
-        [width]="product().image.width"
-        [height]="product().image.height"
+        [attr.width]="product().image.width"
+        [attr.height]="product().image.height"
         loading="lazy"
         decoding="async"
       />
@@ -67,7 +67,7 @@ import { HardwareProductItem } from '../../models/hardware-product.model';
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2.25rem 1.5rem 2.5rem;
+      padding: 2.5rem 1.5rem 3.25rem;
     }
 
     .poster-img {
@@ -76,6 +76,17 @@ import { HardwareProductItem } from '../../models/hardware-product.model';
       max-width: 86%;
       object-fit: contain;
       filter: drop-shadow(0 24px 30px rgba(8, 47, 67, 0.16));
+    }
+
+    @media (max-width: 767px) {
+      .poster-stage {
+        padding: 3rem 1.25rem 2.55rem;
+      }
+
+      .poster-img {
+        max-height: 215px;
+        max-width: 80%;
+      }
     }
 
     .loading-pill {

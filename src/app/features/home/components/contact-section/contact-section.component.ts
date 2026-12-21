@@ -1,4 +1,4 @@
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -12,7 +12,14 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  ValidatorFn,
+  Validators,
+} from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -43,6 +50,31 @@ const INQUIRY_TOPICS: readonly InquiryTopic[] = [
   { id: 'hardware', label: { en: 'Kiosks & Displays', ar: 'أجهزة الكيوسك والشاشات' } },
 ];
 
+const CONTACT_SUBMIT_TIMEOUT_MS = 12_000;
+
+function trimmedRequiredValidator(control: AbstractControl): ValidationErrors | null {
+  const val = typeof control.value === 'string' ? control.value.trim() : '';
+  return val.length > 0 ? null : { required: true };
+}
+
+function trimmedMinLengthValidator(min: number): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const val = typeof control.value === 'string' ? control.value.trim() : '';
+    if (!val.length) return null;
+    return val.length >= min ? null : { minlength: { requiredLength: min, actualLength: val.length } };
+  };
+}
+
+function phoneFormatValidator(control: AbstractControl): ValidationErrors | null {
+  const val = typeof control.value === 'string' ? control.value.trim() : '';
+  if (!val.length) return null;
+  if (!/^[+\d()\s.-]+$/.test(val)) {
+    return { phoneFormat: true };
+  }
+  const digits = val.replace(/\D/g, '');
+  return digits.length >= 7 && digits.length <= 16 ? null : { phoneFormat: true };
+}
+
 @Component({
   selector: 'app-contact-section',
   imports: [ReactiveFormsModule, NtIconComponent, NtSpotlightDirective, NtMagneticDirective],
@@ -52,6 +84,7 @@ const INQUIRY_TOPICS: readonly InquiryTopic[] = [
 })
 export class ContactSectionComponent implements AfterViewInit, OnDestroy {
   private readonly fb = inject(FormBuilder);
+  private readonly document = inject(DOCUMENT);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly langService = inject(LanguageService);
   private readonly contactIntent = inject(ContactIntentService);
@@ -81,6 +114,7 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
   protected readonly mapActive = signal<boolean>(false);
   protected readonly emailCopied = signal<boolean>(false);
   private copyTimer: ReturnType<typeof setTimeout> | null = null;
+  private submitAbortController: AbortController | null = null;
   private mapObserver: IntersectionObserver | null = null;
   private querySub: Subscription | null = null;
 
@@ -153,6 +187,8 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.submitAbortController?.abort();
+    this.submitAbortController = null;
     this.mapObserver?.disconnect();
     this.mapObserver = null;
     this.querySub?.unsubscribe();
@@ -164,11 +200,11 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
   }
 
   protected readonly contactForm = this.fb.nonNullable.group({
-    fullName: ['', [Validators.required, Validators.minLength(2)]],
-    organization: ['', [Validators.required]],
-    email: ['', [Validators.required, Validators.email]],
-    phone: ['', [Validators.required, Validators.minLength(7)]],
-    message: ['', [Validators.required, Validators.minLength(10)]],
+    fullName: ['', [trimmedRequiredValidator, trimmedMinLengthValidator(2)]],
+    organization: ['', [trimmedRequiredValidator]],
+    email: ['', [trimmedRequiredValidator, Validators.email]],
+    phone: ['', [trimmedRequiredValidator, phoneFormatValidator]],
+    message: ['', [trimmedRequiredValidator, trimmedMinLengthValidator(10)]],
   });
 
   protected t(text: LocalizedText): string {
@@ -188,13 +224,52 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
     this.mapActive.set(false);
   }
 
-  protected copyEmail(): void {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      void navigator.clipboard.writeText(this.companyEmail);
+  protected onMapKeydown(event: KeyboardEvent): void {
+    if (this.mapActive()) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.activateMap();
     }
-    this.emailCopied.set(true);
-    if (this.copyTimer) clearTimeout(this.copyTimer);
-    this.copyTimer = setTimeout(() => this.emailCopied.set(false), 2000);
+  }
+
+  protected copyEmail(): void {
+    if (!this.isBrowser) return;
+    const markCopied = () => {
+      this.emailCopied.set(true);
+      if (this.copyTimer) clearTimeout(this.copyTimer);
+      this.copyTimer = setTimeout(() => {
+        this.emailCopied.set(false);
+        this.copyTimer = null;
+      }, 2000);
+    };
+    const tryFallback = () => {
+      if (this.fallbackCopy(this.companyEmail)) {
+        markCopied();
+      }
+    };
+
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(this.companyEmail).then(markCopied, tryFallback);
+    } else {
+      tryFallback();
+    }
+  }
+
+  private fallbackCopy(text: string): boolean {
+    const input = this.document.createElement('textarea');
+    input.value = text;
+    input.setAttribute('readonly', '');
+    input.style.position = 'fixed';
+    input.style.opacity = '0';
+    this.document.body.appendChild(input);
+    input.select();
+    try {
+      return this.document.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      this.document.body.removeChild(input);
+    }
   }
 
   protected async onSubmit(): Promise<void> {
@@ -205,7 +280,12 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
     }
     if (this.sending()) return;
 
-    const { fullName, organization, email, phone, message } = this.contactForm.getRawValue();
+    const raw = this.contactForm.getRawValue();
+    const fullName = raw.fullName.trim();
+    const organization = raw.organization.trim();
+    const email = raw.email.trim();
+    const phone = raw.phone.trim();
+    const message = raw.message.trim();
     const topic = this.topics.find((item) => item.id === this.selectedTopic());
     const topicLabel = topic ? topic.label.en : this.selectedTopic();
     const productSuffix = this.demoProductName() ? ` / ${this.demoProductName()}` : '';
@@ -225,10 +305,17 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
 
     this.sending.set(true);
     this.sendFailed.set(false);
+    this.submitted.set(false);
+    this.submitAbortController?.abort();
+    const controller = new AbortController();
+    this.submitAbortController = controller;
+    const timeoutId = setTimeout(() => controller.abort(), CONTACT_SUBMIT_TIMEOUT_MS);
+
     try {
       const response = await fetch(CONTACT_FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           _subject: subjectText,
           _template: 'table',
@@ -247,13 +334,26 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
         success?: string | boolean;
       } | null;
       const ok = response.ok && result !== null && String(result.success) === 'true';
-      this.sendFailed.set(!ok);
+      if (ok) {
+        this.submitted.set(true);
+        this.sendFailed.set(false);
+      } else {
+        this.sendFailed.set(true);
+      }
     } catch {
       this.sendFailed.set(true);
     } finally {
+      clearTimeout(timeoutId);
+      if (this.submitAbortController === controller) {
+        this.submitAbortController = null;
+      }
       this.sending.set(false);
-      this.submitted.set(true);
     }
+  }
+
+  protected retryForm(): void {
+    this.sendFailed.set(false);
+    this.submitted.set(false);
   }
 
   protected resetForm(): void {
@@ -337,6 +437,10 @@ export class ContactSectionComponent implements AfterViewInit, OnDestroy {
 
     if (ctrl.errors['email']) {
       return isAr ? 'أدخل بريداً إلكترونياً صالحاً.' : 'Enter a valid email address.';
+    }
+
+    if (ctrl.errors['phoneFormat']) {
+      return isAr ? 'أدخل رقم هاتف صحيحاً (7 أرقام على الأقل).' : 'Enter a valid phone number (at least 7 digits).';
     }
 
     if (ctrl.errors['minlength']) {

@@ -14,6 +14,7 @@ import {
   effect,
   inject,
   input,
+  output,
   signal,
 } from '@angular/core';
 import { LanguageService } from '../../../../core/i18n/language.service';
@@ -57,6 +58,7 @@ export class Product3DViewerComponent implements AfterViewInit, OnDestroy {
   @ViewChild('canvasHost', { static: true }) private canvasHostRef!: ElementRef<HTMLElement>;
 
   readonly product = input.required<HardwareProductItem>();
+  readonly viewModeChanged = output<'3d' | 'photo'>();
 
   protected readonly copy = HARDWARE_STUDIO_COPY;
   protected readonly lang = this.langService.lang;
@@ -103,6 +105,7 @@ export class Product3DViewerComponent implements AfterViewInit, OnDestroy {
   private sceneInitialized = false;
   private sceneInitializing = false;
   private renderedProductId: string | null = null;
+  private loadingProductId: string | null = null;
   private reducedMotion = false;
 
   private readonly boundFullscreenChange = () => {
@@ -123,9 +126,11 @@ export class Product3DViewerComponent implements AfterViewInit, OnDestroy {
       if (
         this.sceneInitialized &&
         this.viewMode() === '3d' &&
-        current.id !== this.renderedProductId
+        current.id !== this.renderedProductId &&
+        current.id !== this.loadingProductId
       ) {
-        void this.loadActiveProduct(current, true);
+        const shouldAnimateSwap = this.renderedProductId !== null;
+        void this.loadActiveProduct(current, shouldAnimateSwap);
       }
     });
   }
@@ -173,15 +178,13 @@ export class Product3DViewerComponent implements AfterViewInit, OnDestroy {
 
   protected setViewMode(mode: '3d' | 'photo'): void {
     this.viewMode.set(mode);
+    this.viewModeChanged.emit(mode);
     if (mode === '3d') {
       if (!this.sceneInitialized && !this.sceneInitializing) {
         void this.initializeScene();
         return;
       }
       if (this.sceneInitialized) {
-        if (this.product().id !== this.renderedProductId) {
-          void this.loadActiveProduct(this.product(), false);
-        }
         this.sceneService.setViewportVisibility(true);
         this.sceneService.requestRender();
       }
@@ -197,6 +200,7 @@ export class Product3DViewerComponent implements AfterViewInit, OnDestroy {
     this.selectedHotspotId.set(null);
     this.activePreset.set(preset);
     this.viewMode.set('3d');
+    this.viewModeChanged.emit('3d');
     this.sceneService.setCameraPreset(preset);
   }
 
@@ -316,9 +320,16 @@ export class Product3DViewerComponent implements AfterViewInit, OnDestroy {
         onModelReady: (id) =>
           this.ngZone.run(() => {
             this.renderedProductId = id;
+            if (this.loadingProductId === id) {
+              this.loadingProductId = null;
+            }
             this.viewerState.set('ready');
           }),
-        onModelError: () => this.ngZone.run(() => this.viewerState.set('error')),
+        onModelError: () =>
+          this.ngZone.run(() => {
+            this.loadingProductId = null;
+            this.viewerState.set('error');
+          }),
         onContextLost: () => this.ngZone.run(() => this.viewerState.set('error')),
         onHotspotsProjected: (projected) => {
           if (this.hotspotsVisible()) {
@@ -355,10 +366,17 @@ export class Product3DViewerComponent implements AfterViewInit, OnDestroy {
   }
 
   private async loadActiveProduct(product: HardwareProductItem, animateSwap: boolean): Promise<void> {
+    this.loadingProductId = product.id;
     if (!animateSwap) {
       this.viewerState.set('loading');
     }
     this.loadProgress.set(15);
-    await this.sceneService.showProduct(product, animateSwap);
+    try {
+      await this.sceneService.showProduct(product, animateSwap);
+    } finally {
+      if (this.loadingProductId === product.id) {
+        this.loadingProductId = null;
+      }
+    }
   }
 }

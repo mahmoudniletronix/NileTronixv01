@@ -2,12 +2,15 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  ElementRef,
   HostListener,
   PLATFORM_ID,
   computed,
   effect,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -19,13 +22,15 @@ import {
 import { ContactIntentService } from '../../../../core/contact/contact-intent.service';
 import { LanguageService } from '../../../../core/i18n/language.service';
 import { NtIconComponent } from '../../../../shared/ui/nt-icon.component';
+import { NotFoundComponent } from '../../../not-found/not-found.component';
 import { SOLUTIONS_CATALOG, SOLUTIONS_SECTION_COPY } from '../../data/solutions.data';
 import { LocalizedText } from '../../models/solution.model';
 
 @Component({
   selector: 'app-solution-detail-placeholder',
-  imports: [RouterLink, NtIconComponent],
+  imports: [RouterLink, NtIconComponent, NotFoundComponent],
   template: `
+    @if (isFound()) {
     <article class="solution-page">
       <!-- Top Navigation Bar: Back + Sibling System Switcher -->
       <div class="solution-topbar">
@@ -69,14 +74,14 @@ import { LocalizedText } from '../../models/solution.model';
                 [queryParams]="{
                   intent: 'demo',
                   topic: contactTopicId(),
-                  product: solution().productCode.en,
+                  product: t(solution().productCode),
                 }"
                 (click)="onRequestDemo()"
               >
                 <span>{{
                   lang() === 'ar'
                     ? 'اطلب عرضاً تجريبياً لـ ' + t(solution().productCode)
-                    : 'Request a ' + t(solution().productCode) + ' Demo'
+                    : 'Request ' + t(solution().productCode) + ' Demo'
                 }}</span>
                 <app-nt-icon name="arrow-right" class="nt-dir-icon" [size]="15" />
               </a>
@@ -327,7 +332,7 @@ import { LocalizedText } from '../../models/solution.model';
               [queryParams]="{
                 intent: 'demo',
                 topic: contactTopicId(),
-                product: solution().productCode.en,
+                product: t(solution().productCode),
               }"
               (click)="onRequestDemo()"
             >
@@ -388,6 +393,7 @@ import { LocalizedText } from '../../models/solution.model';
               {{ t(solution().productCode) }} — {{ formatIndex(activeShotIndex() + 1) }} / {{ formatIndex(solution().screenshots.length) }}
             </span>
             <button
+              #lightboxCloseBtn
               type="button"
               class="lightbox-close"
               [attr.aria-label]="t(copy.closeFullscreen)"
@@ -432,10 +438,13 @@ import { LocalizedText } from '../../models/solution.model';
         </div>
       </div>
     }
+    } @else {
+      <app-not-found />
+    }
   `,
   styles: `
     .solution-page { padding-block-start: var(--nt-header-height); background: var(--nt-bg-main); color: var(--nt-text-primary); }
-    .solution-topbar { border-block: 1px solid var(--nt-border); background: var(--nt-bg-main); }
+    .solution-topbar { background: var(--nt-bg-main); padding-block-start: 0.4rem; }
     .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 54px; }
     .back-link { display: inline-flex; align-items: center; gap: 0.45rem; flex-shrink: 0; font-size: 0.84375rem; font-weight: 600; color: var(--nt-text-secondary); text-decoration: none; transition: color var(--nt-dur-fast) var(--nt-ease); }
     .back-link:hover { color: var(--nt-navy); }
@@ -468,12 +477,13 @@ import { LocalizedText } from '../../models/solution.model';
     .secondary-cta, .inline-link { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; font-size: 0.90625rem; font-weight: 600; color: var(--nt-text-primary); text-decoration: none; border-block-end: 1px solid var(--nt-border-strong); padding-block-end: 0.15rem; transition: color var(--nt-dur-fast) var(--nt-ease); }
     .secondary-cta:hover, .inline-link:hover { color: var(--nt-brand-red-ink); }
 
-    .spec-matrix, .numbered-list, .arch-list { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--nt-border); }
-    .spec-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1.25rem; padding-block: 0.85rem; border-block-end: 1px solid var(--nt-border); }
+    .spec-matrix, .numbered-list, .arch-list { list-style: none; margin: 0; padding: 0; }
+    .spec-matrix { display: flex; flex-direction: column; gap: 0.85rem; }
+    .spec-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1.25rem; }
     .spec-key { font-size: 0.8125rem; font-weight: 600; color: var(--nt-text-secondary); flex-shrink: 0; }
     .spec-val { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--nt-text-primary); text-align: end; line-height: 1.45; }
 
-    .stage-band { padding-block: clamp(2rem, 3.5vw, 3.25rem); background: var(--nt-surface-quiet); border-block: 1px solid var(--nt-border); }
+    .stage-band { padding-block: clamp(2rem, 3.5vw, 3.25rem); background: var(--nt-surface-quiet); }
     .stage-inner, .stage-figure { display: flex; flex-direction: column; }
     .stage-inner { gap: 1.15rem; }
     .stage-figure { margin: 0; gap: 0.85rem; }
@@ -502,7 +512,7 @@ import { LocalizedText } from '../../models/solution.model';
     .arch-title { margin: 0 0 0.4rem; font-size: 1.0625rem; font-weight: 700; color: var(--nt-navy); }
     .arch-detail { margin: 0; font-size: 0.90625rem; line-height: 1.62; color: var(--nt-text-secondary); }
 
-    .hardware-band { padding-block: clamp(3rem, 5vw, 4.75rem); background: var(--nt-surface-quiet); border-block-start: 1px solid var(--nt-border); }
+    .hardware-band { padding-block: clamp(3rem, 5vw, 4.75rem); background: var(--nt-surface-quiet); }
     .hardware-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 2rem; margin-block-end: 2rem; }
     .hardware-header .section-title { margin-block-end: 0; }
     .hardware-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-block-start: 1px solid var(--nt-border); }
@@ -515,9 +525,10 @@ import { LocalizedText } from '../../models/solution.model';
     .sectors-label { font-size: 0.8125rem; font-weight: 700; color: var(--nt-text-secondary); flex-shrink: 0; }
     .sectors-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 1.5rem; list-style: none; margin: 0; padding: 0; font-size: 0.90625rem; font-weight: 600; color: var(--nt-navy); }
 
-    .faq-band { padding-block: clamp(2.5rem, 5vw, 4rem); border-block-start: 1px solid var(--nt-border, rgba(13, 27, 62, 0.1)); }
-    .faq-list { display: grid; gap: 0.75rem; margin-block-start: 1.5rem; max-width: 56rem; }
-    .faq-item { border: 1px solid var(--nt-border, rgba(13, 27, 62, 0.12)); border-radius: 12px; padding: 1rem 1.25rem; background: #fff; }
+    .faq-band { padding-block: clamp(2.5rem, 5vw, 4rem); }
+    .faq-list { display: grid; gap: 0; margin-block-start: 1.5rem; max-width: 56rem; }
+    .faq-item { padding-block: 1.15rem; border-block-end: 1px solid var(--nt-border); }
+    .faq-item:last-child { border-block-end: 0; }
     .faq-q { cursor: pointer; font-weight: 700; font-size: 1rem; color: var(--nt-navy); list-style-position: inside; }
     .faq-a { margin: 0.75rem 0 0; line-height: 1.7; color: var(--nt-text-secondary); font-size: 0.95rem; }
     .closing-cta { background: var(--nt-navy); color: var(--nt-text-on-dark); padding-block: clamp(3rem, 5vw, 4.5rem); }
@@ -528,7 +539,7 @@ import { LocalizedText } from '../../models/solution.model';
     .closing-btn { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 48px; padding: 0.75rem 1.65rem; background: var(--nt-bg-main); color: var(--nt-navy); font-size: 0.9375rem; font-weight: 700; text-decoration: none; border-radius: var(--nt-radius-sm); flex-shrink: 0; transition: background-color var(--nt-dur-fast) var(--nt-ease), color var(--nt-dur-fast) var(--nt-ease); }
     .closing-btn:hover { background: var(--nt-brand-red); color: var(--nt-text-on-dark); }
 
-    .pager-band { border-block-start: 1px solid var(--nt-border); background: var(--nt-bg-main); }
+    .pager-band { background: var(--nt-bg-main); }
     .pager-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pager-link { display: flex; flex-direction: column; gap: 0.35rem; padding-block: 1.75rem; text-decoration: none; transition: opacity var(--nt-dur-fast) var(--nt-ease); }
     .pager-link:hover { opacity: 0.75; }
@@ -555,7 +566,7 @@ import { LocalizedText } from '../../models/solution.model';
     @media (max-width: 767px) {
       .topbar-inner { flex-direction: column; align-items: stretch; gap: 0; padding-block: 0.5rem 0; }
       .back-link { min-height: 40px; }
-      .sibling-nav { border-block-start: 1px solid var(--nt-border); padding-inline-end: 1.5rem; -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2rem), transparent 100%); mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2rem), transparent 100%); }
+      .sibling-nav { padding-inline-end: 1.5rem; -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2rem), transparent 100%); mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 2rem), transparent 100%); }
       :host-context([dir='rtl']) .sibling-nav { -webkit-mask-image: linear-gradient(to left, #000 0%, #000 calc(100% - 2rem), transparent 100%); mask-image: linear-gradient(to left, #000 0%, #000 calc(100% - 2rem), transparent 100%); }
       .sibling-link { min-height: 46px; }
       .spec-row { flex-direction: column; gap: 0.25rem; }
@@ -571,10 +582,14 @@ import { LocalizedText } from '../../models/solution.model';
 export class SolutionDetailPlaceholderComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly document = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly langService = inject(LanguageService);
   private readonly contactIntent = inject(ContactIntentService);
   protected readonly lang = this.langService.lang;
+
+  private readonly lightboxCloseBtnRef = viewChild<ElementRef<HTMLButtonElement>>('lightboxCloseBtn');
+  private previousFocusedEl: HTMLElement | null = null;
 
   protected routePath(path: string): string {
     return this.langService.localizePath(path);
@@ -590,12 +605,13 @@ export class SolutionDetailPlaceholderComponent {
     { initialValue: '' }
   );
 
-  protected readonly solutionIndex = computed(() => {
-    const idx = SOLUTIONS_CATALOG.findIndex((item) => item.slug === this.slug());
-    return idx >= 0 ? idx : 0;
-  });
+  protected readonly solutionIndex = computed(() =>
+    SOLUTIONS_CATALOG.findIndex((item) => item.slug === this.slug()),
+  );
 
-  protected readonly solution = computed(() => SOLUTIONS_CATALOG[this.solutionIndex()]);
+  protected readonly isFound = computed(() => this.solutionIndex() >= 0);
+
+  protected readonly solution = computed(() => SOLUTIONS_CATALOG[Math.max(0, this.solutionIndex())]);
 
   protected readonly contactTopicId = computed(
     () => SOLUTION_SLUG_TO_TOPIC[this.solution().slug] ?? 'queue',
@@ -630,16 +646,34 @@ export class SolutionDetailPlaceholderComponent {
   });
 
   constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.isBrowser) {
+        this.document.body?.classList.remove('nt-scroll-locked');
+      }
+    });
+
     effect(() => {
       this.slug();
       this.activeShotIndex.set(0);
       this.lightboxOpen.set(false);
-      if (this.isBrowser) {
+      if (this.isBrowser && !this.langService.isRestoringLanguageSwitchScroll()) {
         window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
       }
     });
 
     effect(() => {
+      if (!this.isBrowser) return;
+      const open = this.lightboxOpen();
+      this.document.body?.classList.toggle('nt-scroll-locked', open);
+      if (open) {
+        queueMicrotask(() => {
+          this.lightboxCloseBtnRef()?.nativeElement?.focus();
+        });
+      }
+    });
+
+    effect(() => {
+      if (!this.isFound()) return;
       const current = this.solution();
       const currentLang = this.lang();
       const brand = currentLang === 'ar' ? 'نايلترونيكس' : 'Niletronix';
@@ -687,11 +721,19 @@ export class SolutionDetailPlaceholderComponent {
   }
 
   protected openLightbox(): void {
+    if (this.isBrowser) {
+      this.previousFocusedEl = this.document.activeElement as HTMLElement | null;
+    }
     this.lightboxOpen.set(true);
   }
 
   protected closeLightbox(): void {
     this.lightboxOpen.set(false);
+    const prev = this.previousFocusedEl;
+    this.previousFocusedEl = null;
+    if (this.isBrowser && prev && typeof prev.focus === 'function') {
+      queueMicrotask(() => prev.focus());
+    }
   }
 
   protected formatIndex(num: number): string {

@@ -33,7 +33,7 @@
   /* 3. Typography Colors */
   --nt-text-primary: #102432;
   --nt-text-secondary: #536675; /* Stronger editorial readability (5.9:1 on #FFFFFF) */
-  --nt-text-placeholder: #768896;
+  --nt-text-placeholder: #5a6c7a; /* WCAG AA 5.45:1 on #FFFFFF & 5.05:1 on #F4F7F9 */
   --nt-text-on-dark: #ffffff;
   --nt-text-on-dark-muted: rgba(255, 255, 255, 0.82);
   --nt-text-on-dark-subtle: rgba(255, 255, 255, 0.62);
@@ -480,7 +480,8 @@ html[dir='rtl'] .mobile-drawer {
   box-shadow: 8px 0 28px rgba(10, 25, 36, 0.16);
 }
 
-.mobile-drawer.is-open {
+.mobile-drawer.is-open,
+html[dir='rtl'] .mobile-drawer.is-open {
   transform: translate3d(0, 0, 0);
   visibility: visible;
   pointer-events: auto;
